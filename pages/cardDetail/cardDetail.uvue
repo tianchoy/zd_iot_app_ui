@@ -217,7 +217,7 @@
 		{ name: '卡片订单' }
 	])
 
-	const pkgTabs = ref([{ name: '全部', value: '' }, { name: '在用套餐', value: '1' }, { name: '生效中', value: '0' }, { name: '已失效', value: '2' }])
+	const pkgTabs = ref([{ name: '全部', value: '' }, { name: '在用套餐', value: '1' }, { name: '待生效', value: '0' }, { name: '已失效', value: '2' }])
 
 	const current = ref(0)
 

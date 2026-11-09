@@ -141,7 +141,7 @@
 	// 获取套餐状态对应的文本
 	const getPackageStatusText = (status: string): string => {
 		const statusMap = new Map<string, string>()
-		statusMap.set('0', '未生效')
+		statusMap.set('0', '待生效')
 		statusMap.set('1', '生效中')
 		statusMap.set('2', '已失效')
 		return statusMap.get(status) ?? status ?? '未知'
