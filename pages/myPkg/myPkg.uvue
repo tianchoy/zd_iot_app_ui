@@ -102,7 +102,7 @@
 	const getPkgInfoList = async (state: string) => {
 		try {
 			const res = await queryPkgInfoList({
-				rechargeNo: card_number.value,
+				rechargeNo: card_number.value || '',
 				status: state,
 			})
 			if (res.code == 200) {
@@ -164,7 +164,9 @@
 	}
 
 	onLoad((options) => {
-		const cardNumber = options.card_number ?? ''
+		const rawCard = (options.card_number as string | null) ?? ''
+		// 防御：上游异常时可能拼出字面量 'undefined'（?card_number=undefined），不能当卡号用
+		const cardNumber = (rawCard == 'undefined' || rawCard == 'null') ? '' : rawCard
 		card_number.value = cardNumber
 		getPkgInfoList('')
 	})

@@ -19,16 +19,34 @@
 </template>
 
 <script setup lang="uts">
-	import { ref, onLoad, onReady, nextTick, onUnmounted } from 'vue'
+	import { ref, nextTick, onUnmounted } from 'vue'
 	import i18n from '@/i18n'
 
 	const t = (key: string): string => i18n.global.t(key) as string
+
+	// 防御性解码：上游 encodeURIComponent 后 uni H5 路由会再编码一次（%25 形式），循环解码直到稳定
+	const safeDecode = (s: string): string => {
+		if (!s || typeof s !== 'string') return s
+		let cur = s
+		for (let i = 0; i < 3; i++) {
+			try {
+				const decoded = decodeURIComponent(cur)
+				if (decoded === cur) break
+				cur = decoded
+			} catch (e) {
+				break
+			}
+		}
+		return cur
+	}
 
 	const clientKey = ref<string>('')
 	const clientSecret = ref<string>('')
 	const pkgName = ref<string>('')
 	const orderId = ref<string>('')
 	const msisdn = ref<string>('')
+	// 卡号（rechargeNo）：转发回 intlPay 后供其返回充值页导航用
+	const rechargeNo = ref<string>('')
 	const countryCode = ref<string>('')
 
 	let checkoutRef: any = null
@@ -41,10 +59,11 @@
 		const options = opt as any
 		clientKey.value = options.clientKey || ''
 		clientSecret.value = options.clientSecret || ''
-		pkgName.value = options.pkgName || ''
+		pkgName.value = safeDecode(options.pkgName || '')
 		orderId.value = options.orderId || ''
-		msisdn.value = options.msisdn || ''
-		countryCode.value = options.countryCode || ''
+		msisdn.value = safeDecode(options.msisdn || '')
+		rechargeNo.value = safeDecode(options.rechargeNo || '')
+		countryCode.value = safeDecode(options.countryCode || '')
 		if (!clientKey.value || !clientSecret.value) {
 			uni.showToast({ title: t('missingParams'), icon: 'none' })
 		}
@@ -59,13 +78,19 @@
 		// #ifdef H5
 		try {
 			uni.showLoading({ title: t('loadingPayment'), mask: true })
-			await new Promise<void>((resolve, reject) => {
-				const s = document.createElement('script')
-				s.src = 'https://js.stripe.com/v3/'
-				s.onload = () => resolve()
-				s.onerror = () => reject(new Error('stripe script load failed'))
-				document.head.appendChild(s)
-			})
+			// uni H5 是 SPA，页面切换不刷新 document：Stripe 已加载过就直接复用，避免重复注入 <script>
+			if ((window as any).Stripe == null) {
+				await new Promise<void>((resolve, reject) => {
+					const s = document.createElement('script')
+					// 必须用 Basil 及以上版本的 stripe.js：下方 initCheckout / createCurrencySelectorElement
+					// 是新版 Checkout Elements SDK API，旧 v3 通道会报
+					// "You must upgrade to the Basil release or higher to use initCheckout"
+					s.src = 'https://js.stripe.com/basil/stripe.js'
+					s.onload = () => resolve()
+					s.onerror = () => reject(new Error('stripe script load failed'))
+					document.head.appendChild(s)
+				})
+			}
 			const Stripe = (window as any).Stripe
 			if (Stripe == null) throw new Error('Stripe 未加载')
 			const stripe = Stripe(clientKey.value)
@@ -138,9 +163,10 @@
 			uni.redirectTo({
 				url: '/pages/intlPay/intlPay?orderId=' + orderId.value
 					+ '&msisdn=' + encodeURIComponent(msisdn.value)
+					+ '&rechargeNo=' + encodeURIComponent(rechargeNo.value)
 					+ '&countryCode=' + encodeURIComponent(countryCode.value)
 					+ '&pkgName=' + encodeURIComponent(pkgName.value)
-			})
+				})
 		}
 	}
 

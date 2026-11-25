@@ -358,11 +358,18 @@
 		}
 	}
 
+	// 统一取卡号：后端订单项偶发不回填 rechargeNo，此时用页面级 card_number（本地缓存的入口卡号）兜底
+	const cardNoOf = (order: OrderListXcxItem): string => {
+		const fromOrder = order.rechargeNo ?? ((order as any).iccid as string | null) ?? ''
+		const v = (card_number.value != null && card_number.value.length > 0) ? card_number.value : fromOrder
+		return (v == 'undefined' || v == 'null') ? '' : v
+	}
+
 	// 跳转到问题反馈
 	const handleFeedback = (order: OrderListXcxItem) => {
 		console.log("order",order)
 		uni.navigateTo({
-			url: `/pages/questionFeedback/submit?rechargeNo=${order.rechargeNo || ''}&orderNo=${order.orderNo || ''}&pkgName=${order.pkgName || ''}`
+			url: `/pages/questionFeedback/submit?rechargeNo=${encodeURIComponent(cardNoOf(order))}&orderNo=${encodeURIComponent(order.orderNo || '')}&pkgName=${encodeURIComponent(order.pkgName || '')}`
 		})
 	}
 
@@ -370,7 +377,7 @@
 	const handlePay = (order: OrderListXcxItem) => {
 		if (isINT()) {
 			uni.navigateTo({
-				url: `/pages/intlPay/intlPay?orderId=${(order as any).id}&msisdn=${encodeURIComponent((order as any).rechargeNo || '')}`
+				url: `/pages/intlPay/intlPay?orderId=${(order as any).id}&msisdn=${encodeURIComponent(cardNoOf(order))}`
 			})
 			return
 		}

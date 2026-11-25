@@ -39,7 +39,7 @@ export type ProjectConfig = {
 }
 
 // 环境配置
-const ENV = 'prod' //  dev | prod | test
+const ENV = 'dev' //  dev | prod | test
 
 const API_CONFIG: UTSJSONObject = {
   dev: {

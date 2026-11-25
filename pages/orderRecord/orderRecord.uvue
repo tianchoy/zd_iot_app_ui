@@ -98,11 +98,20 @@
 		})
 	}
 
+	// 统一取卡号：后端订单项偶发不回填 rechargeNo，此时用页面级 rechargeNo（URL 入参，列表本就按它过滤）兜底，
+	// 再回退订单自身的 rechargeNo/iccid/msisdn，并过滤字面量 'undefined'
+	const cardNoOf = (order: any): string => {
+		const o = order as UTSJSONObject
+		const fromOrder = (o['rechargeNo'] as string | null) ?? (o['iccid'] as string | null) ?? (o['msisdn'] as string | null) ?? ''
+		const v = (rechargeNo.value != null && rechargeNo.value.length > 0) ? rechargeNo.value : fromOrder
+		return (v == 'undefined' || v == 'null') ? '' : v
+	}
+
 	// 问题反馈
 	const handleFeedback = (order: OrderListXcxItem) => {
 		const o = order as UTSJSONObject
 		uni.navigateTo({
-			url: `/pages/questionFeedback/submit?rechargeNo=${o['rechargeNo'] || ''}&orderNo=${o['orderNo'] || ''}&pkgName=${o['pkgName'] || ''}`
+			url: `/pages/questionFeedback/submit?rechargeNo=${encodeURIComponent(cardNoOf(order))}&orderNo=${encodeURIComponent((o['orderNo'] as string) || '')}&pkgName=${encodeURIComponent((o['pkgName'] as string) || '')}`
 		})
 	}
 
@@ -235,7 +244,7 @@ const isFromApp = ref<boolean>(false)
 	const handleOrderClick = (order: any) => {
 		if (isINT()) {
 			uni.navigateTo({
-				url: `/pages/intlPay/intlPay?orderId=${(order as UTSJSONObject)['id']}&msisdn=${encodeURIComponent((order as UTSJSONObject)['rechargeNo'] || '')}`
+				url: `/pages/intlPay/intlPay?orderId=${(order as UTSJSONObject)['id']}&msisdn=${encodeURIComponent(cardNoOf(order))}`
 			})
 			return
 		}
@@ -257,7 +266,7 @@ const isFromApp = ref<boolean>(false)
 	 console.log('去支付:', order)
 	 if(isINT()){
 	  uni.navigateTo({
-	   url: `/pages/intlPay/intlPay?orderId=${o['id']}&msisdn=${encodeURIComponent((o['rechargeNo'] as string) || '')}`
+	   url: `/pages/intlPay/intlPay?orderId=${o['id']}&msisdn=${encodeURIComponent(cardNoOf(order))}`
 	  })
 	  return
 	 }

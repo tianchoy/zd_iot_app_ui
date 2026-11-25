@@ -126,6 +126,8 @@ export type PlatformInfoData = {
 
 export type RechargeData = {
   rechargeNo: string;
+  // 真实 SIM 号码（与 rechargeNo 是两个不同标识）：国际版下单 createIntlOrder 的 msisdn 应传此值
+  msisdn?: string | null;
   pkgName: string;
   status: string;
   statusStr: string;
@@ -140,6 +142,8 @@ export type RechargeData = {
   currentPeriodEndTime: string | null;
   isBind: boolean;
   pkgXcxVos: PkgXcxVo[];
+  // 国内 H5 接口返回的套餐字段名与小程序不同：H5 是 pkgH5Vos，小程序是 pkgXcxVos
+  pkgH5Vos?: PkgXcxVo[] | null;
   objectMap?: objectMapType;
 };
 

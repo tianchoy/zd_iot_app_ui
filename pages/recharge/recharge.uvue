@@ -15,7 +15,7 @@
 				<text class="title">{{ $t('cardInfo') }}</text>
 				<rice-tag :text="cardDetail?.statusStr || t('unknown')" :round="true" plain-fill size="small" :type="getOrderStatusType(cardDetail?.statusStr)"></rice-tag>
 			</view>
-			<view class="card-number" v-if="cardDetail?.rechargeNo">{{ cardDetail?.rechargeNo || $t('unknown') }}</view>
+			<view class="card-number" v-if="effectiveRechargeNo">{{ effectiveRechargeNo || $t('unknown') }}</view>
 			<view class="info-list">
 				<view class="info-item" v-if="cardDetail?.pkgName">
 					<text class="label">{{ $t('currentPlan') }}</text>
@@ -139,7 +139,7 @@
 			:amount="currentPrice"
 			@cancel="handleCancelPayment"
 			@confirm="handleConfirmPayment"
-			:cardNumber="cardDetail?.rechargeNo"
+			:cardNumber="effectiveRechargeNo"
 			:productName="currentPackage?.pkgName"
 			:traffic="currentPackage?.pkgFlow"
 			:validityPeriod="currentPackage?.validityPeriod"
@@ -455,7 +455,11 @@
 		});
 		const params = {
 			pkgId: currentItem.pkgId,
-			msisdn: cardNumber.value,
+			// msisdn 必须传卡详情返回的真实 SIM 号码（cardDetail.msisdn），而不是 rechargeNo——
+			// 两者是不同标识：rechargeNo 是账户/卡号（1000000043369），msisdn 是 SIM 号（89086029...）。
+			// 后端拿 msisdn 去给真实 SIM 充值，传错会导致充值落不到号码上。
+			// 卡详情偶发不回填 msisdn 时回退 rechargeNo，避免下单直接失败。
+			msisdn: (detail.msisdn != null && detail.msisdn!.length > 0) ? detail.msisdn! : cardNumber.value,
 			registerCountry: country.value,
 			orderSource: '2',
 			operateScope: '1',
@@ -478,10 +482,12 @@
 				uni.hideLoading()
 				uni.navigateTo({
 					url: '/pages/intlPay/intlPay?orderId=' + orderId
-						+ '&msisdn=' + encodeURIComponent(cardNumber.value)
+						// msisdn 传真实 SIM 号；rechargeNo 单独传，供 intlPay 返回充值页导航用
+						+ '&msisdn=' + encodeURIComponent((detail.msisdn != null && detail.msisdn!.length > 0) ? detail.msisdn! : cardNumber.value)
+						+ '&rechargeNo=' + encodeURIComponent(cardNumber.value)
 						+ '&countryCode=' + encodeURIComponent(country.value)
 						+ '&pkgName=' + encodeURIComponent(currentItem.pkgName)
-				})
+					})
 			} else {
 				uni.hideLoading()
 				uni.showToast({
@@ -680,7 +686,7 @@
 		}
 
 		// 微信内下单前确保凭证有效：过期/已被上次下单消费时会重新静默授权
-		if (isH5() && (await ensureWxMpAuth(cardDetail.value.rechargeNo))) {
+		if (isH5() && (await ensureWxMpAuth(effectiveRechargeNo.value))) {
 			return
 		}
 
@@ -718,7 +724,7 @@
 				if(isWechat()){
 					params = {
 						pkgId: currentItem.pkgId,
-						rechargeNo: cardDetail.value.rechargeNo,
+						rechargeNo: effectiveRechargeNo.value,
 						appId: getAppId(),
 					}
 				}
@@ -726,7 +732,7 @@
 				if(isH5()){
 					params = {
 						pkgId: currentItem.pkgId,
-						rechargeNo: cardDetail.value.rechargeNo,
+						rechargeNo: effectiveRechargeNo.value,
 						merchantConfigId,
 						// 公众号授权凭证：为空时后端自动回退微信H5支付
 						mpToken: getMpToken()
@@ -795,7 +801,7 @@
 				console.warn('[wxMpAuth] 后端判定凭证失效(4601)，重新静默授权')
 				hidePayLoading()
 				clearMpToken()
-				if (await ensureWxMpAuth(cardDetail.value.rechargeNo, true)) {
+				if (await ensureWxMpAuth(effectiveRechargeNo.value, true)) {
 					return
 				}
 				uni.showToast({
@@ -845,9 +851,9 @@
 
 	// 跳转我的套餐
 	const toMyPackage = () => {
-		console.log('跳转我的套餐:', cardDetail.value.rechargeNo)
+		console.log('跳转我的套餐:', effectiveRechargeNo.value)
 		uni.navigateTo({
-			url: '/pages/myPkg/myPkg?card_number=' + cardDetail.value.rechargeNo
+			url: '/pages/myPkg/myPkg?card_number=' + effectiveRechargeNo.value
 		})
 	}
 
@@ -857,7 +863,7 @@
 		// 刷新会丢 URL 参数，故订单页同时用本地 h5EntrySource 兜底。
 		const sourceSuffix = isFromApp.value ? '&source=app' : ''
 		uni.navigateTo({
-			url: '/pages/orderRecord/orderRecord?rechargeNo=' + cardDetail.value.rechargeNo + sourceSuffix
+			url: '/pages/orderRecord/orderRecord?rechargeNo=' + effectiveRechargeNo.value + sourceSuffix
 		})
 	}
 
@@ -918,11 +924,16 @@
 		try {
 			const res = await queryCardDetail(cardNumber, country,'0')
 			if(res.code == 200){
-				const detail = res.data as RechargeData
-				cardDetail.value = detail
-				if (detail.pkgXcxVos && detail.pkgXcxVos.length > 0) {
-					classifyPackages(detail.pkgXcxVos as Array<PkgXcxVo>)
-				}
+			const detail = res.data as RechargeData
+			cardDetail.value = detail
+			// 国内 H5 接口返回 pkgH5Vos，小程序返回 pkgXcxVos，两套字段名都要兼容，
+			// 只读 pkgXcxVos 会导致 H5 端套餐/加油包永远显示「暂无」
+			const pkgVos = (detail.pkgH5Vos != null && detail.pkgH5Vos!.length > 0)
+				? detail.pkgH5Vos!
+				: detail.pkgXcxVos
+			if (pkgVos && pkgVos.length > 0) {
+				classifyPackages(pkgVos as Array<PkgXcxVo>)
+			}
 				// 跳转优先于渲染：配了第三方 H5 就跳走（本页内容始终不渲染），否则放开渲染
 				if (!redirectToExternalH5(detail)) {
 					h5RedirectPending.value = false
@@ -1058,6 +1069,17 @@
 	const cardNumber = ref<string>('')
 	const country = ref<string>('')
 
+	// 统一卡号来源：优先后端返回的 rechargeNo，缺失/为空/为字面量 'undefined' 时
+	// 回退到 URL 入口卡号 cardNumber。后端偶发不回填 rechargeNo 时，
+	// 跳转/建单/展示就不会把 undefined 拼进参数（如 ?card_number=undefined）。
+	const effectiveRechargeNo = computed<string>(() => {
+		const fromDetail = cardDetail.value?.rechargeNo
+		if (fromDetail != null && fromDetail.length > 0 && fromDetail != 'undefined') {
+			return fromDetail
+		}
+		return cardNumber.value
+	})
+
 	// 二维码是 7 天有效的私有桶签名地址：加载失败时重新拉卡详情换一条新地址
 	const refreshCustomerService = () => {
 		void getCardDetail(cardNumber.value, country.value)
@@ -1065,7 +1087,39 @@
 
 	onLoad((options: UTSJSONObject) => {
 		console.log('options:', options)
-		const opt = options as any
+		// H5 以深链直接打开（非应用内 navigateTo）时，首屏 onLoad 的 options 经常是空 {}，
+		// 必须回退到 getEnterOptionsSync() / 解析 hash 才能可靠拿到 query 参数，
+		// 否则 rechargeNo 取不到、走 else 分支弹「卡片不存在」，取数链路一次都不触发。
+		let opt: any = options
+		// #ifdef H5
+		try {
+			const enter = uni.getEnterOptionsSync() as any
+			if ((opt == null || opt.rechargeNo == null) && enter != null && enter.query != null) {
+				opt = enter.query
+			}
+		} catch (e) {}
+		// 最后兑底：H5 深链时直接解析地址栏 hash 的 query
+		if (opt == null || opt.rechargeNo == null) {
+			const hash = location.hash
+			const qIdx = hash.indexOf('?')
+			if (qIdx >= 0) {
+				let no: string | null = null
+				let co: string | null = null
+				hash.substring(qIdx + 1).split('&').forEach((pair: string) => {
+					const i = pair.indexOf('=')
+					if (i > 0) {
+						const k = pair.substring(0, i)
+						const v = pair.substring(i + 1)
+						if (k == 'rechargeNo') { no = v }
+						else if (k == 'country') { co = v }
+					}
+				})
+				if (no != null || co != null) {
+					opt = { rechargeNo: no ?? '', country: co ?? '' }
+				}
+			}
+		}
+		// #endif
 		const cardNumberValue = opt.rechargeNo
 		const countryValue = opt.country
 		const from = opt.from

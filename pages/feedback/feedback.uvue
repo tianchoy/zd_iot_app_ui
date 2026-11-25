@@ -36,7 +36,7 @@
 </template>
 
 <script setup lang="uts">
-	import { ref, onLoad } from 'vue'
+	import { ref } from 'vue'
 	import { queryBySuccessIdIntl, queryOrderIntl } from '@/api/http.uts'
 	import { isINT } from '@/common/config.uts'
 	import i18n from '@/i18n'

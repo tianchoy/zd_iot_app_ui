@@ -15,6 +15,7 @@ export const ApiUrl = {
     
     queryPkgInfoDetail: '/card/pkgInfo/gn/info/', // 查询套餐信息详情
     queryOrderListGn: '/order/pkgOrder/gn/list', // 查询订单国内列表
+    queryOrderList: '/order/pkgOrder/list', // 查询订单国际列表（VERSION_INT 分支引用；路径按 gn/list 约定推断，需与后端核对）
     queryOrderPackInfo: '/order/pkgOrder/getOrderPackGnInfo/', // 查询订单套餐信息
     queryPkgInfoList: '/card/pkgInfo/list', // 查询套餐信息列表
     addOrderGnH5: '/order/pkgOrder/gnH5/add', // 添加订单国内 H5

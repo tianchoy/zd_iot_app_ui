@@ -26,13 +26,17 @@
 			</view>
 		</view>
 
+		<view v-if="currencyMissing" class="currency-warn">
+			<text>订单货币信息缺失，暂无法发起支付，请联系客服处理后重试</text>
+		</view>
+
 		<text class="section">{{ $t('paymentMethod') }}</text>
 		<view class="method-card">
 			<view
 				v-for="(item, index) in options"
 				:key="item.value"
 				class="method"
-				:class="{ selected: selected == item.value }"
+				:class="{ selected: String(selected) === String(item.value) }"
 				@click="selectMethod(item.value)"
 			>
 				<view class="method-left">
@@ -44,7 +48,7 @@
 						<text v-if="item.desc" class="mdesc">{{ item.desc }}</text>
 					</view>
 				</view>
-				<view class="radio" :class="{ on: selected == item.value }"></view>
+				<view class="radio" :class="{ on: String(selected) === String(item.value) }"></view>
 			</view>
 			<view v-if="options.length == 0" class="empty">
 				<text>{{ $t('pleaseSelectPayment') }}</text>
@@ -57,19 +61,42 @@
 </template>
 
 <script setup lang="uts">
-	import { ref, onLoad } from 'vue'
+	import { ref } from 'vue'
 	import { queryOrderIntl, goPayIntl } from '@/api/http.uts'
 	import i18n from '@/i18n'
 
 	const t = (key: string): string => i18n.global.t(key) as string
 
+	// 防御性解码：上游对中文做 encodeURIComponent 后，uni H5 路由会再编码一次（%25 形式），
+	// 页面解析后拿到的是只解了一层的 %E6... 字符串。循环解码直到稳定，
+	// 无论被编几次都能还原成正常中文；已是明文中文时解码无副作用。
+	const safeDecode = (s: string): string => {
+		if (!s || typeof s !== 'string') return s
+		let cur = s
+		for (let i = 0; i < 3; i++) {
+			try {
+				const decoded = decodeURIComponent(cur)
+				if (decoded === cur) break
+				cur = decoded
+			} catch (e) {
+				break
+			}
+		}
+		return cur
+	}
+
 	const orderId = ref<string>('')
 	const msisdn = ref<string>('')
+	// 卡号（ rechargeNo）：专用于返回充值页导航；与 msisdn（真实 SIM 号）是两个标识
+	const rechargeNo = ref<string>('')
 	const countryCode = ref<string>('')
 	const pkgName = ref<string>('')
 	const orderDetail = ref<any>(null)
 	const options = ref<Array<any>>([])
 	const selected = ref<string>('')
+	// 订单货币缺失防御：currencyCode 为空时后端会把 null 透传给支付渠道（PayPal 报 CURRENCY_NOT_SUPPORTED），
+	// 前端提前拦截并给出明确提示，避免用户撞上看不懂的渠道报错。
+	const currencyMissing = ref(false)
 	// 图片加载失败重试：递增 key 强制重建 <image>，防抖避免多张图同时 403 打 N 次接口
 	const logoRetryKey = ref(0)
 	let logoRefreshing = false
@@ -79,18 +106,21 @@
 	onLoad((opt: UTSJSONObject) => {
 		const options = opt as any
 		orderId.value = options.orderId || ''
-		msisdn.value = options.msisdn || ''
-		countryCode.value = options.countryCode || ''
-		pkgName.value = options.pkgName || ''
+		msisdn.value = safeDecode(options.msisdn || '')
+		rechargeNo.value = safeDecode(options.rechargeNo || '')
+		countryCode.value = safeDecode(options.countryCode || '')
+		pkgName.value = safeDecode(options.pkgName || '')
 		getOrderDetail(orderId.value)
 	})
 
 	const backPath = () => {
-		if (!msisdn.value || !countryCode.value) {
+		// 返回充值页必须用 rechargeNo（卡号）；旧链路只传了 msisdn（其实是卡号）时回退用 msisdn
+		const no = rechargeNo.value.length > 0 ? rechargeNo.value : msisdn.value
+		if (!no || !countryCode.value) {
 			uni.navigateBack()
 		} else {
 			uni.reLaunch({
-				url: '/pages/recharge/recharge?rechargeNo=' + msisdn.value + '&country=' + countryCode.value + '&from=h5Search'
+				url: '/pages/recharge/recharge?rechargeNo=' + no + '&country=' + countryCode.value + '&from=h5Search'
 			})
 		}
 	}
@@ -102,15 +132,21 @@
 			uni.hideLoading()
 			if (res.code == 200 && res.data != null) {
 				orderDetail.value = res.data
+				const cc = res.data.currencyCode
+				currencyMissing.value = cc == null || String(cc).length == 0
 				const payTypeVos = res.data.payTypeVos || []
 				options.value = payTypeVos.map((item: any) => ({
 					label: item.payTypeName,
 					value: item.payTypeId,
 					logoUrl: item.logoUrl,
-					desc: item.payTypeDescribe
+					desc: item.payTypeDescribe,
+					// 支付分类：下单 goPay 时透传给后端，用于区分 stripe/payermax 等不同取凭证的流程；
+					// 兼容多种可能的字段名，都取不到时为空串
+					category: item.payTypeCategory ?? item.payCategory ?? item.category ?? ''
 				}))
 				if (options.value.length > 0) {
-					selected.value = options.value[0].value
+					// 统一转 String：后端 payTypeId 可能是数字，避免后续比较因类型不一致误判
+					selected.value = String(options.value[0].value)
 				}
 			} else {
 				uni.showToast({ title: res.msg || t('dataLoadFailed'), icon: 'none' })
@@ -137,14 +173,13 @@
 				// 显式转 String：UTS 编译到 App 时 any 直接写入 Map<string,string> 可能类型不匹配
 				urlById.set(String(item.payTypeId), String(item.logoUrl ?? ''))
 			})
-			options.value = options.value.map((item: any) => {
+			// 原地更新 logoUrl，绝不重建 options 数组：重建会让 Vue 回收/重建 DOM 节点，
+			// 重建瞬间用户点击会被吞掉（表现为「非第一项支付方式选不中」）。
+			options.value.forEach((item: any) => {
 				const fresh = urlById.get(String(item.value)) ?? ''
-				return {
-					label: item.label,
-					value: item.value,
-					desc: item.desc,
-					// 后端偶发返回空值时保留原图标，否则 v-if 会让图片消失且不再触发 @error
-					logoUrl: fresh.length > 0 ? fresh : item.logoUrl
+				// 后端偶发返回空值时保留原图标，否则 v-if 会让图片消失且不再触发 @error
+				if (fresh.length > 0 && fresh != item.logoUrl) {
+					item.logoUrl = fresh
 				}
 			})
 		} catch (error) {
@@ -164,19 +199,26 @@
 		}
 
 		const selectMethod = (value: string) => {
-		selected.value = value
+		// 统一转 String 存储，与模板比较逻辑一致，根除 Number/String 类型不一致的选中误判
+		selected.value = String(value)
 	}
 
 	const handlePay = async () => {
+		if (currencyMissing.value) {
+			uni.showToast({ title: '订单货币信息缺失，暂无法发起支付，请联系客服', icon: 'none' })
+			return
+		}
 		if (!selected.value) {
 			uni.showToast({ title: t('pleaseSelectPayment'), icon: 'none' })
 			return
 		}
 		uni.showLoading({ title: t('paying') })
+		// 取选中支付方式的分类码透传给后端（后端据此决定返回 approval_url 还是 stripe 凭证）
+		const sel = options.value.find((o: any) => String(o.value) === String(selected.value))
 		const data = {
 			orderId: orderId.value,
 			payChannelId: selected.value,
-			payTypeCategory: ''
+			payTypeCategory: sel?.category ?? ''
 		}
 		try {
 			const res = await goPayIntl(data)
@@ -186,6 +228,7 @@
 				return
 			}
 			const result = res.data as any
+			console.log('[intlPay] goPay 响应:', JSON.stringify(res.data))
 			const approval_url = result?.approval_url
 			const clientKey = result?.clientKey
 			const clientSecret = result?.clientSecret
@@ -264,6 +307,17 @@
 			font-size: 44rpx;
 			font-weight: 800;
 			color: #ef4444;
+		}
+	}
+	.currency-warn {
+		background: #fff7ed;
+		border: 1rpx solid #fdba74;
+		border-radius: 12rpx;
+		padding: 20rpx 24rpx;
+		margin-bottom: 20rpx;
+		text {
+			font-size: 26rpx;
+			color: #c2410c;
 		}
 	}
 	.section {
