@@ -16,6 +16,8 @@ export const enUS = {
   'payFailed': 'Payment Failed',
   'payLinkFailed': 'Failed to get payment link',
   'selectCurrency': 'Select Currency',
+  'emailPlaceholder': 'Email address',
+  'emailRequired': 'Please enter your email address',
   'or': 'or',
   'payNow': 'Pay Now',
   'paymentStatus': 'Payment Status',

@@ -16,6 +16,8 @@ export const frFR = {
   'payFailed': 'Paiement échoué',
   'payLinkFailed': 'Échec de l’obtention du lien de paiement',
   'selectCurrency': 'Choisir la devise',
+  'emailPlaceholder': 'Adresse e-mail',
+  'emailRequired': 'Veuillez saisir votre adresse e-mail',
   'or': 'ou',
   'payNow': 'Payer maintenant',
   'paymentStatus': 'Statut du paiement',

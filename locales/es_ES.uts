@@ -16,6 +16,8 @@ export const esES = {
   'payFailed': 'Pago fallido',
   'payLinkFailed': 'Error al obtener el enlace de pago',
   'selectCurrency': 'Seleccionar moneda',
+  'emailPlaceholder': 'Correo electrónico',
+  'emailRequired': 'Introduzca su correo electrónico',
   'or': 'o',
   'payNow': 'Pagar ahora',
   'paymentStatus': 'Estado del pago',

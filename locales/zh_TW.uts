@@ -16,6 +16,8 @@ export const zhTW = {
   'payFailed': '支付失敗',
   'payLinkFailed': '支付連結獲取失敗',
   'selectCurrency': '選擇貨幣',
+  'emailPlaceholder': '請輸入電子郵件地址',
+  'emailRequired': '請輸入電子郵件地址',
   'or': '或',
   'payNow': '立即支付',
   'paymentStatus': '支付狀態',

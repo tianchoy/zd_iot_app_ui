@@ -16,6 +16,8 @@ export const jaJP = {
   'payFailed': '支払い失敗',
   'payLinkFailed': '支払いリンクの取得に失敗',
   'selectCurrency': '通貨を選択',
+  'emailPlaceholder': 'メールアドレス',
+  'emailRequired': 'メールアドレスを入力してください',
   'or': 'または',
   'payNow': '今すぐ支払う',
   'paymentStatus': '支払い状況',

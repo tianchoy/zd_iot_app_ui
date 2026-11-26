@@ -16,6 +16,8 @@ export const koKR = {
   'payFailed': '결제 실패',
   'payLinkFailed': '결제 링크를 가져오지 못했습니다',
   'selectCurrency': '통화 선택',
+  'emailPlaceholder': '이메일 주소',
+  'emailRequired': '이메일 주소를 입력해주세요',
   'or': '또는',
   'payNow': '지금 결제',
   'paymentStatus': '결제 상태',

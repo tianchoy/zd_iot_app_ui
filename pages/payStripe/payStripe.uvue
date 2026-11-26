@@ -12,7 +12,10 @@
 			<text class="divider-text">{{ $t('or') }}</text>
 			<view class="line"></view>
 		</view>
-		<view id="email-element" class="stripe-el"></view>
+		<!-- Stripe 官方邮箱输入框（Contact Details Element），必须在 Payment Element 之前 -->
+		<view id="contact-details-element" class="stripe-el" v-if="showStripeContact"></view>
+		<!-- 兼容回退：Session 未提供 Contact Details Element 时使用普通输入框 -->
+		<input v-if="!contactMounted" class="email-input" v-model="emailInput" :placeholder="$t('emailPlaceholder')" type="email" />
 		<view id="payment-element" class="stripe-el"></view>
 		<rice-button type="primary" width="100%" height="96rpx" class="pay-btn" @click="handleSubmit">{{ $t('payNow') }}</rice-button>
 	</view>
@@ -48,10 +51,15 @@
 	// 卡号（rechargeNo）：转发回 intlPay 后供其返回充值页导航用
 	const rechargeNo = ref<string>('')
 	const countryCode = ref<string>('')
+	// Checkout Session 要求邮箱：优先用 Stripe 的 Contact Details Element，缺失时用普通输入框
+	const showStripeContact = ref<boolean>(false)
+	const contactMounted = ref<boolean>(false)
+	const emailInput = ref<string>('')
+	let emailFromStripe = ''
 
 	let checkoutRef: any = null
 	let currencyEl: any = null
-	let emailEl: any = null
+	let contactEl: any = null
 	let paymentEl: any = null
 	let expressEl: any = null
 
@@ -64,6 +72,10 @@
 		msisdn.value = safeDecode(options.msisdn || '')
 		rechargeNo.value = safeDecode(options.rechargeNo || '')
 		countryCode.value = safeDecode(options.countryCode || '')
+		// 诊断：打印凭证前缀（不打印完整密钥），确认 clientKey/clientSecret 是否配对且非空
+		console.log('[payStripe-debug] onLoad clientKey =', clientKey.value ? clientKey.value.substring(0, 12) + '...' : '(空)',
+			'| clientSecret =', clientSecret.value ? clientSecret.value.substring(0, 12) + '...' : '(空)',
+			'| orderId =', orderId.value)
 		if (!clientKey.value || !clientSecret.value) {
 			uni.showToast({ title: t('missingParams'), icon: 'none' })
 		}
@@ -78,41 +90,131 @@
 		// #ifdef H5
 		try {
 			uni.showLoading({ title: t('loadingPayment'), mask: true })
-			// uni H5 是 SPA，页面切换不刷新 document：Stripe 已加载过就直接复用，避免重复注入 <script>
-			if ((window as any).Stripe == null) {
+			const w = window as any
+			// 根因（读 stripe.js 源码确认）：脚本末尾的全局赋值是
+			//   window.Stripe ? console.warn("loaded more than one time") : window.Stripe = _v
+			// 即【已有 window.Stripe 时永远不会覆盖】。之前迭代在 SPA 里加载过 v3/basil，
+			// 之后即使注入 dahlia 脚本，也只是打 warning、仍旧用旧实例；
+			// 而旧版的 initCheckoutElementsSdk 返回的对象没有 loadActions/createPaymentElement。
+			// 因此必须在注入前先清掉 window.Stripe 与旧 script，强制 dahlia 接管。
+			const clearAndLoad = async (): Promise<void> => {
+				// 移除历史注入的 stripe 脚本，避免复用旧版本文件
+				const olds = document.querySelectorAll('script[data-zd-stripe], script[src*="js.stripe.com"]')
+				olds.forEach((el) => { if (el.parentNode != null) el.parentNode.removeChild(el) })
+				// 关键：删除全局 Stripe，否则 dahlia 脚本不会覆盖它
+				w.Stripe = undefined
 				await new Promise<void>((resolve, reject) => {
 					const s = document.createElement('script')
-					// 必须用 Basil 及以上版本的 stripe.js：下方 initCheckout / createCurrencySelectorElement
-					// 是新版 Checkout Elements SDK API，旧 v3 通道会报
-					// "You must upgrade to the Basil release or higher to use initCheckout"
-					s.src = 'https://js.stripe.com/basil/stripe.js'
+					s.setAttribute('data-zd-stripe', '1')
+					s.src = 'https://js.stripe.com/dahlia/stripe.js?_v=' + Date.now()
 					s.onload = () => resolve()
 					s.onerror = () => reject(new Error('stripe script load failed'))
 					document.head.appendChild(s)
 				})
+				w.__zdStripeChannel = 'dahlia'
 			}
-			const Stripe = (window as any).Stripe
-			if (Stripe == null) throw new Error('Stripe 未加载')
+			// 每次进入支付页都强制干净加载 dahlia，杜绝任何 SPA 缓存的旧实例
+			await clearAndLoad()
+			const Stripe = w.Stripe
+			if (Stripe == null) throw new Error('Stripe 未加载（注入后仍为空）')
 			const stripe = Stripe(clientKey.value)
-			const checkout = await stripe.initCheckoutElementsSdk({
-				clientSecret: clientSecret.value,
-				elementsOptions: { appearance: { theme: 'flat' } },
-				adaptivePricing: { allowed: true }
-			})
-			checkoutRef = checkout
-			await nextTick()
-			currencyEl = checkout.createCurrencySelectorElement()
-			currencyEl.mount('#currency-selector-element')
-			emailEl = checkout.createEmailElement()
-			emailEl.mount('#email-element')
-			paymentEl = checkout.createPaymentElement()
-			paymentEl.mount('#payment-element')
+			// 关键修复：await 兼容同步/异步两种 SDK。
+			// dahlia 同步返回 checkout 对象；若误用旧版（异步）则返回 Promise，
+			// await 会把 Promise 解包成真正的 checkout，避免 "loadActions is not a function"。
+			// 参数形态（读 stripe.js 源码确认）：强制干净加载的 dahlia 无 beta header，
+			// variant = clover_dahlia_checkout_elements，其 schema(ui) 只接受 clientSecret；
+			// beta_6/v1 等变体才用 fetchClientSecret。两者都试，兼容后端不同 Session 版本。
+			let checkout: any = null
 			try {
-				expressEl = checkout.createExpressCheckoutElement()
-				expressEl.mount('#express-checkout-element')
+				checkout = await stripe.initCheckoutElementsSdk({
+					clientSecret: clientSecret.value,
+					elementsOptions: { appearance: { theme: 'flat' } },
+					adaptivePricing: { allowed: true }
+				})
+			} catch (e1: any) {
+				console.warn('[payStripe-debug] clientSecret 形态被拒，回退 fetchClientSecret:', e1?.message ?? e1)
+				checkout = await stripe.initCheckoutElementsSdk({
+					fetchClientSecret: () => Promise.resolve(clientSecret.value),
+					elementsOptions: { appearance: { theme: 'flat' } },
+					adaptivePricing: { allowed: true }
+				})
+			}
+			// 打印 checkout 实际形态，便于确认版本（正常应是对象且包含 loadActions）
+			const isPromise = checkout != null && typeof (checkout as any).then === 'function'
+			const hasLoad = checkout != null && typeof (checkout as any).loadActions === 'function'
+			const hasPay = checkout != null && typeof (checkout as any).createPaymentElement === 'function'
+			const ownKeys: string[] = []
+			if (checkout != null && typeof checkout === 'object') {
+				const keys = Object.keys(checkout as any)
+				for (let i = 0; i < keys.length && i < 25; i++) ownKeys.push(keys[i])
+			}
+			console.log('[payStripe-debug] checkout =', checkout != null,
+				'| 是否 Promise =', isPromise, '| loadActions =', hasLoad, '| createPaymentElement =', hasPay,
+				'| sdkVersion =', (checkout as any)?._sdkVersion ?? '(无)', '| keys =', JSON.stringify(ownKeys),
+				'| clientSecret前缀 =', clientSecret.value.substring(0, 3))
+			if (!hasLoad || !hasPay) {
+				throw new Error('Stripe Checkout SDK 版本不匹配（缺少 loadActions/createPaymentElement）')
+			}
+			checkoutRef = checkout
+			// 先渲染 Contact Details Element 容器，再挂载（H5 下容器由 v-if 控制）
+			showStripeContact.value = true
+			await nextTick()
+			// 逐个确认容器与方法存在：createCurrencySelectorElement 仅在 Adaptive Pricing 启用时挂载，
+			// createExpressCheckoutElement 受 Session 配置影响，均做存在性检查，缺失则跳过。
+			const mountOne = (method: string, selector: string, name: string): any => {
+				const factory = (checkout as any)[method]
+				if (typeof factory !== 'function') {
+					console.warn('[payStripe-debug] checkout 无方法:', method, '(Session 未启用该能力，跳过)')
+					return null
+				}
+				const target = document.querySelector(selector)
+				console.log('[payStripe-debug] mount', name, '→ 容器存在:', target != null)
+				if (target == null) return null
+				const el = factory.call(checkout)
+				el.mount(target as HTMLElement)
+				return el
+			}
+			currencyEl = mountOne('createCurrencySelectorElement', '#currency-selector-element', 'currencySelector')
+			// Checkout Session 的 confirm() 必须拿到邮箱。优先挂载 Stripe 官方邮箱输入框；
+			// 它自带校验并在 change 事件中给出 event.value.email。
+			try {
+				contactEl = mountOne('createContactDetailsElement', '#contact-details-element', 'contactDetails')
 			} catch (e) {
-				// 环境不支持快捷支付时忽略
+				console.warn('[payStripe-debug] Contact Details Element 不可用，回退普通输入框:', e)
+				contactEl = null
+			}
+			if (contactEl != null) {
+				contactMounted.value = true
+				contactEl.on('change', (event: any) => {
+					emailFromStripe = event?.value?.email ?? ''
+				})
+			} else {
+				// Session 不支持该 Element 时隐藏空容器，显示回退输入框
+				showStripeContact.value = false
+			}
+			paymentEl = mountOne('createPaymentElement', '#payment-element', 'payment')
+			try {
+				expressEl = mountOne('createExpressCheckoutElement', '#express-checkout-element', 'expressCheckout')
+			} catch (e) {
 				console.warn('Express Checkout 不可用:', e)
+			}
+			if (paymentEl == null) {
+				console.error('[payStripe-debug] 核心 Payment Element 挂载失败，无法支付')
+				uni.showToast({ title: '支付组件加载失败，请联系客服', icon: 'none' })
+				return
+			}
+			console.log('[payStripe-debug] 全部 Element 挂载完成')
+			// 主动加载 Session 状态：Element 一直显示骨架屏，通常是这一步失败（Session 无效/过期/环境不匹配）
+			try {
+				const actionsResult = await checkout.loadActions()
+				console.log('[payStripe-debug] loadActions 结果:', JSON.stringify(actionsResult?.type),
+					'| error:', JSON.stringify(actionsResult?.error ?? null))
+				if (actionsResult?.type !== 'success') {
+					uni.showToast({ title: '支付会话加载失败，请返回重试', icon: 'none' })
+				}
+			} catch (e) {
+				console.error('[payStripe-debug] loadActions 抛错:', e)
+				uni.showToast({ title: '支付会话加载失败，请返回重试', icon: 'none' })
 			}
 		} catch (err: any) {
 			console.error('Stripe 初始化失败:', err)
@@ -125,15 +227,30 @@
 
 	const handleSubmit = async () => {
 		// #ifdef H5
-		if (checkoutRef == null) {
+		if (checkoutRef == null || typeof checkoutRef.loadActions !== 'function') {
+			console.error('[payStripe-debug] 提交时 checkout 未就绪')
 			uni.showToast({ title: t('payFailedDesc'), icon: 'none' })
+			return
+		}
+		// Stripe Checkout Session 强制要求邮箱：Contact Details Element 有值就用它，否则用回退输入框
+		const email = ((contactMounted.value ? emailFromStripe : emailInput.value) ?? '').trim()
+		if (email === '') {
+			uni.showToast({ title: t('emailRequired'), icon: 'none' })
 			return
 		}
 		try {
 			uni.showLoading({ title: t('paying'), mask: true })
 			const result = await checkoutRef.loadActions()
-			if (result.type !== 'success') throw new Error('loadActions failed')
-			const confirmResult = await result.actions.confirm()
+			if (result?.type !== 'success') {
+				console.error('[payStripe-debug] 提交时 loadActions 失败:', JSON.stringify(result?.error ?? null))
+				throw new Error('loadActions failed')
+			}
+			console.log('[payStripe-debug] 提交邮箱来源:', contactMounted.value ? 'stripeElement' : 'input', '| 已填写:', email.length > 0)
+			// Contact Details Element 挂载时 Stripe 自己读取邮箱，此时传 email 会报
+			// "You cannot set email in confirm() while the Contact Details Element is mounted"；
+			// 只有回退输入框场景才需要显式传 email。
+			const confirmOptions: any = contactMounted.value ? {} : { email: email }
+			const confirmResult = await result.actions.confirm(confirmOptions)
 			if (confirmResult != null && confirmResult?.error) {
 				uni.hideLoading()
 				uni.showToast({ title: confirmResult.error.message || t('payFailed'), icon: 'none' })
@@ -150,6 +267,7 @@
 				}, 1000)
 			}
 		} catch (err: any) {
+			console.error('[payStripe-debug] 提交支付异常:', err)
 			uni.hideLoading()
 			uni.showToast({ title: t('payFailedDesc'), icon: 'none' })
 		}
@@ -173,7 +291,7 @@
 	onUnmounted(() => {
 		// #ifdef H5
 		if (currencyEl != null && currencyEl.destroy) currencyEl.destroy()
-		if (emailEl != null && emailEl.destroy) emailEl.destroy()
+		if (contactEl != null && contactEl.destroy) contactEl.destroy()
 		if (paymentEl != null && paymentEl.destroy) paymentEl.destroy()
 		if (expressEl != null && expressEl.destroy) expressEl.destroy()
 		checkoutRef = null
@@ -210,6 +328,14 @@
 		padding: 8rpx 16rpx;
 		margin-bottom: 20rpx;
 		min-height: 20rpx;
+	}
+	.email-input {
+		background: #ffffff;
+		border-radius: 16rpx;
+		padding: 24rpx 28rpx;
+		margin-bottom: 20rpx;
+		font-size: 28rpx;
+		color: #1e293b;
 	}
 	.divider {
 		display: flex;

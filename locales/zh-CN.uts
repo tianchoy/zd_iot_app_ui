@@ -16,6 +16,8 @@ export const zhCN = {
   'payFailed': '支付失败',
   'payLinkFailed': '支付链接获取失败',
   'selectCurrency': '选择货币',
+  'emailPlaceholder': '请输入邮箱地址',
+  'emailRequired': '请输入邮箱地址',
   'or': '或',
   'payNow': '立即支付',
   'paymentStatus': '支付状态',
