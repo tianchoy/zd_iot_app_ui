@@ -18,6 +18,24 @@ export const localeList = [
   { code: 'fr-FR', name: 'Français' }
 ]
 
+/**
+ * 把系统语言（如 en_US / zh-Hans-CN / ja）归一到语料支持的 locale code。
+ * 与 api/Request.uts 的 Content-Language 取同一个来源，避免界面与接口数据语言错位。
+ */
+export function resolveLocale(lang: string): string {
+  const lower = lang.toLowerCase().replace('_', '-')
+  if (lower.startsWith('zh')) {
+    if (lower.includes('tw') || lower.includes('hant') || lower.includes('hk') || lower.includes('mo')) return 'zh-TW'
+    return 'zh-CN'
+  }
+  for (const item of localeList) {
+    const code = item.code.toLowerCase()
+    const short = code.split('-')[0]
+    if (lower === code || lower === short || lower.startsWith(short + '-')) return item.code
+  }
+  return 'en-US'
+}
+
 const i18n = createI18n({
   // 使用 uni.getStorageSync('uVueI18nLocale') 能获取上次退出应用后保存的语言
   locale: 'zh-CN', // 默认显示语言

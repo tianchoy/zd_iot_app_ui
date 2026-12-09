@@ -1,6 +1,5 @@
 <script setup lang="uts">
-	import i18n, { applyLocaleToNative } from './i18n';
-	import {getStorageSync} from '@/common/config' //uVueI18nLocale
+	import i18n, { applyLocaleToNative, resolveLocale } from './i18n';
 	const t = (key: string): string => i18n.global.t(key) as string
 	// #ifdef APP-ANDROID || APP-HARMONY
 	let firstBackTime = 0
@@ -9,11 +8,10 @@
 	let hasUpdate = false
 
 	onLaunch(() => {
-		// 恢复上一次保存的界面语言（国际化版本支持 7 国语言切换）
-		const savedLocale = getStorageSync('uVueI18nLocale')
-		if (savedLocale != null && savedLocale.length > 0) {
-			i18n.global.locale.value = savedLocale
-		}
+		// 界面语言与接口数据语言同源：api/Request.uts 的 Content-Language 来自系统语言，
+		// 这里也按系统语言初始化，避免「接口是英文、公共部分是中文」。
+		const systemInfo = uni.getSystemInfoSync()
+		i18n.global.locale.value = resolveLocale(systemInfo.language ?? 'zh_CN')
 		applyLocaleToNative()
 		// #ifndef MP
 		  uni.loadFontFace({
