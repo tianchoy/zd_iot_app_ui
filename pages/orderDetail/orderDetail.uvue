@@ -232,6 +232,7 @@
 		statusMap.set('3', t('statusPayFailed'))
 		statusMap.set('4', t('statusPartialRefund'))
 		statusMap.set('5', t('statusFullRefund'))
+		statusMap.set('7', t('paying'))
 		return statusMap.get(status) ?? status ?? t('unknown')
 	}
 
@@ -244,6 +245,7 @@
 		typeMap.set('3', 'error')
 		typeMap.set('4', 'error')
 		typeMap.set('5', 'error')
+		typeMap.set('7', 'paying')
 		return typeMap.get(status) ?? 'primary'
 	}
 
