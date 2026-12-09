@@ -2,7 +2,7 @@
 	<!-- #ifndef MP-WEIXIN -->
 	<topNavBar :title="$t('pay')" :show-back="true" @back="backPath" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
 	<!-- #endif -->
-	<view class="container">
+	<scroll-view class="container" scroll-y :enhanced="true">
 		<view class="order-card">
 			<text class="title">{{ $t('orderInfo') }}</text>
 			<view class="row" v-if="orderDetail?.pkgName">
@@ -27,7 +27,7 @@
 		</view>
 
 		<view v-if="currencyMissing" class="currency-warn">
-			<text>订单货币信息缺失，暂无法发起支付，请联系客服处理后重试</text>
+			<text>{{ $t('currencyMissing') }}</text>
 		</view>
 
 		<text class="section">{{ $t('paymentMethod') }}</text>
@@ -54,7 +54,7 @@
 				<text>{{ $t('pleaseSelectPayment') }}</text>
 			</view>
 		</view>
-	</view>
+	</scroll-view>
 	<view class="bottom-bar">
 		<rice-button type="primary" width="100%" height="96rpx" @click="handlePay">{{ $t('confirmPay') }}</rice-button>
 	</view>
@@ -205,7 +205,7 @@
 
 	const handlePay = async () => {
 		if (currencyMissing.value) {
-			uni.showToast({ title: '订单货币信息缺失，暂无法发起支付，请联系客服', icon: 'none' })
+			uni.showToast({ title: t('currencyMissingShort'), icon: 'none' })
 			return
 		}
 		if (!selected.value) {
@@ -269,6 +269,7 @@
 		flex-direction: column;
 		background-color: #f4f7fb;
 		flex: 1;
+		min-height: 0;
 		padding: 24rpx;
 	}
 	.order-card {

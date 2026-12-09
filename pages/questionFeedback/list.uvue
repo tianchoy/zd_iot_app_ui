@@ -1,6 +1,6 @@
 <template>
 	<!-- #ifndef MP-WEIXIN -->
-	<topNavBar title="我的反馈" :show-back="true" @back="goBack" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
+	<topNavBar :title="$t('myFeedback')" :show-back="true" @back="goBack" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
 	<!-- #endif -->
 	<view class="page-container">
 		<!-- 卡号筛选入口：默认展示「我提交的反馈」，输入卡号可查该卡的历史反馈（老数据没有提交人归属） -->
@@ -8,13 +8,13 @@
 			<view class="search-value">
 				<rice-input
 					v-model="inputCardNo"
-					placeholder="按卡号筛选（留空看我的反馈）"
+					:placeholder="$t('filterPlaceholder')"
 					class="search-input"
 				></rice-input>
-				<rice-button type="primary" color="#1989fa" textColor="#ffffff" height="100%" @click="handleQuery">查询</rice-button>
-				<rice-button type="default" textColor="#606266" height="100%" @click="handleReset">全部</rice-button>
+				<rice-button type="primary" color="#1989fa" textColor="#ffffff" height="100%" @click="handleQuery">{{ $t('queryButton') }}</rice-button>
+				<rice-button type="default" textColor="#606266" height="100%" @click="handleReset">{{ $t('all') }}</rice-button>
 			</view>
-			<view class="search-tip" v-if="filterCardNo.length > 0">当前筛选卡号：{{ filterCardNo }}</view>
+			<view class="search-tip" v-if="filterCardNo.length > 0">{{ $t('filterCardNo') }}{{ filterCardNo }}</view>
 		</view>
 
 		<!-- 反馈列表 -->
@@ -25,11 +25,11 @@
 				</view>
 				<view class="item-content">{{ item.feedbackContent || '-' }}</view>
 				<view v-if="item.replyContent" class="latest-reply">
-					<text class="latest-reply-label">最新回复</text>
+					<text class="latest-reply-label">{{ $t('latestReply') }}</text>
 					<text class="latest-reply-content">{{ item.replyContent }}</text>
 				</view>
-				<view class="order-no">接入号：{{ item.msisdn || '-' }}</view>
-				<view class="order-no">订单编号：{{ item.orderNo || '-' }}</view>
+				<view class="order-no">{{ $t('accessNoColon') }}{{ item.msisdn || '-' }}</view>
+				<view class="order-no">{{ $t('orderNumberColon') }}{{ item.orderNo || '-' }}</view>
 				<view class="item-footer">
 					<text class="time">{{ item.createTime }}</text>
 					<rice-tag :type="getStatusType(item.status)" :text="getStatusText(item.status)" size="small" plain-fill></rice-tag>
@@ -47,6 +47,9 @@
 <script setup lang="uts">
 	import { ref, computed } from 'vue'
 	import { getFeedbackList } from '@/api/http.uts'
+	import i18n from '@/i18n'
+
+	const t = (key: string): string => i18n.global.t(key) as string
 
 	// H5 下页面参数（query）会被当作组件 attrs 透传，而本页根节点是
 	// 「条件编译的 topNavBar + 容器」这种多根结构，Vue 无法自动继承 → 控制台刷警告。
@@ -78,8 +81,8 @@
 	const filterCardNo = ref('')
 
 	const emptyText = computed<string>(() => filterCardNo.value.length > 0
-		? '未查询到该卡号的反馈，请确认卡号是否正确'
-		: '暂无反馈记录')
+		? t('noFeedbackForCard')
+		: t('noFeedback'))
 
 	// 获取状态标签类型
 	const getStatusType = (status: string): string => {
@@ -94,10 +97,10 @@
 	// 获取状态文字
 	const getStatusText = (status: string): string => {
 		const textMap = new Map<string, string>()
-		textMap.set('0', '待处理')
-		textMap.set('1', '处理中')
-		textMap.set('2', '已回复')
-		textMap.set('3', '已关闭')
+		textMap.set('0', t('statusPendingHandle'))
+		textMap.set('1', t('statusProcessing'))
+		textMap.set('2', t('statusReplied'))
+		textMap.set('3', t('close'))
 		return textMap.get(status) ?? status
 	}
 
@@ -115,9 +118,9 @@
 				// 无登录态且未带卡号时后端返回「请提供rechargeNo」，转成用户能理解的引导
 				if (msg.indexOf('rechargeNo') >= 0) {
 					feedbackList.value = []
-					uni.showToast({ title: '请先进入卡详情再查看反馈', icon: 'none' })
+					uni.showToast({ title: t('feedbackNoCardView'), icon: 'none' })
 				} else {
-					uni.showToast({ title: msg.length > 0 ? msg : '查询失败', icon: 'none' })
+					uni.showToast({ title: msg.length > 0 ? msg : t('queryFailed'), icon: 'none' })
 				}
 			}
 		} catch (error) {
@@ -131,7 +134,7 @@
 	const handleQuery = async () => {
 		const cardNo = inputCardNo.value.trim()
 		if (cardNo.length === 0) {
-			uni.showToast({ title: '请输入卡号', icon: 'none' })
+			uni.showToast({ title: t('pleaseInputCardNo'), icon: 'none' })
 			return
 		}
 		filterCardNo.value = cardNo

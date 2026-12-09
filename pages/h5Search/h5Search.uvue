@@ -1,6 +1,6 @@
 <template>
 	<!-- #ifndef MP-WEIXIN -->
-	<topNavBar title="查询卡号" :show-back="false" textColor="#333" :showCapsule="false"></topNavBar>
+	<topNavBar :title="$t('queryCard')" :show-back="false" textColor="#333" :showCapsule="false"></topNavBar>
 	<!-- #endif -->
 	<view class="container">
 		<!-- 候选展开时的全屏遮罩：点空白处收起。刻意不用 blur 收起，避免与候选点击抢时序。
@@ -9,20 +9,20 @@
 		<view class="main-content">
 			<!-- 标题区域 -->
 			<view class="title-section">
-				<text class="main-title">快捷充值</text>
-				<text class="sub-title">输入卡号，快速查询缴费</text>
-				<text class="desc-text">支持短信链接、二维码、APP跳转进入H5页面，未登录</text>
-				<text class="desc-text">也可直接充值。</text>
+				<text class="main-title">{{ $t('quickRecharge') }}</text>
+				<text class="sub-title">{{ $t('subtitleQuery') }}</text>
+				<text class="desc-text">{{ $t('descOne') }}</text>
+				<text class="desc-text">{{ $t('descTwo') }}</text>
 			</view>
 			
 			<!-- 卡号查询卡片 -->
 			<view class="card-box">
-				<view class="card-label">卡号查询</view>
-				<view class="search-tips">请输入卡号,或点击输入框右侧扫描图标识别卡号</view>
+				<view class="card-label">{{ $t('cardQuery') }}</view>
+				<view class="search-tips">{{ $t('searchTips') }}</view>
 				<view class="search-value">
 					<input
 						v-model="cardNumber"
-						placeholder="请输入卡号,或扫描图标识别卡号"
+						:placeholder="$t('searchPlaceholder')"
 						class="search-input"
 						@input="handleInput"
 						@focus="handleInputFocus"
@@ -47,26 +47,26 @@
 				
 				<!-- 选择国家/地区 -->
 				<view class="select-country-wrapper" v-if="isINT()">
-					<view class="select-label">选择国家/地区</view>
+					<view class="select-label">{{ $t('selectCountry') }}</view>
 					<view class="select-trigger" @tap="openSelectCountry">
 						<text class="select-value" :class="{ placeholder: !selectedCountry }">
-							{{ selectedCountryLabel || '请选择国家/地区' }}
+							{{ selectedCountryLabel || $t('pleaseSelectCountry') }}
 						</text>
 						<text class="select-arrow">▼</text>
 					</view>
 				</view>
 				
 				<view class="query-btn" @click="handleQuery">
-					<text class="query-btn-text">查询缴费</text>
+					<text class="query-btn-text">{{ $t('query') }}</text>
 				</view>
 			</view>
 			
 			<!-- 使用说明 -->
 			<view class="instruction-box">
-				<view class="instruction-title">使用说明</view>
+				<view class="instruction-title">{{ $t('usageGuide') }}</view>
 				<view class="instruction-list">
-					<text class="instruction-item">1.H5支持未登录快速充值。</text>
-					<text class="instruction-item">2.APP跳转场景可直接进入充值首页，无需经过本入口页。</text>
+					<text class="instruction-item">{{ $t('guideOne') }}</text>
+					<text class="instruction-item">{{ $t('guideTwo') }}</text>
 				</view>
 			</view>
 		</view>
@@ -79,7 +79,7 @@
 		@close="onPopupClose"
 	>
 		<view class="popup-header">
-			<text class="popup-title">选择国家/地区</text>
+			<text class="popup-title">{{ $t('selectCountry') }}</text>
 		</view>
 		
 		<SearchSelect
@@ -88,7 +88,7 @@
 			:options="countryOptions"
 			maxHeight="800rpx"
 			minHeight="800rpx"
-			search-placeholder="搜索国家/地区名称"
+			:search-placeholder="$t('searchCountry')"
 			@change="onCountryChange"
 		/>
 	</rice-popup>
@@ -101,6 +101,8 @@
 	import type { CountryData } from '@/api/types.uts'
 	import {isINT,isCN,setStorageSync} from '@/common/config.uts'
 	import { CardNoHistory } from '@/utils/cardNoHistory.uts'
+	import i18n from '@/i18n'
+	const t = (key: string): string => i18n.global.t(key) as string
 	
 	const cardNumber = ref<string>('')
 	
@@ -164,21 +166,21 @@
 					return true
 				} else {
 					uni.showToast({
-						title: '卡号无效',
+						title: t('invalidCard'),
 						icon: 'none'
 					})
 					return false
 				}
 			} else {
 				uni.showToast({
-					title: res.msg || '验证失败',
+					title: res.msg || t('verifyFailed'),
 					icon: 'none'
 				})
 				return false
 			}
 		} catch (error) {
 			uni.showToast({
-				title: error.msg || '卡号无效',
+				title: error.msg || t('invalidCard'),
 				icon: 'none'
 			})
 			return false
@@ -239,20 +241,20 @@
 		const keyword = cardNumber.value.trim()
 		if (!keyword) {
 			uni.showToast({
-				title: '请输入卡号',
+				title: t('pleaseInputCardNo'),
 				icon: 'none'
 			})
 			return
 		}
 		if (isINT() && !selectedCountry.value) {
 			uni.showToast({
-				title: '请选择国家/地区',
+				title: t('pleaseSelectCountry'),
 				icon: 'none'
 			})
 			return
 		}
 		uni.showToast({
-			title: '查询中...',
+			title: t('querying'),
 			icon: 'loading'
 		})
 		const isValid = await CardVerify(keyword)
@@ -285,7 +287,7 @@
 			cardNumber.value = result
 			showHistory.value = false
 			uni.showToast({
-				title: '扫码成功',
+				title: t('scanSuccess'),
 				icon: 'success'
 			})
 		}

@@ -1,93 +1,443 @@
-// Français (France)
+// 简体中文（默认语言）
 export const frFR = {
   'recharge': 'Recharger',
   'pay': 'Payer',
-  'paymentMethod': 'Mode de paiement',
+  'paymentMethod': 'Moyen de paiement',
   'orderInfo': 'Informations de commande',
-  'orderNo': 'Nº de commande',
+  'orderNo': 'Numéro de commande',
   'pkgName': 'Nom du forfait',
-  'validityPeriod': 'Validité',
+  'validityPeriod': 'Durée de validité',
   'availableRegions': 'Régions disponibles',
   'amount': 'Montant',
   'confirmPay': 'Confirmer le paiement',
-  'pleaseSelectPayment': 'Veuillez sélectionner un mode de paiement',
-  'paying': 'Paiement en cours...',
+  'confirmPayInfo': 'Confirmer les informations de paiement',
+  'pleaseSelectPayment': 'Veuillez sélectionner un moyen de paiement',
+  'paying': 'Paiement en cours',
   'paySuccess': 'Paiement réussi',
-  'payFailed': 'Paiement échoué',
-  'payLinkFailed': 'Échec de l’obtention du lien de paiement',
+  'payFailed': 'Échec du paiement',
+  'payLinkFailed': 'Impossible d\'obtenir le lien de paiement',
   'selectCurrency': 'Choisir la devise',
-  'emailPlaceholder': 'Adresse e-mail',
+  'emailPlaceholder': 'Veuillez saisir votre adresse e-mail',
   'emailRequired': 'Veuillez saisir votre adresse e-mail',
   'or': 'ou',
   'payNow': 'Payer maintenant',
   'paymentStatus': 'Statut du paiement',
-  'loading': 'Chargement...',
-  'loadingPayment': 'Chargement des modes de paiement',
-  'payFailedDesc': 'Paiement échoué, veuillez réessayer',
+  'loading': 'Chargement',
+  'loadingPayment': 'Chargement des moyens de paiement',
+  'payFailedDesc': 'Le paiement a échoué, veuillez réessayer',
   'orderDetail': 'Détails de la commande',
-  'createTime': 'Heure de commande',
-  'payTime': 'Heure de paiement',
-  'day': 'jours',
+  'createTime': 'Date de commande',
+  'payTime': 'Date de paiement',
+  'day': 'jour',
   'month': 'mois',
   'language': 'Langue',
   'selectLanguage': 'Choisir la langue',
   'back': 'Retour',
   'home': 'Accueil',
-  'my': 'Moi',
-  'queryCard': 'Consulter la carte',
+  'my': 'Mon compte',
+  'queryCard': 'Vérifier le numéro de carte',
   'pleaseInputCardNo': 'Veuillez saisir le numéro de carte',
-  'country': 'Pays/Région',
-  'pleaseSelectCountry': 'Veuillez sélectionner un pays/région',
-  'query': 'Consulter et recharger',
+  'country': 'Pays/région',
+  'pleaseSelectCountry': 'Veuillez sélectionner un pays ou une région',
+  'query': 'Vérifier la recharge',
   'cardNumber': 'Numéro de carte',
   'traffic': 'Données',
   'currentPlan': 'Forfait actuel',
-  'expiration': 'Expiration',
+  'expiration': 'Date d\'expiration',
   'currentStatus': 'Statut actuel',
   'myPackages': 'Mes forfaits',
-  'orderRecord': 'Historique de recharge',
+  'orderRecord': 'Historique des recharges',
   'noPackages': 'Aucun forfait disponible',
-  'discount': 'Réduction',
-  'originalPrice': 'Original',
-  'preferentialPrice': 'Prix promo',
-  'dataLoadFailed': 'Échec du chargement des données',
-  'missingParams': 'Paramètres manquants',
-  'goPay': 'Payer',
+  'discount': 'Remise',
+  'originalPrice': 'Prix d\'origine',
+  'preferentialPrice': 'Prix remisé',
+  'dataLoadFailed': 'Impossible de charger les données',
+  'missingParams': 'Paramètres requis manquants',
+  'goPay': 'Aller au paiement',
   'pleaseSelectPlan': 'Veuillez sélectionner un forfait',
   // recharge 页文案
-  'rechargeHome': 'Recharge',
-  'opening': 'Ouverture…',
-  'cardInfo': 'Infos carte',
+  'rechargeHome': 'Page d\'accueil de la recharge',
+  'opening': 'Ouverture en cours…',
+  'cardInfo': 'Informations de la carte',
   'unknown': 'Inconnu',
   'used': 'Utilisé',
   'remaining': 'Restant',
-  'totalFlow': 'Total',
-  'cardPlans': 'Mes forfaits',
+  'totalFlow': 'Volume total de données',
+  'cardPlans': 'Forfaits de la carte',
   'pkgTab': 'Forfaits',
-  'refillTab': 'Options',
+  'refillTab': 'Recharges de données',
   'noPkgAvailable': 'Aucun forfait disponible',
-  'noRefillAvailable': 'Aucune option disponible',
+  'noRefillAvailable': 'Aucune recharge de données disponible',
   'currentAmount': 'Montant du forfait actuel',
-  'wechatLabel': 'WeChat : ',
-  'addWechatTip': "Ajoutez notre WeChat pour être servi",
-  'servicePhone': 'Tél. : ',
+  'wechatLabel': 'WeChat :',
+  'addWechatTip': 'Veuillez ajouter le service client pour être accompagné',
+  'servicePhone': 'Téléphone du service client :',
   'makeCall': 'Appeler',
-  'noPkgSelectable': 'Aucun forfait à sélectionner',
-  'noRefillSelectable': 'Aucune option à sélectionner',
-  'selectPkgFirst': "Veuillez d'abord sélectionner un forfait",
+  'noPkgSelectable': 'Aucun forfait disponible',
+  'noRefillSelectable': 'Aucune recharge de données disponible',
+  'selectPkgFirst': 'Veuillez d\'abord sélectionner un forfait',
   'orderFailed': 'Échec de la commande',
-  'orderFailedRetry': 'Échec de la commande, veuillez réessayer plus tard',
-  'cardInfoNotLoaded': 'Infos carte non chargées, veuillez réessayer plus tard',
-  'selectPayFirst': 'Veuillez sélectionner un moyen de paiement',
+  'orderFailedRetry': 'La commande a échoué, veuillez réessayer plus tard',
+  'cardInfoNotLoaded': 'Les informations de la carte ne sont pas encore chargées, veuillez réessayer plus tard',
+  'selectPayFirst': 'Veuillez d\'abord sélectionner un moyen de paiement',
   'payCanceled': 'Paiement annulé',
-  'payConfirming': 'Paiement en cours de confirmation, consultez la liste des commandes plus tard',
-  'cardInfoFailed': 'Échec de la récupération des infos carte',
-  'cardNoMissing': "Numéro de carte manquant. Veuillez revenir depuis l'application.",
-  'loginFailed': 'Échec de connexion, veuillez réessayer',
-  'cardNotExist': 'Numéro de carte introuvable',
-  'callFailed': "Échec de l'appel, veuillez réessayer",
-  'payCanceledRetry': 'Paiement annulé, veuillez payer à nouveau',
-  'payFailedRetry': 'Paiement échoué, veuillez payer à nouveau'
+  'payConfirming': 'Confirmation du paiement en cours, veuillez consulter la liste des commandes ultérieurement',
+  'cardInfoFailed': 'Impossible de récupérer les informations de la carte',
+  'cardNoMissing': 'Numéro de carte manquant, veuillez accéder à nouveau depuis l\'APP',
+  'loginFailed': 'Échec de la connexion, veuillez réessayer',
+  'cardNotExist': 'Le numéro de carte n\'existe pas',
+  'callFailed': 'Échec de l\'appel, veuillez réessayer',
+  'payCanceledRetry': 'Paiement annulé, veuillez effectuer un nouveau paiement',
+  'payFailedRetry': 'Le paiement a échoué, veuillez effectuer un nouveau paiement',
+  // 通用
+  'all': 'Tout',
+  'queryButton': 'Rechercher',
+  'none': 'Aucun',
+  'cancel': 'Annuler',
+  'submit': 'Soumettre',
+  'close': 'Fermer',
+  'tip': 'Info',
+  'gotIt': 'Compris',
+  'later': 'Plus tard',
+  'and': 'et',
+  'plusSuffix': 'Connexion',
+  'icp': 'Enregistrement ICP',
+  'progress': 'Progression',
+  'noData': 'Aucune donnée',
+  'searchKeyword': 'Veuillez saisir un mot-clé',
+  'verifyFailed': 'Échec de la vérification',
+  'queryFailed': 'Échec de la recherche',
+  'queryFailedRetry': 'La recherche a échoué, veuillez réessayer plus tard',
+  'networkRetry': 'Erreur réseau, veuillez réessayer plus tard',
+  'networkRetryShort': 'Problème réseau, veuillez réessayer',
+  'networkCheck': 'Problème réseau, veuillez vérifier votre connexion',
+  'networkError': 'Erreur réseau',
+  'requestFailed': 'Échec de la requête',
+  'badResponse': 'Format des données de réponse incorrect',
+  'loginExpired': 'Session expirée, veuillez vous reconnecter',
+  'loadingDots': 'Chargement...',
+  'scanSuccess': 'Scan du QR code réussi',
+  'loginFirst': 'Veuillez vous connecter d\'abord',
+  'loginRequiredFirst': 'Échec de la connexion, veuillez vous connecter d\'abord',
+  // 卡片
+  'card': 'Carte',
+  'cardQuery': 'Recherche de carte',
+  'inUse': 'En service',
+  'stopped': 'Suspendue',
+  'activatable': 'Activable',
+  'invalidCard': 'Numéro de carte invalide',
+  'noCardData': 'Aucune donnée de carte',
+  'currentCycle': 'Cycle actuel :',
+  'flowUsage': 'Utilisation des données',
+  'expirationTime': 'Date d\'expiration',
+  'expirationTimeColon': 'Date d\'expiration :',
+  'effectiveTime': 'Date de prise d\'effet',
+  'effectiveTimeColon': 'Date de prise d\'effet :',
+  'rechargeNow': 'Recharger',
+  'unknownPkg': 'Forfait inconnu',
+  'usedThisPeriod': 'Utilisé sur cette période',
+  'remainingThisPeriod': 'Restant sur cette période',
+  'usedFlow': 'Données utilisées',
+  'remainingFlow': 'Données restantes',
+  'cycle': 'Cycle',
+  'status': 'Statut',
+  'noPkgRecord': 'Aucun historique de forfait',
+  'noOrderRecord': 'Aucun historique de commande',
+  'noCardDetail': 'Aucun détail de carte',
+  'noPkg': 'Aucun forfait',
+  'currentCardNo': 'Numéro de carte actuel',
+  'bindCard': 'Associer la carte',
+  'unbindCard': 'Dissocier la carte',
+  'bound': 'Associée',
+  'bindNow': 'Associer',
+  'bindSuccess': 'Carte associée avec succès',
+  'bindFailed': 'Échec de l\'association',
+  'confirmUnbind': 'Confirmer la dissociation',
+  'confirmUnbindContent': 'Voulez-vous vraiment dissocier cette carte ?',
+  'unbindSuccess': 'Dissociation réussie',
+  'unbindFailed': 'Échec de la dissociation',
+  'abnormalCards': 'Cartes anormales',
+  'activeCards': 'Cartes en service',
+  'myCards': 'Mes cartes',
+  // 套餐
+  'pkgDetail': 'Détails du forfait',
+  'pkgType': 'Type de forfait',
+  'pkgFlow': 'Volume de données du forfait',
+  'statusPendingEffect': 'En attente de prise d\'effet',
+  'statusEffective': 'Actif',
+  'statusExpired': 'Expiré',
+  'statusInUsePkg': 'Forfait en service',
+  'statusTestPkg': 'Forfait de test',
+  'statusManagePkg': 'Forfait de gestion',
+  'statusOfficialPkg': 'Forfait officiel',
+  'statusAddonPkg': 'Forfait complémentaire',
+  'expireTime': 'Date d\'expiration',
+  'relatedOrderInfo': 'Informations de commande associées',
+  'relatedOrderNo': 'Numéro de commande associé',
+  'queryPkgDetailFailed': 'Impossible de récupérer les détails du forfait',
+  // 订单与支付
+  'myOrders': 'Mes commandes',
+  'noOrders': 'Aucune commande',
+  'orderNoLabel': 'Numéro de commande',
+  'orderStatus': 'Statut de la commande',
+  'payAmount': 'Montant payé',
+  'payFailReason': 'Raison de l\'échec du paiement',
+  'failReason': 'Raison de l\'échec',
+  'cancelTime': 'Date d\'annulation',
+  'refundTime': 'Date de remboursement',
+  'refundAmount': 'Montant remboursé',
+  'pendingAmount': 'Montant à payer',
+  'payRemainingTime': 'Temps restant pour payer',
+  'payResult': 'Résultat du paiement',
+  'payConfirmingStatus': 'Confirmation du paiement en cours...',
+  'payPendingConfirm': 'Résultat du paiement en attente de confirmation',
+  'retryQueryPay': 'Relancer la vérification du paiement',
+  'viewOrder': 'Voir la commande',
+  'backCardDetail': 'Retour aux détails de la carte',
+  'retryPay': 'Payer à nouveau',
+  'statusPending': 'En attente de paiement',
+  'statusDone': 'Terminée',
+  'statusRefunded': 'Remboursée',
+  'statusCanceled': 'Annulée',
+  'statusPayFailed': 'Paiement échoué',
+  'statusPartialRefund': 'Remboursement partiel',
+  'statusFullRefund': 'Remboursement intégral',
+  'statusUnknown': 'Statut inconnu',
+  'feedbackButton': 'Signaler un problème',
+  'inputCardOrOrder': 'Saisissez un numéro de carte ou de commande pour rechercher',
+  'inputOrderOrCard': 'Saisissez le numéro de commande/carte',
+  'noMatchOrder': 'Aucune commande correspondante trouvée',
+  'orderNoMissing': 'Numéro de commande manquant, veuillez consulter la liste des commandes',
+  'cardNoMissingView': 'Informations du numéro de carte manquantes, veuillez consulter la liste des commandes',
+  'orderParamMissing': 'Paramètres de commande manquants, veuillez consulter la liste des commandes',
+  'orderNoEmpty': 'Le numéro de commande ne peut pas être vide',
+  'orderNotFound': 'Numéro de commande inexistant, veuillez retourner à la liste des commandes et réessayer',
+  'queryOrderFailed': 'Impossible de récupérer les détails de la commande',
+  'getOrderListFailed': 'Impossible de récupérer la liste des commandes',
+  'payExpired': 'Paiement expiré, veuillez passer une nouvelle commande',
+  'payParamMissing': 'Paramètres de paiement manquants, veuillez réessayer plus tard',
+  'openMiniProgramFailed': 'Impossible d\'ouvrir le mini-programme de paiement, veuillez réessayer',
+  'unsupportedPayMethod': 'Ce moyen de paiement n\'est pas pris en charge, veuillez en choisir un autre',
+  'payConfirmingWait': 'Confirmation du paiement en cours, veuillez vérifier le statut de la commande ultérieurement',
+  'openInWechat': 'Veuillez ouvrir dans WeChat sur mobile avant de payer',
+  'payInvokeFailed': 'Impossible de lancer le paiement, veuillez réessayer',
+  'oauthExpired': 'L\'autorisation du paiement via le compte officiel a expiré, veuillez rouvrir la page',
+  'payFailedLater': 'Le paiement a échoué, veuillez réessayer plus tard',
+  'wechatPayFailed': 'Échec du paiement WeChat, veuillez effectuer un nouveau paiement',
+  'tonglianPayFailed': 'Échec du paiement Tonglian, veuillez effectuer un nouveau paiement',
+  'payOrder': 'Payer la commande',
+  'cardNoEmptyConfirm': 'Le numéro de carte est vide ! Veuillez vérifier',
+  'payConfirmFailedRetry': 'Échec de la confirmation du paiement, veuillez réessayer plus tard',
+  'noPayMethodContact': 'Aucun moyen de paiement configuré, veuillez contacter le service client',
+  'noOrderInfo': 'Aucune information de commande à afficher, veuillez consulter la liste des commandes',
+  'orderNotPaid': 'La commande n\'a pas encore été payée, veuillez réessayer',
+  'currencyMissing': 'Informations sur la devise de la commande manquantes, paiement impossible pour le moment. Veuillez contacter le service client puis réessayer',
+  'currencyMissingShort': 'Informations sur la devise de la commande manquantes, paiement impossible pour le moment. Veuillez contacter le service client',
+  'payComponentFailed': 'Impossible de charger le composant de paiement, veuillez contacter le service client',
+  'paySessionFailed': 'Impossible de charger la session de paiement, veuillez revenir en arrière et réessayer',
+  'payableAmount': 'Montant à payer',
+  'selectPaymentMethod': 'Choisir un moyen de paiement',
+  'wechatNotEnabled': 'Le marchand n\'a pas activé WeChat Pay ; le paiement est indisponible dans WeChat pour le moment. Veuillez contacter le service client',
+  'wechatPay': 'Paiement WeChat',
+  'aliPay': 'Paiement Alipay',
+  'noPayMethodAvailable': 'Aucun moyen de paiement disponible, veuillez contacter le service client',
+  // 我的 / 登录
+  'myFeedback': 'Mes retours',
+  'faq': 'Questions fréquentes',
+  'login': 'Connexion',
+  'logout': 'Déconnexion',
+  'logoutSuccess': 'Déconnecté avec succès',
+  'feedbackNoCard': 'Veuillez d\'abord accéder aux détails de la carte avant d\'envoyer un retour',
+  'personalLogin': 'Connexion utilisateur particulier',
+  'agreementPrefix': 'J\'ai lu et j\'accepte',
+  'agreementName': '《Conditions d\'utilisation》',
+  'privacyName': '《Politique de confidentialité》',
+  'skipLogin': 'Ignorer la connexion',
+  'loginTitleDefault': 'Connexion Zhongdao Cloud Card',
+  'agreeFirst': 'Veuillez d\'abord lire et accepter les conditions d\'utilisation',
+  // 首页查询
+  'quickRecharge': 'Recharge rapide',
+  'subtitleQuery': 'Saisissez le numéro de carte pour vérifier rapidement le montant à payer',
+  'descOne': 'Prend en charge les liens par SMS, les QR codes et la redirection depuis l\'APP vers la page H5, sans connexion',
+  'descTwo': 'vous pouvez également recharger directement.',
+  'searchTips': 'Veuillez saisir le numéro de carte ou cliquer sur l\'icône de scan à droite du champ pour le reconnaître',
+  'searchPlaceholder': 'Saisissez le numéro de carte ou scannez l\'icône pour le reconnaître',
+  'selectCountry': 'Choisir un pays ou une région',
+  'usageGuide': 'Mode d\'emploi',
+  'guideOne': '1. La page H5 prend en charge la recharge rapide sans connexion.',
+  'guideTwo': '2. Lors d\'une redirection depuis l\'APP, vous pouvez accéder directement à la page d\'accueil de la recharge sans passer par cette page.',
+  'searchCountry': 'Rechercher un pays ou une région',
+  'querying': 'Recherche en cours...',
+  'scanQrTip': 'Placez le QR code dans le cadre pour le scanner automatiquement',
+  'fromAlbum': 'Choisir dans la galerie',
+  'startingCamera': 'Démarrage de la caméra...',
+  'scanFailedCanceled': 'Échec du scan ou scan annulé',
+  'cameraNotSupported': 'Ce navigateur ne prend pas en charge l\'accès à la caméra',
+  'containerMissing': 'Conteneur introuvable',
+  'cameraUnavailable': 'Impossible de démarrer la caméra',
+  'cameraPermission': 'Veuillez autoriser l\'accès à la caméra, puis réessayer',
+  'noCamera': 'Aucun appareil photo détecté',
+  'cameraBusy': 'La caméra est utilisée par une autre application',
+  'chooseImage': 'Veuillez sélectionner un fichier image',
+  'imageTooLarge': 'L\'image ne doit pas dépasser 10 Mo',
+  'recognizing': 'Reconnaissance en cours...',
+  'noQrcode': 'Aucun QR code détecté',
+  // 反馈
+  'feedbackDetail': 'Détails du retour',
+  'cardNoColon': 'Numéro de carte :',
+  'msisdnColon': 'Numéro d\'accès :',
+  'orderNoColon': 'Numéro de commande :',
+  'pkgNameColon': 'Nom du forfait :',
+  'submitTimeColon': 'Date de soumission :',
+  'phoneColon': 'Téléphone de contact :',
+  'chatRecords': 'Historique des échanges',
+  'platformReply': 'Réponse de la plateforme',
+  'continueFeedback': 'Continuer le retour',
+  'solved': 'Résolu',
+  'feedbackContent': 'Contenu du retour',
+  'inputFeedback': 'Veuillez saisir votre retour',
+  'uploadImage': 'Télécharger une image',
+  'addImage': 'Ajouter une image',
+  'filterPlaceholder': 'Filtrer par numéro de carte (laisser vide pour voir mes retours)',
+  'filterCardNo': 'Numéro de carte filtré actuellement :',
+  'latestReply': 'Dernière réponse',
+  'accessNoColon': 'Numéro d\'accès :',
+  'orderNumberColon': 'Numéro de commande :',
+  'noFeedbackForCard': 'Aucun retour trouvé pour ce numéro de carte, veuillez vérifier qu\'il est correct',
+  'noFeedback': 'Aucun historique de retour',
+  'feedbackNoCardView': 'Veuillez d\'abord accéder aux détails de la carte avant de consulter les retours',
+  'statusPendingHandle': 'En attente de traitement',
+  'statusProcessing': 'En cours de traitement',
+  'statusReplied': 'Répondu',
+  'imageUploadFailed': 'Échec du téléchargement de l\'image',
+  'submitSuccess': 'Soumission réussie',
+  'submitFailed': 'Échec de la soumission',
+  'closeFeedbackConfirm': 'Voulez-vous vraiment fermer ce retour ? Vous ne pourrez plus y répondre.',
+  'operationFailed': 'Échec de l\'opération',
+  'missingFeedbackId': 'Identifiant du retour manquant, impossible de voir les détails',
+  'missingRechargeNo': 'Numéro de recharge manquant, impossible de voir les détails',
+  'problemFeedback': 'Signaler un problème',
+  'problemDesc': 'Description du problème',
+  'problemDescPlaceholder': 'Veuillez décrire votre problème en détail',
+  'problemImages': 'Captures du problème (3 max.)',
+  'contact': 'Coordonnées',
+  'phonePlaceholder': 'Veuillez saisir un numéro de mobile',
+  'maxImages': '3 images maximum peuvent être téléchargées',
+  'maxImagesIgnored': '3 images maximum peuvent être téléchargées, les autres ont été ignorées',
+  'selectImageFailed': 'Échec de la sélection de l\'image',
+  'selectImagePermission': 'Échec de la sélection de l\'image, veuillez vérifier les autorisations de la galerie',
+  'inputProblemDesc': 'Veuillez saisir une description du problème',
+  'inputPhoneValid': 'Veuillez saisir un numéro de mobile valide',
+  'imageUploadFailedRetry': 'Échec du téléchargement de l\'image, veuillez réessayer',
+  // 客服
+  'contactService': 'Contacter le service client',
+  'qrcodeLabel': 'QR code du service client',
+  'serviceTimeLabel': 'Horaires de service :',
+  'longPressTip': 'Appuyez longuement sur le QR code pour l\'identifier et ajouter le service client',
+  // 更新
+  'downloading': 'Téléchargement de la nouvelle version en cours',
+  'updateTitle': 'Mise à jour disponible',
+  'updateContent': 'La nouvelle version est prête. Voulez-vous redémarrer l\'application ?',
+  'restartNow': 'Redémarrer maintenant',
+  'updateFailed': 'Échec de la mise à jour',
+  'updateFailedContent': 'Échec du téléchargement de la nouvelle version, veuillez vérifier vos paramètres réseau ou réessayer plus tard',
+  'wechatTooOld': 'Votre version de WeChat est trop ancienne pour utiliser la mise à jour automatique. Veuillez mettre à jour WeChat puis réessayer.',
+  'exitTip': 'Appuyez à nouveau pour quitter l\'application',
+  // 法律文本（译文需人工复核）
+  'userAgreementText': `
+
+Bienvenue sur la plateforme de recharge des cartes IoT !\n
+
+Article 1. Confirmation et acceptation des conditions de service\n
+Les présentes conditions constituent un accord entre vous (en tant qu\'utilisateur de la carte IoT) et la plateforme de recharge des cartes IoT (ci-après « la plateforme ») concernant l\'utilisation des services de recharge et de gestion associés fournis par la plateforme. En utilisant les services de la plateforme de quelque manière que ce soit, vous confirmez avoir lu attentivement, pleinement compris et accepté toutes les dispositions des présentes conditions. Si vous n\'acceptez une quelconque disposition, veuillez cesser immédiatement d\'utiliser les services de la plateforme.\n
+
+Article 2. Contenu des services\n
+1. La plateforme propose aux utilisateurs de cartes IoT des services complets : recharge en ligne, changement de forfait, consultation de la consommation, alertes de solde, gestion de l\'état de la carte et analyse des données.\n
+2. La plateforme prend en charge différents cycles de recharge, notamment le mois calendaire, le trimestre ou l\'année. Les forfaits disponibles et les tarifs applicables sont ceux affichés en temps réel sur la plateforme.\n
+3. La plateforme se réserve le droit d\'ajuster, d\'améliorer ou de suspendre certaines fonctionnalités à tout moment pour des besoins opérationnels ou des exigences réglementaires. Toutefois, lorsque ces changements concernent le prix de la recharge ou les services essentiels, la plateforme informera les utilisateurs à l\'avance par message interne, SMS ou e-mail.\n
+
+Article 3. Compte utilisateur et responsabilité de recharge\n
+1. L\'utilisateur assume l\'entière responsabilité juridique de toutes les actions effectuées sous son compte enregistré, y compris, sans s\'y limiter, le paiement des recharges, le changement de forfait et l\'association du numéro de carte.\n
+2. L\'utilisateur ne peut céder, prêter ni autoriser un tiers à utiliser son compte, son mot de passe ou la carte IoT associée. Toutes les pertes et conséquences juridiques en résultant sont à sa charge.\n
+3. L\'utilisateur doit effectuer la recharge en temps utile avant l\'expiration de la carte. La plateforme décline toute responsabilité si, en raison d\'un retard de recharge, la carte IoT est suspendue, résiliée ou si le forfait devient invalide. Le rétablissement du service peut alors nécessiter des frais supplémentaires ou l\'application d\'un nouveau tarif.\n
+
+Article 4. Protection de la vie privée\n
+La protection des informations personnelles et des données d\'utilisation de la carte IoT est une politique fondamentale de la plateforme. La plateforme collecte, utilise, conserve et protège les informations des utilisateurs conformément à la « Politique de confidentialité » et aux lois et réglementations applicables. Elle ne divulguera ni ne transmettra à des tiers les données personnelles ou les données de carte des utilisateurs, sauf disposition légale contraire ou consentement préalable de l\'utilisateur.\n
+
+Article 5. Règlement des frais et remboursement\n
+1. Lors de la recharge, l\'utilisateur doit régler la totalité du montant via un moyen de paiement pris en charge par la plateforme (WeChat Pay, Alipay, virement bancaire d\'entreprise, etc.). Après le paiement, le système prolongera automatiquement la durée de validité de la carte.\n
+2. Si, en raison d\'une panne du réseau de l\'opérateur, d\'un changement de politique ou d\'autres causes non imputables à la plateforme, la carte ne peut plus être utilisée normalement après la recharge, la plateforme aidera activement l\'utilisateur à résoudre le problème mais n\'assumera aucune responsabilité solidaire.\n
+3. Après une recharge réussie, aucun remboursement ni changement de forfait n\'est possible en principe. Toutefois, en cas de double prélèvement ou d\'échec d\'activation du forfait dû à la plateforme, celle-ci remboursera la différence ou réexécutera l\'opération dans les 3 jours ouvrables après vérification.\n
+
+Article 6. Clause de non-responsabilité\n
+1. La plateforme s\'efforce d\'assurer la continuité et la stabilité du service, mais ne garantit pas une exécution sans perturbation ni erreur.\n
+2. La plateforme n\'est pas responsable des interruptions de service, pertes de données ou retards de recharge causés par des événements de force majeure tels qu\'une catastrophe naturelle, une guerre, un acte de terrorisme, une panne de courant, une défaillance du réseau de l\'opérateur de télécommunications de base ou une restriction gouvernementale. Elle informera toutefois l\'utilisateur sans délai et s\'efforcera d\'en limiter l\'impact.\n
+3. L\'utilisateur doit sauvegarder lui-même ses données de carte et ses historiques de consommation. La plateforme n\'est pas responsable des pertes de données dues à une erreur de manipulation ou à un problème d\'appareil.\n
+
+Article 7. Résiliation du service et expiration de la recharge\n
+1. Si la carte IoT d\'un utilisateur est suspendue de force pour non-respect des règles de l\'opérateur (utilisation à des fins non autorisées, génération de trafic malveillant, etc.), la plateforme peut mettre fin au service de recharge et les frais déjà perçus ne seront pas remboursés.\n
+2. Après l\'expiration de la durée de recharge, si l\'utilisateur ne recharge pas à nouveau, la carte entrera dans une période de conservation (généralement 30 jours, selon la politique de l\'opérateur). Si aucune recharge n\'est effectuée passé ce délai, la carte sera définitivement résiliée et ne pourra pas être restaurée.\n
+
+Article 8. Droit applicable et règlement des litiges\n
+La conclusion, l\'exécution, l\'interprétation des présentes conditions ainsi que le règlement des litiges sont soumis au droit de la partie continentale de la République populaire de Chine. Tout litige découlant des présentes conditions ou lié à celles-ci sera d\'abord réglé à l\'amiable. À défaut, chaque partie pourra soumettre le litige au tribunal compétent du lieu d\'établissement de l\'exploitant de la plateforme.\n
+
+Pour toute question, veuillez contacter le service client en ligne ou appeler la hotline. Nous ferons de notre mieux pour vous accompagner.`,
+  'privacyPolicyText': `
+
+La plateforme de recharge des cartes IoT attache une grande importance à la protection de votre vie privée ! La présente politique s\'applique aux services de recharge, de consultation et de gestion des cartes IoT que nous fournissons via la plateforme (site Web, mini-programme, APP, etc.). Veuillez la lire attentivement et la comprendre pleinement avant d\'utiliser les services.\n
+
+Article 1. Collecte des informations\n
+1. Les informations que nous sommes susceptibles de collecter comprennent notamment :\n
+   (1) Informations de compte : numéro de mobile, mot de passe de connexion, nom du contact et adresse e-mail, ainsi que toute autre information d\'inscription et d\'authentification ;\n
+   (2) Informations sur la carte IoT : ICCID, IMSI, MSISDN (numéro de carte), type de forfait, date d\'activation, date d\'expiration, volume de données consommé et état d\'utilisation ;\n
+   (3) Informations sur l\'appareil et le réseau : adresse IP, modèle d\'appareil, version du système d\'exploitation, version de l\'APP, type de réseau ;\n
+   (4) Informations de localisation (uniquement avec votre autorisation) : utilisées pour déterminer la région d\'origine de la carte et améliorer les services des opérateurs locaux ; nous ne les collectons pas en continu en arrière-plan ;\n
+   (5) Informations de paiement : moyen de paiement (WeChat/Alipay/banque, etc.), montant payé, date de la transaction et numéro de commande. Les informations complètes du compte de paiement sont traitées par un prestataire de paiement tiers et ne sont pas conservées par nos soins.\n
+2. Nous collectons les informations personnelles nécessaires conformément aux lois et réglementations lorsque vous créez un compte, associez un numéro de carte, soumettez une commande de recharge, consultez votre consommation, participez à une opération promotionnelle ou contactez le service client.\n
+3. Vous pouvez refuser de fournir des informations non essentielles, mais cela peut empêcher le bon fonctionnement de certaines fonctionnalités, telles que les rappels de recharge automatique et les recommandations de forfaits.\n
+
+Article 2. Utilisation des informations\n
+1. Nous utilisons les informations collectées aux fins suivantes :\n
+   (1) Fournir les services essentiels : recharge de la carte IoT, changement de forfait et consultation du solde ;\n
+   (2) Vous envoyer des notifications importantes concernant l\'expiration de la carte, le solde insuffisant ou les changements de statut du service (par SMS, message interne ou e-mail) ;\n
+   (3) Optimiser les fonctionnalités de la plateforme et améliorer l\'expérience utilisateur, par exemple en analysant les tendances de consommation afin de recommander un forfait plus adapté ;\n
+   (4) Traiter vos réclamations, suggestions et demandes après-vente afin d\'assurer un service fluide ;\n
+   (5) Respecter nos obligations légales, notamment la lutte contre le blanchiment d\'argent et les contrôles de sécurité réseau.\n
+2. Nous ne vendons, ne louons ni ne partageons vos informations personnelles avec aucun tiers, sauf dans les cas suivants :\n
+   (1) Vous avez donné au préalable votre consentement explicite et spécifique ;\n
+   (2) La transmission d\'informations de commande nécessaires à nos opérateurs partenaires ou aux prestataires de paiement est requise pour finaliser la transaction de recharge ;\n
+   (3) La loi l\'exige ou une autorité judiciaire/administrative l\'ordonne dans l\'exercice de ses fonctions.\n
+3. Nous n\'utiliserons pas vos informations personnelles à des fins de marketing, sauf si vous vous abonnez volontairement à ces notifications. Vous pouvez vous désabonner à tout moment.\n
+
+Article 3. Protection des informations\n
+1. Nous mettons en œuvre des mesures de sécurité physiques, électroniques et organisationnelles conformes aux normes du secteur (transmission chiffrée SSL, contrôle des accès, masquage des données, etc.) afin de protéger vos informations contre tout accès non autorisé, divulgation, altération ou destruction.\n
+2. Nous évaluons et améliorons régulièrement nos mesures de sécurité et réalisons des audits internes afin d\'en vérifier l\'efficacité.\n
+3. Bien que nous fassions de notre mieux pour protéger vos informations, veuillez comprendre que l\'environnement Internet n\'est jamais totalement sûr. En cas d\'incident de sécurité, nous activerons immédiatement notre plan d\'urgence et vous informerons sans délai, conformément à la loi.\n
+
+Article 4. Stockage et transfert transfrontalier des informations\n
+1. Vos informations personnelles sont stockées sur des serveurs situés dans la partie continentale de la République populaire de Chine et nous ne transférons pas vos données à l\'étranger.\n
+2. Nous conservons vos informations de manière raisonnable pendant la durée d\'utilisation du service et pendant le délai légal suivant la fin du service, en fonction des besoins opérationnels et des exigences légales. À l\'expiration de ce délai, nous les anonymisons ou les supprimons.\n
+
+Article 5. Vos droits\n
+1. Vous pouvez à tout moment consulter, corriger ou compléter les informations de votre compte et celles de la carte IoT associée ;\n
+2. Vous pouvez demander la suppression de vos informations personnelles (sauf si la loi exige leur conservation) ;\n
+3. Vous pouvez retirer votre consentement à la collecte de certaines informations, comme les données de localisation. Ce retrait n\'affecte pas les traitements déjà effectués sur la base de ce consentement ;\n
+4. Dans certains cas, vous pouvez demander la portabilité de vos données vers un autre prestataire de services ; nous coopérerons dans la mesure de nos capacités techniques ;\n
+5. Pour exercer ces droits, veuillez faire une demande via le service client. Nous vous répondrons dans les 15 jours ouvrables.\n
+
+Article 6. Protection des mineurs\n
+Notre service s\'adresse aux utilisateurs professionnels et aux personnes disposant d\'une pleine capacité juridique. Si vous êtes un mineur de moins de 14 ans, veuillez utiliser le service accompagné et guidé par votre tuteur légal, qui doit également accepter la présente politique. Nous ne collectons pas volontairement les informations personnelles des mineurs. Si nous découvrons une collecte effectuée sans le consentement du tuteur, nous la supprimerons dès que possible.\n
+
+Article 7. Cookie et technologies similaires\n
+Nous n\'utilisons des Cookie que lorsque cela est nécessaire pour maintenir votre session et vos préférences, et nous n\'utilisons aucun Cookie de suivi tiers. Vous pouvez refuser les Cookie via les paramètres de votre navigateur, mais cela peut nuire au fonctionnement de certaines fonctionnalités.\n
+
+Article 8. Mise à jour de la politique\n
+Nous pouvons réviser la présente politique en raison de changements opérationnels, d\'exigences légales ou de normes sectorielles. La politique mise à jour sera publiée à un emplacement visible de la plateforme et portera la mention « dernière date de mise à jour ». Si des modifications ont un impact significatif sur vos droits (par exemple, un changement de finalité d\'utilisation des informations), nous vous informerons séparément par fenêtre contextuelle ou par SMS et vous demanderons votre nouveau consentement.\n
+
+Article 9. Coordonnées\n
+Pour toute question, opinion ou réclamation concernant la présente politique, ou pour exercer vos droits en matière de confidentialité, veuillez nous contacter par les moyens suivants :\n
+- Service client en ligne : accès depuis la plateforme\n
+Nous répondrons dans les 15 jours ouvrables suivant la réception de votre retour.`
 }
 
 export default frFR

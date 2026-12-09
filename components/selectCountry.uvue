@@ -6,7 +6,7 @@
 				<text class="search-icon">🔍</text>
 				<input 
 					v-model="searchKeyword"
-					:placeholder="searchPlaceholder"
+					:placeholder="placeholderText"
 					class="search-input"
 					@input="handleSearch"
 					confirm-type="search"
@@ -28,7 +28,7 @@
 			:style="{ maxHeight: maxHeight,minHeight: minHeight}"
 		>
 			<view v-if="filteredOptions.length === 0" class="empty-state">
-				<text class="empty-text">{{ emptyText }}</text>
+				<text class="empty-text">{{ emptyLabel }}</text>
 			</view>
 			<view
 				v-for="(item, index) in filteredOptions"
@@ -48,6 +48,8 @@
 
 <script setup lang="uts">
 	import { ref, computed } from 'vue'
+	import i18n from '@/i18n'
+	const t = (key: string): string => i18n.global.t(key) as string
 	
 	// 选项数据类型
 	type SelectOption = UTSJSONObject
@@ -77,12 +79,12 @@
 		// 搜索框占位符
 		searchPlaceholder: {
 			type: String,
-			default: '请输入关键词搜索'
+			default: ''
 		},
 		// 空状态文本
 		emptyText: {
 			type: String,
-			default: '暂无数据'
+			default: ''
 		},
 		// 最大高度
 		maxHeight: {
@@ -95,6 +97,8 @@
 			default: '50%'
 		},
 	})
+	const placeholderText = computed<string>(() => (props.searchPlaceholder ?? '').length > 0 ? props.searchPlaceholder as string : t('searchKeyword'))
+	const emptyLabel = computed<string>(() => (props.emptyText ?? '').length > 0 ? props.emptyText as string : t('noData'))
 	
 	// Emits 定义
 	const emit = defineEmits<{

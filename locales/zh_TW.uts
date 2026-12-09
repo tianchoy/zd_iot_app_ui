@@ -1,32 +1,33 @@
 // 繁體中文（台灣）
 export const zhTW = {
-  'recharge': '充值',
-  'pay': '支付',
-  'paymentMethod': '支付方式',
+  'recharge': '儲值',
+  'pay': '付款',
+  'paymentMethod': '付款方式',
   'orderInfo': '訂單資訊',
   'orderNo': '訂單號',
-  'pkgName': '套餐名稱',
+  'pkgName': '方案名稱',
   'validityPeriod': '有效期',
   'availableRegions': '可用區域',
   'amount': '金額',
-  'confirmPay': '確認支付',
-  'pleaseSelectPayment': '請選擇支付方式',
-  'paying': '支付中',
-  'paySuccess': '支付成功',
-  'payFailed': '支付失敗',
-  'payLinkFailed': '支付連結獲取失敗',
+  'confirmPay': '確認付款',
+  'confirmPayInfo': '確認付款資訊',
+  'pleaseSelectPayment': '請選擇付款方式',
+  'paying': '付款中',
+  'paySuccess': '付款成功',
+  'payFailed': '付款失敗',
+  'payLinkFailed': '付款連結取得失敗',
   'selectCurrency': '選擇貨幣',
   'emailPlaceholder': '請輸入電子郵件地址',
   'emailRequired': '請輸入電子郵件地址',
   'or': '或',
-  'payNow': '立即支付',
-  'paymentStatus': '支付狀態',
+  'payNow': '立即付款',
+  'paymentStatus': '付款狀態',
   'loading': '載入中',
-  'loadingPayment': '載入支付方式',
-  'payFailedDesc': '支付失敗，請重試',
+  'loadingPayment': '載入付款方式',
+  'payFailedDesc': '付款失敗，請重試',
   'orderDetail': '訂單詳情',
   'createTime': '下單時間',
-  'payTime': '支付時間',
+  'payTime': '付款時間',
   'day': '天',
   'month': '月',
   'language': '語言',
@@ -41,53 +42,402 @@ export const zhTW = {
   'query': '查詢繳費',
   'cardNumber': '卡號',
   'traffic': '流量',
-  'currentPlan': '當前套餐',
+  'currentPlan': '目前方案',
   'expiration': '有效期',
-  'currentStatus': '當前狀態',
-  'myPackages': '我的套餐',
-  'orderRecord': '充值記錄',
-  'noPackages': '暫無可用套餐',
+  'currentStatus': '目前狀態',
+  'myPackages': '我的方案',
+  'orderRecord': '儲值紀錄',
+  'noPackages': '暫無可用方案',
   'discount': '優惠',
   'originalPrice': '原價',
   'preferentialPrice': '優惠價',
-  'dataLoadFailed': '獲取數據失敗',
+  'dataLoadFailed': '取得資料失敗',
   'missingParams': '缺少必要參數',
-  'goPay': '去支付',
-  'pleaseSelectPlan': '請選擇套餐',
-  // recharge 頁文案
-  'rechargeHome': '充值首頁',
+  'goPay': '去付款',
+  'pleaseSelectPlan': '請選擇方案',
+  // recharge 页文案
+  'rechargeHome': '儲值首頁',
   'opening': '正在開啟…',
   'cardInfo': '卡片資訊',
   'unknown': '未知',
   'used': '已用',
   'remaining': '剩餘',
   'totalFlow': '總流量',
-  'cardPlans': '卡片套餐',
-  'pkgTab': '套餐包',
-  'refillTab': '加油包',
-  'noPkgAvailable': '暫無套餐包',
-  'noRefillAvailable': '暫無加油包',
-  'currentAmount': '當前套餐金額',
+  'cardPlans': '卡片方案',
+  'pkgTab': '方案包',
+  'refillTab': '加值包',
+  'noPkgAvailable': '暫無方案包',
+  'noRefillAvailable': '暫無加值包',
+  'currentAmount': '目前方案金額',
   'wechatLabel': '微信：',
-  'addWechatTip': '請添加客服為您服務',
+  'addWechatTip': '請加入客服為您服務',
   'servicePhone': '客服電話：',
   'makeCall': '撥打電話',
-  'noPkgSelectable': '暫無套餐包可選',
-  'noRefillSelectable': '暫無加油包可選',
-  'selectPkgFirst': '請先選擇套餐',
+  'noPkgSelectable': '暫無方案包可選',
+  'noRefillSelectable': '暫無加值包可選',
+  'selectPkgFirst': '請先選擇方案',
   'orderFailed': '下單失敗',
   'orderFailedRetry': '下單失敗，請稍後重試',
-  'cardInfoNotLoaded': '卡片資訊未載入完成，請稍後重試',
-  'selectPayFirst': '請先選擇支付方式',
-  'payCanceled': '已取消支付',
-  'payConfirming': '支付結果確認中，請稍後在訂單列表查看',
-  'cardInfoFailed': '獲取卡片資訊失敗',
+  'cardInfoNotLoaded': '卡片資訊尚未載入完成，請稍後重試',
+  'selectPayFirst': '請先選擇付款方式',
+  'payCanceled': '已取消付款',
+  'payConfirming': '付款結果確認中，請稍後在訂單列表查看',
+  'cardInfoFailed': '取得卡片資訊失敗',
   'cardNoMissing': '缺少卡號，請從 APP 重新進入',
   'loginFailed': '登入失敗，請重試',
   'cardNotExist': '卡片號碼不存在',
   'callFailed': '撥號失敗，請重試',
-  'payCanceledRetry': '支付取消，請您重新支付',
-  'payFailedRetry': '支付失敗，請您重新支付'
+  'payCanceledRetry': '付款已取消，請重新付款',
+  'payFailedRetry': '付款失敗，請您重新付款',
+  // 通用
+  'all': '全部',
+  'queryButton': '查詢',
+  'none': '無',
+  'cancel': '取消',
+  'submit': '提交',
+  'close': '關閉',
+  'tip': '提示',
+  'gotIt': '知道了',
+  'later': '稍後再說',
+  'and': '和',
+  'plusSuffix': '登入',
+  'icp': 'ICP 備案',
+  'progress': '進度',
+  'noData': '暫無資料',
+  'searchKeyword': '請輸入關鍵字搜尋',
+  'verifyFailed': '驗證失敗',
+  'queryFailed': '查詢失敗',
+  'queryFailedRetry': '查詢失敗，請稍後重試',
+  'networkRetry': '網路錯誤，請稍後重試',
+  'networkRetryShort': '網路異常，請重試',
+  'networkCheck': '網路異常，請檢查網路連線',
+  'networkError': '網路異常',
+  'requestFailed': '請求失敗',
+  'badResponse': '回應資料格式異常',
+  'loginExpired': '登入已過期，請重新登入',
+  'loadingDots': '載入中...',
+  'scanSuccess': '掃描成功',
+  'loginFirst': '請先登入',
+  'loginRequiredFirst': '登入失敗，請先登入',
+  // 卡片
+  'card': '卡片',
+  'cardQuery': '卡片查詢',
+  'inUse': '使用中',
+  'stopped': '停機',
+  'activatable': '可啟用',
+  'invalidCard': '卡號無效',
+  'noCardData': '暫無卡片資料',
+  'currentCycle': '目前週期：',
+  'flowUsage': '流量使用',
+  'expirationTime': '到期時間',
+  'expirationTimeColon': '到期時間：',
+  'effectiveTime': '生效時間',
+  'effectiveTimeColon': '生效時間：',
+  'rechargeNow': '前往儲值',
+  'unknownPkg': '未知方案',
+  'usedThisPeriod': '本期已用',
+  'remainingThisPeriod': '本期剩餘',
+  'usedFlow': '已用流量',
+  'remainingFlow': '剩餘流量',
+  'cycle': '週期',
+  'status': '狀態',
+  'noPkgRecord': '暫無方案紀錄',
+  'noOrderRecord': '暫無訂單紀錄',
+  'noCardDetail': '暫無卡片詳情',
+  'noPkg': '暫無方案',
+  'currentCardNo': '目前卡號',
+  'bindCard': '綁定卡片',
+  'unbindCard': '解綁卡片',
+  'bound': '已綁定',
+  'bindNow': '去綁定',
+  'bindSuccess': '綁定成功',
+  'bindFailed': '綁定失敗',
+  'confirmUnbind': '確認解綁',
+  'confirmUnbindContent': '確定要解綁這張卡片嗎？',
+  'unbindSuccess': '解綁成功',
+  'unbindFailed': '解綁失敗',
+  'abnormalCards': '異常卡片',
+  'activeCards': '使用中的卡片',
+  'myCards': '我的卡片',
+  // 套餐
+  'pkgDetail': '方案詳情',
+  'pkgType': '方案類型',
+  'pkgFlow': '方案流量',
+  'statusPendingEffect': '待生效',
+  'statusEffective': '生效中',
+  'statusExpired': '已失效',
+  'statusInUsePkg': '使用中的方案',
+  'statusTestPkg': '測試方案',
+  'statusManagePkg': '管理方案',
+  'statusOfficialPkg': '正式方案',
+  'statusAddonPkg': '疊加方案',
+  'expireTime': '失效時間',
+  'relatedOrderInfo': '關聯訂單資訊',
+  'relatedOrderNo': '關聯訂單號',
+  'queryPkgDetailFailed': '查詢方案詳情失敗',
+  // 订单与支付
+  'myOrders': '我的訂單',
+  'noOrders': '暫無訂單',
+  'orderNoLabel': '訂單編號',
+  'orderStatus': '訂單狀態',
+  'payAmount': '付款金額',
+  'payFailReason': '付款失敗原因',
+  'failReason': '失敗原因',
+  'cancelTime': '取消時間',
+  'refundTime': '退款時間',
+  'refundAmount': '退款金額',
+  'pendingAmount': '待付款金額',
+  'payRemainingTime': '付款剩餘時間',
+  'payResult': '付款結果',
+  'payConfirmingStatus': '付款結果確認中...',
+  'payPendingConfirm': '付款結果待確認',
+  'retryQueryPay': '重新查詢付款結果',
+  'viewOrder': '查看訂單',
+  'backCardDetail': '返回卡片詳情',
+  'retryPay': '重新付款',
+  'statusPending': '待付款',
+  'statusDone': '已完成',
+  'statusRefunded': '已退款',
+  'statusCanceled': '已取消',
+  'statusPayFailed': '付款失敗',
+  'statusPartialRefund': '部分退款',
+  'statusFullRefund': '全部退款',
+  'statusUnknown': '未知狀態',
+  'feedbackButton': '問題回報',
+  'inputCardOrOrder': '請輸入卡號或訂單號查詢',
+  'inputOrderOrCard': '請輸入訂單號/卡號',
+  'noMatchOrder': '找不到符合的訂單',
+  'orderNoMissing': '訂單號缺失，請至訂單列表查看',
+  'cardNoMissingView': '卡號資訊缺失，請至訂單列表查看',
+  'orderParamMissing': '訂單參數缺失，請至訂單列表查看',
+  'orderNoEmpty': '訂單號不能為空',
+  'orderNotFound': '訂單號不存在，請返回訂單列表重試',
+  'queryOrderFailed': '查詢訂單詳情失敗',
+  'getOrderListFailed': '取得訂單列表失敗',
+  'payExpired': '付款已過期，請重新下單',
+  'payParamMissing': '付款參數缺失，請稍後重試',
+  'openMiniProgramFailed': '開啟付款小程序失敗，請重試',
+  'unsupportedPayMethod': '暫不支援此付款方式，請重新選擇',
+  'payConfirmingWait': '付款結果確認中，請稍後查看訂單狀態',
+  'openInWechat': '請在手機微信中開啟後付款',
+  'payInvokeFailed': '發起付款失敗，請重試',
+  'oauthExpired': '官方帳號付款授權已失效，請重新進入頁面',
+  'payFailedLater': '付款失敗，請稍後重試',
+  'wechatPayFailed': '微信支付失敗，請您重新付款',
+  'tonglianPayFailed': '通聯支付失敗，請您重新付款',
+  'payOrder': '付款訂單',
+  'cardNoEmptyConfirm': '卡號為空！請確認',
+  'payConfirmFailedRetry': '付款結果確認失敗，請稍後重試',
+  'noPayMethodContact': '未設定付款方式，請聯絡客服',
+  'noOrderInfo': '暫無可顯示的訂單資訊，請至訂單列表查看',
+  'orderNotPaid': '訂單尚未付款，請重新嘗試',
+  'currencyMissing': '訂單貨幣資訊缺失，暫無法發起付款，請聯絡客服處理後重試',
+  'currencyMissingShort': '訂單貨幣資訊缺失，暫無法發起付款，請聯絡客服',
+  'payComponentFailed': '付款元件載入失敗，請聯絡客服',
+  'paySessionFailed': '付款工作階段載入失敗，請返回重試',
+  'payableAmount': '應付金額',
+  'selectPaymentMethod': '選擇付款方式',
+  'wechatNotEnabled': '目前商家未開通微信支付，微信內暫無法付款，請聯絡客服',
+  'wechatPay': '微信支付',
+  'aliPay': '支付寶',
+  'noPayMethodAvailable': '暫無可用的付款方式，請聯絡客服',
+  // 我的 / 登录
+  'myFeedback': '我的回饋',
+  'faq': '常見問題',
+  'login': '登入',
+  'logout': '登出',
+  'logoutSuccess': '登出成功',
+  'feedbackNoCard': '請先進入卡詳情再回報問題',
+  'personalLogin': '個人使用者登入',
+  'agreementPrefix': '已閱讀並同意',
+  'agreementName': '《使用者協議》',
+  'privacyName': '《隱私權政策》',
+  'skipLogin': '暫不登入',
+  'loginTitleDefault': '中導雲卡登入',
+  'agreeFirst': '請先閱讀並同意使用者協議',
+  // 首页查询
+  'quickRecharge': '快速儲值',
+  'subtitleQuery': '輸入卡號，快速查詢繳費',
+  'descOne': '支援簡訊連結、QR code、APP 跳轉進入 H5 頁面，未登入',
+  'descTwo': '也可直接儲值。',
+  'searchTips': '請輸入卡號，或點擊輸入框右側的掃描圖示辨識卡號',
+  'searchPlaceholder': '請輸入卡號，或掃描圖示辨識卡號',
+  'selectCountry': '選擇國家/地區',
+  'usageGuide': '使用說明',
+  'guideOne': '1. H5 支援未登入快速儲值。',
+  'guideTwo': '2. APP 跳轉場景可直接進入儲值首頁，無需經過本入口頁。',
+  'searchCountry': '搜尋國家/地區名稱',
+  'querying': '查詢中...',
+  'scanQrTip': '將 QR code 放入框內，即可自動掃描',
+  'fromAlbum': '從相簿選擇',
+  'startingCamera': '正在啟動相機...',
+  'scanFailedCanceled': '掃描失敗或已取消',
+  'cameraNotSupported': '目前瀏覽器不支援相機存取',
+  'containerMissing': '容器不存在',
+  'cameraUnavailable': '無法啟動相機',
+  'cameraPermission': '請允許相機權限後重試',
+  'noCamera': '未偵測到相機裝置',
+  'cameraBusy': '相機被其他應用程式佔用',
+  'chooseImage': '請選擇圖片檔案',
+  'imageTooLarge': '圖片不能超過 10 MB',
+  'recognizing': '辨識中...',
+  'noQrcode': '未辨識到 QR code',
+  // 反馈
+  'feedbackDetail': '回饋詳情',
+  'cardNoColon': '卡號：',
+  'msisdnColon': '接入號：',
+  'orderNoColon': '訂單號：',
+  'pkgNameColon': '方案名稱：',
+  'submitTimeColon': '提交時間：',
+  'phoneColon': '聯絡電話：',
+  'chatRecords': '溝通紀錄',
+  'platformReply': '平台回覆',
+  'continueFeedback': '繼續回饋',
+  'solved': '已解決',
+  'feedbackContent': '回饋內容',
+  'inputFeedback': '請輸入回饋內容',
+  'uploadImage': '上傳圖片',
+  'addImage': '新增圖片',
+  'filterPlaceholder': '依卡號篩選（留空查看我的回饋）',
+  'filterCardNo': '目前篩選卡號：',
+  'latestReply': '最新回覆',
+  'accessNoColon': '接入號：',
+  'orderNumberColon': '訂單編號：',
+  'noFeedbackForCard': '未查詢到該卡號的回饋，請確認卡號是否正確',
+  'noFeedback': '暫無回饋紀錄',
+  'feedbackNoCardView': '請先進入卡詳情再查看回饋',
+  'statusPendingHandle': '待處理',
+  'statusProcessing': '處理中',
+  'statusReplied': '已回覆',
+  'imageUploadFailed': '圖片上傳失敗',
+  'submitSuccess': '提交成功',
+  'submitFailed': '提交失敗',
+  'closeFeedbackConfirm': '確定要關閉這則回饋嗎？關閉後將無法繼續回覆。',
+  'operationFailed': '操作失敗',
+  'missingFeedbackId': '缺少回饋 ID，無法查看詳情',
+  'missingRechargeNo': '缺少儲值號，無法查看詳情',
+  'problemFeedback': '問題回報',
+  'problemDesc': '問題描述',
+  'problemDescPlaceholder': '請詳細描述您的問題',
+  'problemImages': '問題截圖（最多 3 張）',
+  'contact': '聯絡方式',
+  'phonePlaceholder': '請輸入手機號碼',
+  'maxImages': '最多上傳 3 張圖片',
+  'maxImagesIgnored': '最多上傳 3 張圖片，超出部分已忽略',
+  'selectImageFailed': '選擇圖片失敗',
+  'selectImagePermission': '選擇圖片失敗，請檢查相簿權限',
+  'inputProblemDesc': '請輸入問題描述',
+  'inputPhoneValid': '請輸入正確的手機號碼',
+  'imageUploadFailedRetry': '圖片上傳失敗，請重試',
+  // 客服
+  'contactService': '聯絡客服',
+  'qrcodeLabel': '客服 QR code',
+  'serviceTimeLabel': '服務時間：',
+  'longPressTip': '長按 QR code 加入客服',
+  // 更新
+  'downloading': '正在下載新版本',
+  'updateTitle': '更新提示',
+  'updateContent': '新版本已準備好，是否重新啟動應用程式？',
+  'restartNow': '立即重新啟動',
+  'updateFailed': '更新失敗',
+  'updateFailedContent': '新版本下載失敗，請檢查網路設定或稍後再試',
+  'wechatTooOld': '目前微信版本過低，無法使用自動更新功能，請升級至最新版微信後重試。',
+  'exitTip': '再按一次退出應用程式',
+  // 法律文本（译文需人工复核）
+  'userAgreementText': `
+
+歡迎使用物聯網卡續費服務平台！\n
+
+一、服務條款的確認與接受\n
+本協議是您（即物聯網卡使用方）與物聯網卡續費服務平台（以下簡稱「平台」）之間，就使用平台提供的物聯網卡續費及相關管理服務所達成的協議。您以任何方式使用平台服務，即表示您已仔細閱讀、充分理解並同意遵守本協議的所有條款。若您不同意本協議的任何條款，請立即停止使用平台服務。\n
+
+二、服務內容\n
+1. 平台為物聯網卡使用者提供線上續費儲值、方案變更、用量查詢、餘額提醒、卡狀態管理及資料分析等綜合服務。\n
+2. 平台支援依自然月、季度或年度等多種續費週期，實際可選方案及資費標準以平台頁面即時顯示為準。\n
+3. 平台保留依營運需要或政策要求，隨時調整、優化或暫停部分服務功能的權利；但調整涉及續費價格或核心服務時，平台將提前透過站內訊息、簡訊或電子郵件等方式通知使用者。\n
+
+三、使用者帳號與續費責任\n
+1. 使用者應對其註冊帳號下的所有操作行為（包括但不限於續費付款、方案變更、卡號綁定等）承擔全部法律責任。\n
+2. 使用者不得將帳號、密碼或已綁定的物聯網卡轉讓、出借或授權任何第三方使用，否則由此產生的一切損失及法律後果由使用者自行承擔。\n
+3. 使用者有責任在卡片到期前及時完成續費。因使用者未按時續費導致物聯網卡停機、號碼註銷或方案失效的，平台不承擔任何責任；復機服務可能需要額外支付復機費用，或依新方案標準計費。\n
+
+四、使用者隱私保護\n
+保護使用者個人資料及物聯網卡使用資料的安全，是平台的基本政策之一。平台將依據《隱私權政策》及相關法律法規，收集、使用、儲存及保護使用者資料，不會向第三方公開或透露使用者的個人資料及卡片資料，但法律法規另有規定或經使用者事先同意者，不在此限。\n
+
+五、費用結算與退款說明\n
+1. 使用者續費時，需透過平台支援的付款管道（如微信支付、支付寶、企業轉帳等）足額付款；付款成功後，系統將自動延長卡片有效期。\n
+2. 因電信業者網路故障、政策變動等非平台主觀因素導致續費後無法正常使用，平台將積極協助使用者溝通解決，但不承擔連帶賠償責任。\n
+3. 續費成功後，原則上不提供退款或變更方案；但如因平台自身原因導致重複扣款或方案開通失敗，經查證屬實後，平台將於 3 個工作日內退還差額或重新執行操作。\n
+
+六、免責聲明\n
+1. 平台將盡力確保服務的連續性與穩定性，但不保證服務絕對不受干擾或完全無誤。\n
+2. 對於因天然災害、戰爭、恐怖攻擊、電力中斷、基礎電信業者網路故障、政府管制等不可抗力因素造成的服務中斷、資料遺失或續費延遲，平台不承擔違約責任，但會及時通知使用者並盡力降低影響。\n
+3. 使用者應自行備份重要的卡片資料與用量紀錄；因使用者操作失誤或設備問題造成的資料遺失，平台不予負責。\n
+
+七、服務終止與續費失效\n
+1. 若使用者的物聯網卡因違反電信業者規定（例如用於非許可場景、產生惡意流量等）而被強制停機，平台有權終止提供續費服務，已收取費用不予退還。\n
+2. 續費有效期屆滿後，若使用者未再次續費，卡片將進入保留期（通常為 30 天，實際以電信業者政策為準）；超過保留期仍未續費，卡片將被徹底註銷且無法恢復。\n
+
+八、法律適用與爭議解決\n
+本協議的訂立、履行、解釋及爭議解決，均適用中華人民共和國大陸地區法律。因本協議引起的或與本協議有關的任何爭議，雙方應先友好協商解決；協商不成時，任何一方均可將爭議提交至平台營運方所在地有管轄權的人民法院訴訟解決。\n
+
+如有任何疑問，請聯絡線上客服或撥打客服專線，我們將竭誠為您服務。`,
+  'privacyPolicyText': `
+
+物聯網卡續費服務平台非常重視您的隱私保護！本政策適用於我們透過平台（包括網站、小程序、APP 等）向您提供的物聯網卡續費、查詢及管理服務。請您在使用服務前仔細閱讀並充分理解本政策。\n
+
+一、資料收集\n
+1. 我們可能收集的資料包括但不限於：\n
+   （1）帳號資料：手機號碼、登入密碼、聯絡人姓名及電子郵件等註冊與驗證資料；\n
+   （2）物聯網卡資料：ICCID、IMSI、MSISDN（卡號）、方案類型、啟用時間、到期時間、流量用量及使用狀態等；\n
+   （3）設備與網路資料：IP 位址、設備型號、作業系統版本、APP 版本、網路類型等；\n
+   （4）位置資料（僅在您授權時）：用於判斷卡片歸屬地及提供當地電信業者服務優化，我們不會持續在背景收集；\n
+   （5）付款資料：付款管道（微信／支付寶／銀行等）、付款金額、交易時間及訂單號，但完整的付款帳戶資料由第三方支付機構處理，我們不予儲存。\n
+2. 我們會在您註冊帳號、綁定卡號、提交續費訂單、查詢用量、參與活動或聯絡客服時，依法依規收集必要的個人資料。\n
+3. 您有權拒絕提供非必要的個人資料，但可能導致部分功能（如自動續費提醒、方案推薦）無法正常使用。\n
+
+二、資料使用\n
+1. 我們使用收集的資料於下列目的：\n
+   （1）為您完成物聯網卡的續費儲值、方案變更及餘額查詢等核心服務；\n
+   （2）透過簡訊、站內訊息或電子郵件，向您發送卡片到期提醒、餘額不足預警、服務狀態變更等重要通知；\n
+   （3）優化平台功能、改善使用者體驗，例如分析卡用量趨勢以推薦更合適的方案；\n
+   （4）處理您的投訴、建議及售後需求，確保服務順暢；\n
+   （5）履行法律法規規定的合規義務，例如洗錢防制、資安審查等。\n
+2. 我們不會向任何第三方出售、出租或分享您的個人資料，但下列情況除外：\n
+   （1）事先取得您的明確且個別的同意；\n
+   （2）為完成續費交易，需向合作電信業者或支付機構傳遞必要的訂單資訊；\n
+   （3）法律法規要求，或司法機關、行政機關依法執行公務時。\n
+3. 我們不會將您的個人資料用於行銷訊息，除非您主動訂閱相關通知，且您可隨時取消訂閱。\n
+
+三、資料保護\n
+1. 我們採用符合業界標準的物理、電子及管理安全措施（如 SSL 加密傳輸、存取權限控制、資料去識別化處理等），保護您的資料免受未經授權的存取、洩漏、竄改或毀損。\n
+2. 我們會定期評估及優化安全防護策略，並進行內部安全稽核，確保技術措施的有效性。\n
+3. 儘管我們竭力保護您的資料，請您理解，網際網路環境並非絕對安全；發生安全事件時，我們將第一時間啟動應變程序，並依法及時通知您。\n
+
+四、資料儲存與跨境\n
+1. 您的個人資料將儲存於中華人民共和國境內的伺服器，我們不會將您的資料轉移至境外。\n
+2. 我們將依業務需要及法律法規要求，在您使用服務期間及服務終止後的法定期限內合理保存您的資料。超出保存期限後，我們會進行去識別化處理或刪除。\n
+
+五、您的權利\n
+1. 您有權隨時查詢、更正或補充您的帳號資訊及已綁定的物聯網卡資訊；\n
+2. 您有權要求我們刪除您的個人資料（法律法規要求保留者除外）；\n
+3. 您有權撤回對我們收集特定資料（如位置資料）的授權，撤回不影響依授權已進行的處理；\n
+4. 在特定情境下，您有權要求將您的資料轉移至其他服務提供者（資料可攜權），我們將在技術可行範圍內配合；\n
+5. 如您需要行使上述權利，可透過客服管道提出申請，我們將在 15 個工作日內回覆。\n
+
+六、未成年人保護\n
+我們的服務面向企業用戶及具有完全行為能力的個人。若您為未滿 14 歲的未成年人，請在法定監護人陪同與指導下使用本服務，並需由監護人同意本政策。我們不會主動收集未成年人的個人資料；如發現未經監護人同意而收集者，我們將盡快刪除。\n
+
+七、Cookie 及同類技術\n
+我們僅在必要時使用 Cookie 維持您的登入狀態與偏好設定，不使用第三方追蹤 Cookie。您可以透過瀏覽器設定拒絕 Cookie，但可能影響部分功能的正常使用。\n
+
+八、政策更新\n
+我們可能因業務變化、法律法規要求或產業標準修訂本政策。更新後的政策將於平台明顯位置公布，並標示「最近更新日期」。若涉及對您權益有重大影響的變更（如資料使用目的變更），我們將透過彈出式視窗或簡訊等方式另行通知您，並再次取得您的同意。\n
+
+九、聯絡方式\n
+如您對本政策有任何疑問、意見或投訴，或需要行使您的隱私權利，請透過以下方式聯絡我們：\n
+- 線上客服：平台內入口\n
+我們將在收到回饋後 15 個工作日內予以回覆。`
 }
 
 export default zhTW

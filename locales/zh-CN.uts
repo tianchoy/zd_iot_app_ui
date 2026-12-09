@@ -10,6 +10,7 @@ export const zhCN = {
   'availableRegions': '可用区域',
   'amount': '金额',
   'confirmPay': '确认支付',
+  'confirmPayInfo': '确认支付信息',
   'pleaseSelectPayment': '请选择支付方式',
   'paying': '支付中',
   'paySuccess': '支付成功',
@@ -87,7 +88,356 @@ export const zhCN = {
   'cardNotExist': '卡片号码不存在',
   'callFailed': '拨号失败，请重试',
   'payCanceledRetry': '支付取消，请您重新支付',
-  'payFailedRetry': '支付失败，请您重新支付'
+  'payFailedRetry': '支付失败，请您重新支付',
+  // 通用
+  'all': '全部',
+  'queryButton': '查询',
+  'none': '无',
+  'cancel': '取消',
+  'submit': '提交',
+  'close': '关闭',
+  'tip': '提示',
+  'gotIt': '知道了',
+  'later': '稍后再说',
+  'and': '和',
+  'plusSuffix': '登录',
+  'icp': 'ICP备案',
+  'progress': '进度',
+  'noData': '暂无数据',
+  'searchKeyword': '请输入关键词搜索',
+  'verifyFailed': '验证失败',
+  'queryFailed': '查询失败',
+  'queryFailedRetry': '查询失败，请稍后重试',
+  'networkRetry': '网络错误，请稍后重试',
+  'networkRetryShort': '网络异常，请重试',
+  'networkCheck': '网络异常，请检查网络连接',
+  'networkError': '网络异常',
+  'requestFailed': '请求失败',
+  'badResponse': '响应数据格式异常',
+  'loginExpired': '登录已过期，请重新登录',
+  'loadingDots': '加载中...',
+  'scanSuccess': '扫码成功',
+  'loginFirst': '请先登录',
+  'loginRequiredFirst': '登录失败，请先登录',
+  // 卡片
+  'card': '卡片',
+  'cardQuery': '卡片查询',
+  'inUse': '在用',
+  'stopped': '停机',
+  'activatable': '可激活',
+  'invalidCard': '卡号无效',
+  'noCardData': '暂无卡片数据',
+  'currentCycle': '当前周期：',
+  'flowUsage': '流量使用',
+  'expirationTime': '到期时间',
+  'expirationTimeColon': '到期时间：',
+  'effectiveTime': '生效时间',
+  'effectiveTimeColon': '生效时间：',
+  'rechargeNow': '去充值',
+  'unknownPkg': '未知套餐',
+  'usedThisPeriod': '本期已用',
+  'remainingThisPeriod': '本期剩余',
+  'usedFlow': '已用流量',
+  'remainingFlow': '剩余流量',
+  'cycle': '周期',
+  'status': '状态',
+  'noPkgRecord': '暂无套餐记录',
+  'noOrderRecord': '暂无订单记录',
+  'noCardDetail': '暂无卡片详情',
+  'noPkg': '暂无套餐',
+  'currentCardNo': '当前卡号',
+  'bindCard': '绑定卡片',
+  'unbindCard': '解绑卡片',
+  'bound': '已绑定',
+  'bindNow': '去绑定',
+  'bindSuccess': '绑定成功',
+  'bindFailed': '绑定失败',
+  'confirmUnbind': '确认解绑',
+  'confirmUnbindContent': '确定解绑该卡片吗？',
+  'unbindSuccess': '解绑成功',
+  'unbindFailed': '解绑失败',
+  'abnormalCards': '异常卡片',
+  'activeCards': '在用卡片',
+  'myCards': '我的卡片',
+  // 套餐
+  'pkgDetail': '套餐详情',
+  'pkgType': '套餐类型',
+  'pkgFlow': '套餐流量',
+  'statusPendingEffect': '待生效',
+  'statusEffective': '生效中',
+  'statusExpired': '已失效',
+  'statusInUsePkg': '在用套餐',
+  'statusTestPkg': '测试套餐',
+  'statusManagePkg': '管理套餐',
+  'statusOfficialPkg': '正式套餐',
+  'statusAddonPkg': '叠加包',
+  'expireTime': '失效时间',
+  'relatedOrderInfo': '关联订单信息',
+  'relatedOrderNo': '关联订单号',
+  'queryPkgDetailFailed': '查询套餐信息详情失败',
+  // 订单与支付
+  'myOrders': '我的订单',
+  'noOrders': '暂无订单',
+  'orderNoLabel': '订单编号',
+  'orderStatus': '订单状态',
+  'payAmount': '支付金额',
+  'payFailReason': '支付失败原因',
+  'failReason': '失败原因',
+  'cancelTime': '取消时间',
+  'refundTime': '退款时间',
+  'refundAmount': '退款金额',
+  'pendingAmount': '待支付金额',
+  'payRemainingTime': '支付剩余时间',
+  'payResult': '支付结果',
+  'payConfirmingStatus': '支付结果确认中...',
+  'payPendingConfirm': '支付结果待确认',
+  'retryQueryPay': '重新查询支付结果',
+  'viewOrder': '查看订单',
+  'backCardDetail': '返回卡片详情',
+  'retryPay': '重新支付',
+  'statusPending': '待支付',
+  'statusDone': '已完成',
+  'statusRefunded': '已退款',
+  'statusCanceled': '已取消',
+  'statusPayFailed': '支付失败',
+  'statusPartialRefund': '部分退款',
+  'statusFullRefund': '全部退款',
+  'statusUnknown': '未知状态',
+  'feedbackButton': '问题反馈',
+  'inputCardOrOrder': '请输入卡号或订单号查询',
+  'inputOrderOrCard': '请输入订单号/卡号',
+  'noMatchOrder': '未找到匹配的订单',
+  'orderNoMissing': '订单号缺失，请到订单列表查看',
+  'cardNoMissingView': '卡号信息缺失，请到订单列表查看',
+  'orderParamMissing': '订单参数缺失，请到订单列表查看',
+  'orderNoEmpty': '订单号不能为空',
+  'orderNotFound': '订单号不存在，请返回订单列表重试',
+  'queryOrderFailed': '查询订单详情失败',
+  'getOrderListFailed': '获取订单列表失败',
+  'payExpired': '支付已过期，请重新下单',
+  'payParamMissing': '支付参数缺失，请稍后重试',
+  'openMiniProgramFailed': '打开支付小程序失败，请重试',
+  'unsupportedPayMethod': '暂不支持该支付方式，请重新选择',
+  'payConfirmingWait': '支付结果确认中，请稍后查看订单状态',
+  'openInWechat': '请在手机微信中打开后支付',
+  'payInvokeFailed': '支付调起失败，请重试',
+  'oauthExpired': '公众号支付授权已失效，请重新进入页面',
+  'payFailedLater': '支付失败，请稍后重试',
+  'wechatPayFailed': '微信支付失败，请您重新支付',
+  'tonglianPayFailed': '通联支付失败，请您重新支付',
+  'payOrder': '支付订单',
+  'cardNoEmptyConfirm': '卡号为空！请确认',
+  'payConfirmFailedRetry': '支付结果确认失败，请稍后重试',
+  'noPayMethodContact': '未配置支付方式，请联系客服',
+  'noOrderInfo': '暂无可展示的订单信息，请到订单列表查看',
+  'orderNotPaid': '订单尚未支付，请重新尝试',
+  'currencyMissing': '订单货币信息缺失，暂无法发起支付，请联系客服处理后重试',
+  'currencyMissingShort': '订单货币信息缺失，暂无法发起支付，请联系客服',
+  'payComponentFailed': '支付组件加载失败，请联系客服',
+  'paySessionFailed': '支付会话加载失败，请返回重试',
+  'payableAmount': '应付金额',
+  'selectPaymentMethod': '选择支付方式',
+  'wechatNotEnabled': '当前商户未开通微信支付，微信内暂无法支付，请联系客服',
+  'wechatPay': '微信支付',
+  'aliPay': '支付宝支付',
+  'noPayMethodAvailable': '暂无可用的支付方式，请联系客服',
+  // 我的 / 登录
+  'myFeedback': '我的反馈',
+  'faq': '常见问题',
+  'login': '登录',
+  'logout': '退出登录',
+  'logoutSuccess': '退出登录成功',
+  'feedbackNoCard': '请先进入卡详情再反馈',
+  'personalLogin': '个人用户登录',
+  'agreementPrefix': '已阅读并同意',
+  'agreementName': '《用户协议》',
+  'privacyName': '《隐私政策》',
+  'skipLogin': '暂不登录',
+  'loginTitleDefault': '中导云卡登录',
+  'agreeFirst': '请先阅读并同意用户协议',
+  // 首页查询
+  'quickRecharge': '快捷充值',
+  'subtitleQuery': '输入卡号，快速查询缴费',
+  'descOne': '支持短信链接、二维码、APP跳转进入H5页面，未登录',
+  'descTwo': '也可直接充值。',
+  'searchTips': '请输入卡号,或点击输入框右侧扫描图标识别卡号',
+  'searchPlaceholder': '请输入卡号,或扫描图标识别卡号',
+  'selectCountry': '选择国家/地区',
+  'usageGuide': '使用说明',
+  'guideOne': '1.H5支持未登录快速充值。',
+  'guideTwo': '2.APP跳转场景可直接进入充值首页，无需经过本入口页。',
+  'searchCountry': '搜索国家/地区名称',
+  'querying': '查询中...',
+  'scanQrTip': '将二维码放入框内，即可自动扫描',
+  'fromAlbum': '从相册选择',
+  'startingCamera': '正在启动相机...',
+  'scanFailedCanceled': '扫码失败或已取消',
+  'cameraNotSupported': '当前浏览器不支持摄像头访问',
+  'containerMissing': '容器不存在',
+  'cameraUnavailable': '无法启动摄像头',
+  'cameraPermission': '请允许摄像头权限后重试',
+  'noCamera': '未检测到摄像头设备',
+  'cameraBusy': '摄像头被其他应用占用',
+  'chooseImage': '请选择图片文件',
+  'imageTooLarge': '图片不能超过10MB',
+  'recognizing': '识别中...',
+  'noQrcode': '未识别到二维码',
+  // 反馈
+  'feedbackDetail': '反馈详情',
+  'cardNoColon': '卡号：',
+  'msisdnColon': '接入号：',
+  'orderNoColon': '订单号：',
+  'pkgNameColon': '套餐名：',
+  'submitTimeColon': '提交时间：',
+  'phoneColon': '联系电话：',
+  'chatRecords': '沟通记录',
+  'platformReply': '平台回复',
+  'continueFeedback': '继续反馈',
+  'solved': '已解决',
+  'feedbackContent': '反馈内容',
+  'inputFeedback': '请输入反馈内容',
+  'uploadImage': '上传图片',
+  'addImage': '添加图片',
+  'filterPlaceholder': '按卡号筛选（留空看我的反馈）',
+  'filterCardNo': '当前筛选卡号：',
+  'latestReply': '最新回复',
+  'accessNoColon': '接入号：',
+  'orderNumberColon': '订单编号：',
+  'noFeedbackForCard': '未查询到该卡号的反馈，请确认卡号是否正确',
+  'noFeedback': '暂无反馈记录',
+  'feedbackNoCardView': '请先进入卡详情再查看反馈',
+  'statusPendingHandle': '待处理',
+  'statusProcessing': '处理中',
+  'statusReplied': '已回复',
+  'imageUploadFailed': '图片上传失败',
+  'submitSuccess': '提交成功',
+  'submitFailed': '提交失败',
+  'closeFeedbackConfirm': '确定要关闭此反馈吗？关闭后将无法继续回复。',
+  'operationFailed': '操作失败',
+  'missingFeedbackId': '缺少反馈ID，无法查看详情',
+  'missingRechargeNo': '缺少充值号，无法查看详情',
+  'problemFeedback': '问题反馈',
+  'problemDesc': '问题描述',
+  'problemDescPlaceholder': '请详细描述您的问题',
+  'problemImages': '问题截图(最多 3 张)',
+  'contact': '联系方式',
+  'phonePlaceholder': '请输入手机号',
+  'maxImages': '最多上传 3 张图片',
+  'maxImagesIgnored': '最多上传 3 张图片，超出部分已忽略',
+  'selectImageFailed': '选择图片失败',
+  'selectImagePermission': '选择图片失败，请检查相册权限',
+  'inputProblemDesc': '请输入问题描述',
+  'inputPhoneValid': '请输入正确的手机号',
+  'imageUploadFailedRetry': '图片上传失败，请重试',
+  // 客服
+  'contactService': '联系客服',
+  'qrcodeLabel': '客服二维码',
+  'serviceTimeLabel': '服务时间：',
+  'longPressTip': '长按识别二维码添加客服',
+  // 更新
+  'downloading': '下载新版本中',
+  'updateTitle': '更新提示',
+  'updateContent': '新版本已经准备好，是否重启应用？',
+  'restartNow': '立即重启',
+  'updateFailed': '更新失败',
+  'updateFailedContent': '新版本下载失败，请检查网络设置或稍后再试',
+  'wechatTooOld': '当前微信版本过低，无法使用自动更新功能，请升级到最新微信版本后重试。',
+  'exitTip': '再按一次退出应用',
+  // 法律文本（译文需人工复核）
+  'userAgreementText': `
+
+欢迎使用物联网卡续费服务平台！\n
+
+一、服务条款的确认和接纳\n
+本协议是您（即物联网卡使用方）与物联网卡续费服务平台（以下简称“平台”）之间关于使用平台提供的物联网卡续费及相关管理服务的协议。您通过任何方式使用平台服务，即表示您已仔细阅读、充分理解并同意遵守本协议的全部条款。若您不同意本协议任何条款，请立即停止使用平台服务。\n
+
+二、服务内容\n
+1. 平台为物联网卡用户提供在线续费充值、套餐变更、用量查询、余额提醒、卡状态管理及数据分析等综合服务。\n
+2. 平台支持按自然月、季度或年等多种续费周期，具体可选的套餐及资费标准以平台页面实时展示为准。\n
+3. 平台保留根据运营需要或政策要求，随时调整、优化或暂停部分服务功能的权利，但在调整涉及续费价格或核心服务时，平台将提前通过站内信、短信或邮件等方式通知用户。\n
+
+三、用户账号与续费责任\n
+1. 用户应对其注册账号下的所有操作行为（包括但不限于续费支付、套餐变更、卡号绑定等）承担全部法律责任。\n
+2. 用户不得将账号、密码或绑定的物联网卡转让、出借或授权给任何第三方使用，否则由此产生的一切损失及法律后果由用户自行承担。\n
+3. 用户有责任在卡到期前及时完成续费操作。因用户未按时续费导致物联网卡停机、销号或套餐失效的，平台不承担任何责任，且恢复服务可能需要额外支付复机费用或按新套餐标准执行。\n
+
+四、用户隐私保护\n
+保护用户个人信息及物联网卡使用数据的安全是平台的一项基本政策。平台将严格按照《隐私政策》及相关法律法规收集、使用、存储和保护用户信息，不会向第三方公开或透露用户的个人资料及卡数据，除非法律法规另有规定或用户事先同意。\n
+
+五、费用结算与退款说明\n
+1. 用户续费时需通过平台支持的支付渠道（如微信支付、支付宝、对公转账等）足额支付费用，支付成功后系统将自动延长卡的有效期。\n
+2. 因运营商网络故障、政策变动等非平台主观原因导致续费后无法正常使用的，平台将积极协助用户沟通解决，但不承担连带赔偿责任。\n
+3. 续费成功后，原则上不支持退款或变更套餐，但因平台自身原因导致重复扣费或套餐开通失败的，经核实后平台将在3个工作日内予以差额退还或重新执行操作。\n
+
+六、免责声明\n
+1. 平台将尽力保障服务的连续性和稳定性，但不保证服务绝对不受干扰或毫无差错。\n
+2. 对于因自然灾害、战争、恐怖袭击、电力中断、基础电信运营商网络故障、政府管制等不可抗力因素导致的服务中断、数据丢失或续费延迟，平台不承担违约责任，但会及时通知用户并尽力减少影响。\n
+3. 用户应自行备份重要的卡数据和用量记录，因用户操作失误或设备问题造成的数据损失，平台不予负责。\n
+
+七、服务终止与续费失效\n
+1. 若用户物联网卡因违反运营商规定（如用于非许可场景、产生恶意流量等）被强制关停，平台有权终止提供续费服务，已收取费用不予退还。\n
+2. 续费有效期届满后，若用户未再次续费，卡将进入保留期（通常为30天，具体以运营商政策为准），超过保留期仍未续费的，卡将被彻底注销且无法恢复。\n
+
+八、法律适用与争议解决\n
+本协议的订立、执行、解释及争议的解决均适用中华人民共和国大陆地区法律。因本协议引起的或与本协议有关的任何争议，双方应首先友好协商解决；协商不成的，任何一方均可将争议提交至平台运营方所在地有管辖权的人民法院诉讼解决。\n
+
+如有任何疑问，请联系在线客服或拨打客服热线，我们将竭诚为您服务。`,
+  'privacyPolicyText': `
+
+物联网卡续费服务平台非常重视您的隐私保护！本政策适用于我们通过平台（包括网站、小程序、APP等）向您提供的物联网卡续费、查询及管理服务。请您在使用服务前仔细阅读并充分理解本政策。\n
+
+一、信息收集\n
+1. 我们可能收集的信息包括但不限于：\n
+   （1）账号信息：手机号码、登录密码、联系人姓名及邮箱等注册和认证信息；\n
+   （2）物联网卡信息：ICCID、IMSI、MSISDN（卡号）、套餐类型、激活时间、到期时间、流量用量及使用状态等；\n
+   （3）设备与网络信息：IP地址、设备型号、操作系统版本、APP版本、网络类型等；\n
+   （4）位置信息（仅限您授权时）：用于判断卡归属地及提供当地运营商服务优化，我们不会持续后台采集；\n
+   （5）支付信息：支付渠道（微信/支付宝/银行等）、支付金额、交易时间及订单号，但完整的支付账户信息由第三方支付机构处理，我们不予存储。\n
+2. 我们会在您注册账号、绑定卡号、提交续费订单、查询用量、参与活动或联系客服时，依法依规收集必要的个人信息。\n
+3. 您有权拒绝提供非必要的个人信息，但可能导致部分功能（如自动续费提醒、套餐推荐）无法正常使用。\n
+
+二、信息使用\n
+1. 我们使用收集的信息用于以下目的：\n
+   （1）为您完成物联网卡的续费充值、套餐变更及余额查询等核心服务；\n
+   （2）向您发送卡到期提醒、余额不足预警、服务状态变更等重要通知（通过短信、站内信或邮件）；\n
+   （3）优化平台功能、改进用户体验，如分析卡用量趋势以推荐更合适的套餐；\n
+   （4）处理您的投诉、建议及售后需求，保障服务顺畅；\n
+   （5）履行法律法规规定的合规义务，如反洗钱、网络安全审查等。\n
+2. 我们不会向任何第三方出售、出租或共享您的个人信息，但以下情况除外：\n
+   （1）事先获得您的明确单独同意；\n
+   （2）为完成续费交易，需向合作运营商或支付机构传递必要的订单信息；\n
+   （3）法律法规要求或司法机关、行政机关依法执行公务时。\n
+3. 我们不会将您的个人信息用于营销推送，除非您主动订阅相关通知，且您可随时退订。\n
+
+三、信息保护\n
+1. 我们采用符合行业标准的物理、电子及管理安全措施（如SSL加密传输、访问权限控制、数据脱敏处理等）来保护您的信息免受未经授权的访问、泄露、篡改或毁损。\n
+2. 我们会定期评估和优化安全防护策略，并开展内部安全审计，确保技术措施的有效性。\n
+3. 尽管我们竭力保护您的信息，但请您理解，互联网环境并非绝对安全，我们会在发生安全事件时第一时间启动应急预案，并依法及时通知您。\n
+
+四、信息存储与跨境\n
+1. 您的个人信息将存储在中华人民共和国境内的服务器上，我们不会将您的数据转移至境外。\n
+2. 我们将根据业务需要和法律法规要求，在您使用服务期间及服务终止后法定期限内合理保存您的信息。超出保存期限后，我们会进行匿名化处理或删除。\n
+
+五、您的权利\n
+1. 您有权随时查询、更正或补充您的账号信息及绑定的物联网卡信息；\n
+2. 您有权要求我们删除您的个人信息（但法律法规要求保留的除外）；\n
+3. 您有权撤回对我们收集某些信息（如位置信息）的授权，撤回不影响基于授权已进行的处理；\n
+4. 您有权在特定场景下要求将您的数据转移至其他服务商（数据可携带权），我们将在技术可行范围内配合；\n
+5. 如您需要行使上述权利，可通过客服渠道提出申请，我们将在15个工作日内响应。\n
+
+六、未成年人保护\n
+我们的服务面向企业用户及具有完全民事行为能力的个人。如您为不满14周岁的未成年人，请在法定监护人的陪同和指导下使用本服务，且需监护人同意本政策。我们不会主动收集未成年人的个人信息，如发现未经监护人同意收集的，我们将尽快删除。\n
+
+七、Cookie及同类技术\n
+我们仅在必要时使用Cookie来维持您的登录状态和偏好设置，不使用第三方追踪Cookie。您可以通过浏览器设置拒绝Cookie，但可能影响部分功能的正常使用。\n
+
+八、政策更新\n
+我们可能会根据业务变化、法律法规要求或行业标准对本政策进行修订，更新后的政策将在平台显著位置公布，并标注“最近更新日期”。若涉及对您权益有重大影响的变更（如信息使用目的变化），我们将通过弹窗或短信等方式另行通知您，并获得您的再次同意。\n
+
+九、联系方式\n
+如您对本政策有任何疑问、意见或投诉，或需要行使您的隐私权利，请通过以下方式联系我们：\n
+- 在线客服：平台内入口\n
+我们将在收到反馈后15个工作日内予以答复。`
 }
 
 export default zhCN

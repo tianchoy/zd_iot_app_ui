@@ -1,6 +1,6 @@
 <template>
 	<!-- #ifndef MP-WEIXIN -->
-	<topNavBar title="反馈详情" :show-back="true" @back="goBack" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
+	<topNavBar :title="$t('feedbackDetail')" :show-back="true" @back="goBack" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
 	<!-- #endif -->
 	<view class="page-container">
 		<!-- 反馈基本信息 -->
@@ -10,11 +10,11 @@
 				<rice-tag :type="getStatusType(feedbackData.status)" :text="getStatusText(feedbackData.status)" size="small" plain-fill></rice-tag>
 			</view>
 			<view class="info-row" v-if="feedbackData.rechargeNo">
-				<text class="label">卡号：</text>
+				<text class="label">{{ $t('cardNoColon') }}</text>
 				<text class="value">{{ feedbackData.rechargeNo }}</text>
 			</view>
 			<view class="info-row" v-if="feedbackData.cardNo">
-				<text class="label">接入号：</text>
+				<text class="label">{{ $t('msisdnColon') }}</text>
 				<text class="value">{{ feedbackData.cardNo }}</text>
 			</view>
 			<view class="info-row" v-if="feedbackData.iccid">
@@ -22,30 +22,30 @@
 				<text class="value">{{ feedbackData.iccid }}</text>
 			</view>
 			<view class="info-row">
-				<text class="label">订单号：</text>
+				<text class="label">{{ $t('orderNoColon') }}</text>
 				<text class="value">{{ feedbackData.orderNo || '-' }}</text>
 			</view>
 			<view class="info-row">
-				<text class="label">套餐名：</text>
+				<text class="label">{{ $t('pkgNameColon') }}</text>
 				<text class="value">{{ feedbackData.packageName || '-' }}</text>
 			</view>
 			<view class="info-row">
-				<text class="label">提交时间：</text>
+				<text class="label">{{ $t('submitTimeColon') }}</text>
 				<text class="value">{{ feedbackData.createTime || '-' }}</text>
 			</view>
 			<view class="info-row" v-if="feedbackData.userPhone">
-				<text class="label">联系电话：</text>
+				<text class="label">{{ $t('phoneColon') }}</text>
 				<text class="value">{{ feedbackData.userPhone }}</text>
 			</view>
 		</view>
 
 		<!-- 沟通记录 -->
 		<view class="message-section">
-			<view class="section-title">沟通记录</view>
+			<view class="section-title">{{ $t('chatRecords') }}</view>
 			<view class="message-list">
 				<view class="message-item" v-for="(item, index) in feedbackData.feedbackContentList" :key="index">
 					<view class="message-header">
-						<text class="message-sender">{{ item.sendType === '0' ? '我的反馈' : '平台回复' }}</text>
+						<text class="message-sender">{{ item.sendType === '0' ? $t('myFeedback') : $t('platformReply') }}</text>
 						<text class="message-time">{{ item.time }}</text>
 					</view>
 					<view class="message-content">{{ item.replyContent }}</view>
@@ -61,26 +61,26 @@
 
 		<!-- 底部操作区 -->
 		<view class="bottom-action" v-if="feedbackData.status !== '3'">
-			<rice-button type="primary" text="继续反馈" :customStyle="{ borderRadius: '40rpx', flex: 1 }" @click="handleShowReply"></rice-button>
-			<rice-button type="default" text="已解决" :customStyle="{ borderRadius: '40rpx', flex: 1 }" @click="handleClose"></rice-button>
+			<rice-button type="primary" :text="$t('continueFeedback')" :customStyle="{ borderRadius: '40rpx', flex: 1 }" @click="handleShowReply"></rice-button>
+			<rice-button type="default" :text="$t('solved')" :customStyle="{ borderRadius: '40rpx', flex: 1 }" @click="handleClose"></rice-button>
 		</view>
 
 		<!-- 继续反馈弹窗 -->
 		<rice-popup v-model:show="showReplyPopup" position="bottom" :round="true" :customStyle="{ height: '60%' }">
 			<view class="popup-container">
 				<view class="popup-header">
-					<text class="popup-title">继续反馈</text>
-					<text class="popup-close" @click="showReplyPopup = false">关闭</text>
+					<text class="popup-title">{{ $t('continueFeedback') }}</text>
+					<text class="popup-close" @click="showReplyPopup = false">{{ $t('close') }}</text>
 				</view>
 
 				<view class="popup-content">
 					<view class="form-item">
-						<text class="form-label">反馈内容</text>
-						<textarea class="content-input" v-model="replyContent" placeholder="请输入反馈内容" maxlength="500" :showCount="true"></textarea>
+						<text class="form-label">{{ $t('feedbackContent') }}</text>
+						<textarea class="content-input" v-model="replyContent" :placeholder="$t('inputFeedback')" maxlength="500" :showCount="true"></textarea>
 					</view>
 
 					<view class="form-item">
-						<text class="form-label">上传图片</text>
+						<text class="form-label">{{ $t('uploadImage') }}</text>
 						<view class="image-upload">
 							<view class="image-item" v-for="(img, index) in replyImages" :key="index">
 								<image class="preview-image" :src="img" mode="aspectFill" @click="previewReplyImage(index)"></image>
@@ -88,14 +88,14 @@
 							</view>
 							<view class="upload-btn" v-if="replyImages.length < 5" @click="chooseReplyImage">
 								<text class="plus">+</text>
-								<text class="text">添加图片</text>
+								<text class="text">{{ $t('addImage') }}</text>
 							</view>
 						</view>
 					</view>
 				</view>
 
 				<view class="popup-footer">
-					<rice-button type="primary" text="提交" :loading="replyLoading" @click="handleReply"></rice-button>
+					<rice-button type="primary" :text="$t('submit')" :loading="replyLoading" @click="handleReply"></rice-button>
 				</view>
 			</view>
 		</rice-popup>
@@ -107,6 +107,9 @@
 	import { getFeedbackDetail, replyFeedback, closeFeedback } from '@/api/http.uts'
 	import { ApiUrl } from '@/api/url.uts'
 	import { http } from '@/api/Request.uts'
+	import i18n from '@/i18n'
+
+	const t = (key: string): string => i18n.global.t(key) as string
 
 	// H5 下页面参数（query）会被当作组件 attrs 透传，而本页根节点是
 	// 「条件编译的 topNavBar + 容器」这种多根结构，Vue 无法自动继承 → 控制台刷警告。
@@ -179,10 +182,10 @@
 	// 获取状态文字
 	const getStatusText = (status: string): string => {
 		const textMap = new Map<string, string>()
-		textMap.set('0', '待处理')
-		textMap.set('1', '处理中')
-		textMap.set('2', '已回复')
-		textMap.set('3', '已关闭')
+		textMap.set('0', t('statusPendingHandle'))
+		textMap.set('1', t('statusProcessing'))
+		textMap.set('2', t('statusReplied'))
+		textMap.set('3', t('close'))
 		return textMap.get(status) ?? status
 	}
 
@@ -196,7 +199,7 @@
 					feedbackData.value = data
 				}
 			} else {
-				uni.showToast({ title: res.msg ?? '查询失败', icon: 'none' })
+				uni.showToast({ title: res.msg ?? t('queryFailed'), icon: 'none' })
 			}
 		} catch (error) {
 			console.error('查询详情异常:', error)
@@ -284,7 +287,7 @@
 	const handleReply = async () => {
 		const content = replyContent.value.trim()
 		if (!content) {
-			uni.showToast({ title: '请输入反馈内容', icon: 'none' })
+			uni.showToast({ title: t('inputFeedback'), icon: 'none' })
 			return
 		}
 
@@ -303,7 +306,7 @@
 					? String(uploadResult.data).trim()
 					: ''
 				if (!ossId) {
-					uni.showToast({ title: uploadResult.msg ?? '图片上传失败', icon: 'none' })
+					uni.showToast({ title: uploadResult.msg ?? t('imageUploadFailed'), icon: 'none' })
 					return
 				}
 				uploadedIds.push(ossId)
@@ -321,15 +324,15 @@
 			// 带 token 回复：与提交口径一致，便于后续按提交人追溯
 			const res = await replyFeedback(formData, true)
 			if (res.code == 200) {
-				uni.showToast({ title: '提交成功', icon: 'success' })
+				uni.showToast({ title: t('submitSuccess'), icon: 'success' })
 				showReplyPopup.value = false
 				loadDetail()
 			} else {
-				uni.showToast({ title: res.msg ?? '提交失败', icon: 'none' })
+				uni.showToast({ title: res.msg ?? t('submitFailed'), icon: 'none' })
 			}
 		} catch (error) {
 			console.error('提交回复异常:', error)
-			uni.showToast({ title: '网络异常，请重试', icon: 'none' })
+			uni.showToast({ title: t('networkRetryShort'), icon: 'none' })
 		} finally {
 			replyLoading.value = false
 		}
@@ -338,8 +341,8 @@
 	// 关闭反馈
 	const handleClose = () => {
 		uni.showModal({
-			title: '提示',
-			content: '确定要关闭此反馈吗？关闭后将无法继续回复。',
+			title: t('tip'),
+			content: t('closeFeedbackConfirm'),
 			success: (res) => {
 				if (res.confirm) {
 					doClose()
@@ -352,14 +355,14 @@
 		try {
 			const res = await closeFeedback(feedbackId.value, rechargeNo.value, false)
 			if (res.code == 200) {
-				uni.showToast({ title: '已关闭', icon: 'success' })
+				uni.showToast({ title: t('close'), icon: 'success' })
 				loadDetail()
 			} else {
-				uni.showToast({ title: res.msg ?? '操作失败', icon: 'none' })
+				uni.showToast({ title: res.msg ?? t('operationFailed'), icon: 'none' })
 			}
 		} catch (error) {
 			console.error('关闭反馈异常:', error)
-			uni.showToast({ title: '网络异常，请重试', icon: 'none' })
+			uni.showToast({ title: t('networkRetryShort'), icon: 'none' })
 		}
 	}
 
@@ -373,11 +376,11 @@
 		rechargeNo.value = options.rechargeNo as string ?? ''
 		// 反馈ID缺失时不再发起请求，避免请求到无效地址
 		if (!feedbackId.value) {
-			uni.showToast({ title: '缺少反馈ID，无法查看详情', icon: 'none' })
+			uni.showToast({ title: t('missingFeedbackId'), icon: 'none' })
 			return
 		}
 		if (!rechargeNo.value) {
-			uni.showToast({ title: '缺少充值号，无法查看详情', icon: 'none' })
+			uni.showToast({ title: t('missingRechargeNo'), icon: 'none' })
 			return
 		}
 		loadDetail()

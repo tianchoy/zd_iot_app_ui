@@ -1,6 +1,6 @@
 <template>
 	<!-- #ifndef MP-WEIXIN -->
-	<topNavBar title="支付结果" :show-back="false" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
+	<topNavBar :title="$t('payResult')" :show-back="false" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
 	<!-- #endif -->
 	<view class="container">
 		<!-- 失败状态区域 -->
@@ -8,7 +8,7 @@
 			<view class="fail-icon">
 				<text class="close-icon">✕</text>
 			</view>
-			<text class="status-text">支付失败</text>
+			<text class="status-text">{{ $t('payFailed') }}</text>
 			<text class="fail-tip">{{ tipText }}</text>
 		</view>
 
@@ -16,7 +16,7 @@
 		<view class="card-container">
 			<!-- 卡号 -->
 			<view class="info-row" v-if="ds('rechargeNo')">
-				<text class="label">卡号</text>
+				<text class="label">{{ $t('cardNumber') }}</text>
 				<text class="value">{{ ds('rechargeNo') }}</text>
 			</view>
 			
@@ -28,55 +28,58 @@
 			
 			<!-- 订单编号 -->
 			<view class="info-row" v-if="ds('orderNo')">
-				<text class="label">订单编号</text>
+				<text class="label">{{ $t('orderNoLabel') }}</text>
 				<text class="value">{{ ds('orderNo') }}</text>
 			</view>
 			
 			<!-- 套餐名称 -->
 			<view class="info-row" v-if="ds('pkgName')">
-				<text class="label">套餐名称</text>
+				<text class="label">{{ $t('pkgName') }}</text>
 				<text class="value">{{ ds('pkgName') }}</text>
 			</view>
 			
 			<!-- 套餐类型 -->
 			<view class="info-row" v-if="ds('pkgCategory')">
-				<text class="label">套餐类型</text>
+				<text class="label">{{ $t('pkgType') }}</text>
 				<text class="value">{{ ds('pkgCategory') }}</text>
 			</view>
 			
 			<!-- 支付方式 -->
 			<view class="info-row" v-if="ds('payType')">
-				<text class="label">支付方式</text>
+				<text class="label">{{ $t('paymentMethod') }}</text>
 				<text class="value">{{ ds('payType') }}</text>
 			</view>
 			
 			<!-- 支付金额 -->
 			<view class="info-row" v-if="ds('payAmount')">
-				<text class="label">支付金额</text>
+				<text class="label">{{ $t('payAmount') }}</text>
 				<text class="value amount">￥{{ ds('payAmount') }}</text>
 			</view>
 			
 			<!-- 失败原因 -->
 			<view class="info-row fail-reason" v-if="ds('reason')">
-				<text class="label">失败原因</text>
+				<text class="label">{{ $t('failReason') }}</text>
 				<text class="value fail-reason-text">{{ ds('reason') }}</text>
 			</view>
 
 			<!-- 无订单信息时的兜底提示 -->
 			<view class="info-row" v-if="!hasDetail">
-				<text class="value fail-reason-text">暂无可展示的订单信息，请到订单列表查看</text>
+				<text class="value fail-reason-text">{{ $t('noOrderInfo') }}</text>
 			</view>
 		</view>
 		
 		<!-- 按钮区域 -->
 		<view class="button-section">
-			<button class="action-btn primary-btn" @click="handleRetryPay">重新支付</button>
-			<button class="action-btn secondary-btn" @click="handleBackCard">返回卡片详情</button>
+			<button class="action-btn primary-btn" @click="handleRetryPay">{{ $t('retryPay') }}</button>
+			<button class="action-btn secondary-btn" @click="handleBackCard">{{ $t('backCardDetail') }}</button>
 		</view>
 	</view>
 </template>
 
 <script setup lang="uts">
+	import i18n from '@/i18n'
+	const t = (key: string): string => i18n.global.t(key) as string
+
 	const orderId = ref<string>('')
 	const rechargeNo = ref<string>('')
 	const detail = ref<any>({})
@@ -90,7 +93,7 @@
 	// 失败提示：优先使用传入的失败原因
 	const tipText = computed<string>(() => {
 		const reason = ds('reason')
-		return reason !== '' ? reason : '订单尚未支付，请重新尝试'
+		return reason !== '' ? reason : t('orderNotPaid')
 	})
 
 	// 是否拿到可展示的订单信息
@@ -100,7 +103,7 @@
 	const handleRetryPay = () => {
 		if (!orderId.value) {
 			uni.showToast({
-				title: '订单号缺失，请到订单列表重试',
+				title: t('orderNoMissing'),
 				icon: 'none'
 			})
 			return
@@ -114,7 +117,7 @@
 	const handleBackCard = () => {
 		if (!rechargeNo.value) {
 			uni.showToast({
-				title: '卡号缺失，请返回首页查看',
+				title: t('cardNoMissing'),
 				icon: 'none'
 			})
 			return

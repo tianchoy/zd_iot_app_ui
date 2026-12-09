@@ -15,18 +15,18 @@
 			type="primary"
 			plain="true"
 			@getphonenumber="handleGetPhoneNumber">
-			个人用户登录
+			{{ $t('personalLogin') }}
 			</button>
 		</view>
 		<view class="documents">
 			<rice-checkbox :checked="docState" @change="isDocState"></rice-checkbox>
 			<view class="doc-info-box">
-				已阅读并同意<text class="doc-link" @click="gotoAgreement">《用户协议》</text>和<text class="doc-link" @click="gotoPrivacy">《隐私政策》</text>
+				{{ $t('agreementPrefix') }}<text class="doc-link" @click="gotoAgreement">{{ $t('agreementName') }}</text>{{ $t('and') }}<text class="doc-link" @click="gotoPrivacy">{{ $t('privacyName') }}</text>
 			</view>
 		</view>
 		<view></view>
 		<rice-divider dashed />
-		<view class="no-login" @click="noNowLogin">暂不登录</view>
+		<view class="no-login" @click="noNowLogin">{{ $t('skipLogin') }}</view>
 		<rice-dialog v-model:show="showTitle" width="80%" :message="message" :show-cancel-button="false" @confirm="agree" />
 	</view>
 </template>
@@ -34,7 +34,10 @@
 <script setup lang="uts">
 	import {login, getPlatformInfo} from '@/api/http.uts'
 	import {setToken,setStorageSync,getStorageSync} from '@/common/config.uts'
-	import {userAgreement,privacyPolicy} from '@/utils/doc.uts'
+	import {getUserAgreement,getPrivacyPolicy} from '@/utils/doc.uts'
+	import i18n from '@/i18n'
+
+	const t = (key: string): string => i18n.global.t(key) as string
 
 	// H5 下页面参数（query）会被当作组件 attrs 透传，而本页根节点是
 	// 「条件编译的 topNavBar + 容器」这种多根结构，Vue 无法自动继承 → 控制台刷警告。
@@ -54,7 +57,7 @@
 	// 登录页品牌信息：读后台平台信息接口（匿名，登录前可用）。
 	// 服务端按上报的 appId 反查，优先返回当前小程序 / 公众号自己的 logo 与名称，
 	// 未配置则逐项回退租户级平台配置；接口失败或未配置时保留内置名称与图标，不出现空白标题/空白图
-	const loginTitle = ref<string>('中导云卡登录')
+	const loginTitle = ref<string>(t('loginTitleDefault'))
 	const loginLogo = ref<string>('/static/defaultAvator.png')
 	const loadPlatformBrand = async () => {
 		try {
@@ -62,7 +65,7 @@
 			if (res != null && res.code == 200 && res.data != null) {
 				const name = res.data.platformName
 				if (name != null && name.length > 0) {
-					loginTitle.value = name + '登录'
+					loginTitle.value = name + t('plusSuffix')
 					// #ifdef MP-WEIXIN
 					// 微信端使用原生标题栏，品牌名拿到后同步更新标题
 					uni.setNavigationBarTitle({ title: loginTitle.value })
@@ -134,7 +137,7 @@
 	const handleGetPhoneNumber =  (res: UTSJSONObject) => {
 		if (!docState.value) {
 			uni.showToast({
-				title: '请先阅读并同意用户协议',
+				title: t('agreeFirst'),
 				icon: 'error'
 			})
 			return
@@ -153,12 +156,12 @@
 
 	const gotoAgreement = () => {
 		showTitle.value = true
-		message.value = userAgreement
+		message.value = getUserAgreement()
 	}
 
 	const gotoPrivacy = () => {
 		showTitle.value = true
-		message.value = privacyPolicy
+		message.value = getPrivacyPolicy()
 	}
 
 	const agree = () => {

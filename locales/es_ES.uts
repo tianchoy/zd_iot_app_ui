@@ -10,84 +10,434 @@ export const esES = {
   'availableRegions': 'Regiones disponibles',
   'amount': 'Importe',
   'confirmPay': 'Confirmar pago',
-  'pleaseSelectPayment': 'Seleccione un método de pago',
+  'confirmPayInfo': 'Confirmar información de pago',
+  'pleaseSelectPayment': 'Selecciona un método de pago',
   'paying': 'Pagando...',
-  'paySuccess': 'Pago exitoso',
+  'paySuccess': 'Pago realizado',
   'payFailed': 'Pago fallido',
-  'payLinkFailed': 'Error al obtener el enlace de pago',
+  'payLinkFailed': 'No se pudo obtener el enlace de pago',
   'selectCurrency': 'Seleccionar moneda',
-  'emailPlaceholder': 'Correo electrónico',
-  'emailRequired': 'Introduzca su correo electrónico',
+  'emailPlaceholder': 'Introduce tu correo electrónico',
+  'emailRequired': 'Introduce tu correo electrónico',
   'or': 'o',
   'payNow': 'Pagar ahora',
   'paymentStatus': 'Estado del pago',
   'loading': 'Cargando...',
   'loadingPayment': 'Cargando métodos de pago',
-  'payFailedDesc': 'Pago fallido, inténtelo de nuevo',
+  'payFailedDesc': 'Pago fallido, inténtalo de nuevo',
   'orderDetail': 'Detalles del pedido',
-  'createTime': 'Hora del pedido',
-  'payTime': 'Hora de pago',
+  'createTime': 'Fecha del pedido',
+  'payTime': 'Fecha de pago',
   'day': 'días',
   'month': 'meses',
   'language': 'Idioma',
   'selectLanguage': 'Seleccionar idioma',
   'back': 'Volver',
   'home': 'Inicio',
-  'my': 'Yo',
+  'my': 'Mi cuenta',
   'queryCard': 'Consultar tarjeta',
-  'pleaseInputCardNo': 'Ingrese el número de tarjeta',
-  'country': 'País/Región',
-  'pleaseSelectCountry': 'Seleccione país/región',
+  'pleaseInputCardNo': 'Introduce el número de tarjeta',
+  'country': 'País/región',
+  'pleaseSelectCountry': 'Selecciona país/región',
   'query': 'Consultar y recargar',
   'cardNumber': 'Número de tarjeta',
   'traffic': 'Datos',
   'currentPlan': 'Plan actual',
-  'expiration': 'Expiración',
+  'expiration': 'Fecha de caducidad',
   'currentStatus': 'Estado actual',
   'myPackages': 'Mis planes',
   'orderRecord': 'Registros de recarga',
   'noPackages': 'No hay planes disponibles',
   'discount': 'Descuento',
-  'originalPrice': 'Original',
-  'preferentialPrice': 'Precio de oferta',
-  'dataLoadFailed': 'Error al cargar datos',
-  'missingParams': 'Faltan parámetros',
-  'goPay': 'Pagar',
-  'pleaseSelectPlan': 'Seleccione un plan',
+  'originalPrice': 'Precio original',
+  'preferentialPrice': 'Precio con descuento',
+  'dataLoadFailed': 'Error al cargar los datos',
+  'missingParams': 'Faltan parámetros necesarios',
+  'goPay': 'Ir a pagar',
+  'pleaseSelectPlan': 'Selecciona un plan',
   // recharge 页文案
-  'rechargeHome': 'Recarga',
+  'rechargeHome': 'Inicio de recarga',
   'opening': 'Abriendo…',
   'cardInfo': 'Información de la tarjeta',
   'unknown': 'Desconocido',
   'used': 'Usado',
   'remaining': 'Restante',
-  'totalFlow': 'Total',
-  'cardPlans': 'Mis planes',
-  'pkgTab': 'Planes',
-  'refillTab': 'Extras',
-  'noPkgAvailable': 'No hay planes disponibles',
-  'noRefillAvailable': 'No hay extras disponibles',
+  'totalFlow': 'Datos totales',
+  'cardPlans': 'Planes de la tarjeta',
+  'pkgTab': 'Paquetes',
+  'refillTab': 'Paquetes extra',
+  'noPkgAvailable': 'No hay paquetes disponibles',
+  'noRefillAvailable': 'No hay paquetes extra disponibles',
   'currentAmount': 'Importe del plan actual',
-  'wechatLabel': 'WeChat: ',
-  'addWechatTip': 'Añada nuestro WeChat para atención',
-  'servicePhone': 'Teléfono: ',
+  'wechatLabel': 'WeChat:',
+  'addWechatTip': 'Añade a atención al cliente para que te ayude',
+  'servicePhone': 'Teléfono de atención:',
   'makeCall': 'Llamar',
-  'noPkgSelectable': 'No hay planes para seleccionar',
-  'noRefillSelectable': 'No hay extras para seleccionar',
-  'selectPkgFirst': 'Seleccione primero un plan',
+  'noPkgSelectable': 'No hay paquetes disponibles para elegir',
+  'noRefillSelectable': 'No hay paquetes extra disponibles para elegir',
+  'selectPkgFirst': 'Selecciona primero un plan',
   'orderFailed': 'Error al crear el pedido',
-  'orderFailedRetry': 'Error al crear el pedido, inténtelo de nuevo más tarde',
-  'cardInfoNotLoaded': 'Información de la tarjeta no cargada, inténtelo de nuevo más tarde',
-  'selectPayFirst': 'Seleccione un método de pago',
+  'orderFailedRetry': 'Error al crear el pedido, inténtalo de nuevo más tarde',
+  'cardInfoNotLoaded': 'La información de la tarjeta aún no se ha cargado, inténtalo de nuevo más tarde',
+  'selectPayFirst': 'Selecciona primero un método de pago',
   'payCanceled': 'Pago cancelado',
-  'payConfirming': 'Confirmando el pago, consulte la lista de pedidos más tarde',
+  'payConfirming': 'Confirmando el pago; consulta la lista de pedidos más tarde',
   'cardInfoFailed': 'Error al obtener la información de la tarjeta',
-  'cardNoMissing': 'Falta el número de tarjeta. Vuelve a entrar desde la APP.',
-  'loginFailed': 'Error al iniciar sesión, inténtelo de nuevo',
-  'cardNotExist': 'Número de tarjeta no encontrado',
-  'callFailed': 'Error al llamar, inténtelo de nuevo',
-  'payCanceledRetry': 'Pago cancelado, vuelva a pagar',
-  'payFailedRetry': 'Pago fallido, vuelva a pagar'
+  'cardNoMissing': 'Falta el número de tarjeta; vuelve a entrar desde la APP',
+  'loginFailed': 'Error al iniciar sesión, inténtalo de nuevo',
+  'cardNotExist': 'El número de tarjeta no existe',
+  'callFailed': 'Error al realizar la llamada, inténtalo de nuevo',
+  'payCanceledRetry': 'Pago cancelado, vuelve a pagar',
+  'payFailedRetry': 'Pago fallido, vuelve a pagar',
+  // 通用
+  'all': 'Todo',
+  'queryButton': 'Consultar',
+  'none': 'Ninguno',
+  'cancel': 'Cancelar',
+  'submit': 'Enviar',
+  'close': 'Cerrar',
+  'tip': 'Aviso',
+  'gotIt': 'Entendido',
+  'later': 'Más tarde',
+  'and': 'y',
+  'plusSuffix': 'Iniciar sesión',
+  'icp': 'Registro ICP',
+  'progress': 'Progreso',
+  'noData': 'No hay datos',
+  'searchKeyword': 'Introduce una palabra clave para buscar',
+  'verifyFailed': 'Error de verificación',
+  'queryFailed': 'Error en la consulta',
+  'queryFailedRetry': 'Error en la consulta, inténtalo de nuevo más tarde',
+  'networkRetry': 'Error de red, inténtalo de nuevo más tarde',
+  'networkRetryShort': 'Error de red, inténtalo de nuevo',
+  'networkCheck': 'Error de red, comprueba tu conexión',
+  'networkError': 'Error de red',
+  'requestFailed': 'Error en la solicitud',
+  'badResponse': 'Formato de respuesta inesperado',
+  'loginExpired': 'La sesión ha caducado, inicia sesión de nuevo',
+  'loadingDots': 'Cargando...',
+  'scanSuccess': 'Código escaneado correctamente',
+  'loginFirst': 'Inicia sesión primero',
+  'loginRequiredFirst': 'Error al iniciar sesión, inicia sesión primero',
+  // 卡片
+  'card': 'Tarjeta',
+  'cardQuery': 'Consulta de tarjeta',
+  'inUse': 'En uso',
+  'stopped': 'Suspendida',
+  'activatable': 'Activatable',
+  'invalidCard': 'Número de tarjeta no válido',
+  'noCardData': 'No hay datos de tarjetas',
+  'currentCycle': 'Ciclo actual:',
+  'flowUsage': 'Uso de datos',
+  'expirationTime': 'Fecha de caducidad',
+  'expirationTimeColon': 'Fecha de caducidad:',
+  'effectiveTime': 'Fecha de activación',
+  'effectiveTimeColon': 'Fecha de activación:',
+  'rechargeNow': 'Recargar ahora',
+  'unknownPkg': 'Plan desconocido',
+  'usedThisPeriod': 'Usado en este periodo',
+  'remainingThisPeriod': 'Restante en este periodo',
+  'usedFlow': 'Datos usados',
+  'remainingFlow': 'Datos restantes',
+  'cycle': 'Ciclo',
+  'status': 'Estado',
+  'noPkgRecord': 'No hay registros de planes',
+  'noOrderRecord': 'No hay registros de pedidos',
+  'noCardDetail': 'No hay detalles de la tarjeta',
+  'noPkg': 'No hay planes',
+  'currentCardNo': 'Número de tarjeta actual',
+  'bindCard': 'Vincular tarjeta',
+  'unbindCard': 'Desvincular tarjeta',
+  'bound': 'Vinculada',
+  'bindNow': 'Vincular ahora',
+  'bindSuccess': 'Tarjeta vinculada correctamente',
+  'bindFailed': 'Error al vincular la tarjeta',
+  'confirmUnbind': 'Confirmar desvinculación',
+  'confirmUnbindContent': '¿Seguro que quieres desvincular esta tarjeta?',
+  'unbindSuccess': 'Tarjeta desvinculada correctamente',
+  'unbindFailed': 'Error al desvincular la tarjeta',
+  'abnormalCards': 'Tarjetas anómalas',
+  'activeCards': 'Tarjetas en uso',
+  'myCards': 'Mis tarjetas',
+  // 套餐
+  'pkgDetail': 'Detalles del plan',
+  'pkgType': 'Tipo de plan',
+  'pkgFlow': 'Datos del plan',
+  'statusPendingEffect': 'Pendiente de activación',
+  'statusEffective': 'Activo',
+  'statusExpired': 'Caducado',
+  'statusInUsePkg': 'Plan en uso',
+  'statusTestPkg': 'Plan de prueba',
+  'statusManagePkg': 'Plan de gestión',
+  'statusOfficialPkg': 'Plan oficial',
+  'statusAddonPkg': 'Paquete adicional',
+  'expireTime': 'Fecha de caducidad',
+  'relatedOrderInfo': 'Información del pedido asociado',
+  'relatedOrderNo': 'Nº de pedido asociado',
+  'queryPkgDetailFailed': 'Error al consultar los detalles del plan',
+  // 订单与支付
+  'myOrders': 'Mis pedidos',
+  'noOrders': 'No hay pedidos',
+  'orderNoLabel': 'Número de pedido',
+  'orderStatus': 'Estado del pedido',
+  'payAmount': 'Importe pagado',
+  'payFailReason': 'Motivo del pago fallido',
+  'failReason': 'Motivo del fallo',
+  'cancelTime': 'Fecha de cancelación',
+  'refundTime': 'Fecha de reembolso',
+  'refundAmount': 'Importe reembolsado',
+  'pendingAmount': 'Importe pendiente de pago',
+  'payRemainingTime': 'Tiempo restante para pagar',
+  'payResult': 'Resultado del pago',
+  'payConfirmingStatus': 'Confirmando el pago...',
+  'payPendingConfirm': 'Resultado del pago pendiente de confirmación',
+  'retryQueryPay': 'Volver a consultar el resultado del pago',
+  'viewOrder': 'Ver pedido',
+  'backCardDetail': 'Volver a los detalles de la tarjeta',
+  'retryPay': 'Pagar de nuevo',
+  'statusPending': 'Pendiente de pago',
+  'statusDone': 'Completado',
+  'statusRefunded': 'Reembolsado',
+  'statusCanceled': 'Cancelado',
+  'statusPayFailed': 'Pago fallido',
+  'statusPartialRefund': 'Reembolso parcial',
+  'statusFullRefund': 'Reembolso total',
+  'statusUnknown': 'Estado desconocido',
+  'feedbackButton': 'Enviar comentarios',
+  'inputCardOrOrder': 'Introduce el número de tarjeta o de pedido para buscar',
+  'inputOrderOrCard': 'Introduce el número de pedido/tarjeta',
+  'noMatchOrder': 'No se encontró ningún pedido coincidente',
+  'orderNoMissing': 'Falta el número de pedido; consulta la lista de pedidos',
+  'cardNoMissingView': 'Falta la información de la tarjeta; consulta la lista de pedidos',
+  'orderParamMissing': 'Faltan parámetros del pedido; consulta la lista de pedidos',
+  'orderNoEmpty': 'El número de pedido no puede estar vacío',
+  'orderNotFound': 'El número de pedido no existe; vuelve a la lista de pedidos e inténtalo de nuevo',
+  'queryOrderFailed': 'Error al consultar los detalles del pedido',
+  'getOrderListFailed': 'Error al obtener la lista de pedidos',
+  'payExpired': 'El pago ha caducado, realiza un pedido nuevo',
+  'payParamMissing': 'Faltan parámetros de pago, inténtalo de nuevo más tarde',
+  'openMiniProgramFailed': 'Error al abrir el miniprograma de pago, inténtalo de nuevo',
+  'unsupportedPayMethod': 'Este método de pago aún no es compatible, elige otro',
+  'payConfirmingWait': 'Confirmando el pago; consulta el estado del pedido más tarde',
+  'openInWechat': 'Ábrelo en WeChat en el móvil para pagar',
+  'payInvokeFailed': 'No se pudo iniciar el pago, inténtalo de nuevo',
+  'oauthExpired': 'La autorización de pago de la cuenta oficial ha caducado, vuelve a entrar en la página',
+  'payFailedLater': 'Pago fallido, inténtalo de nuevo más tarde',
+  'wechatPayFailed': 'Error en WeChat Pay, vuelve a pagar',
+  'tonglianPayFailed': 'Error en Tonglian Pay, vuelve a pagar',
+  'payOrder': 'Pagar pedido',
+  'cardNoEmptyConfirm': '¡El número de tarjeta está vacío! Compruébalo',
+  'payConfirmFailedRetry': 'No se pudo confirmar el pago, inténtalo de nuevo más tarde',
+  'noPayMethodContact': 'No hay métodos de pago configurados, contacta con atención al cliente',
+  'noOrderInfo': 'No hay información de pedidos para mostrar; consulta la lista de pedidos',
+  'orderNotPaid': 'El pedido aún no se ha pagado, inténtalo de nuevo',
+  'currencyMissing': 'Falta la moneda del pedido; no se puede iniciar el pago. Contacta con atención al cliente y vuelve a intentarlo',
+  'currencyMissingShort': 'Falta la moneda del pedido; no se puede iniciar el pago. Contacta con atención al cliente',
+  'payComponentFailed': 'Error al cargar el componente de pago, contacta con atención al cliente',
+  'paySessionFailed': 'Error al cargar la sesión de pago, vuelve e inténtalo de nuevo',
+  'payableAmount': 'Importe a pagar',
+  'selectPaymentMethod': 'Selecciona un método de pago',
+  'wechatNotEnabled': 'Este comercio no tiene activado WeChat Pay; no se puede pagar desde WeChat. Contacta con atención al cliente',
+  'wechatPay': 'WeChat Pay',
+  'aliPay': 'Alipay',
+  'noPayMethodAvailable': 'No hay métodos de pago disponibles, contacta con atención al cliente',
+  // 我的 / 登录
+  'myFeedback': 'Mis comentarios',
+  'faq': 'Preguntas frecuentes',
+  'login': 'Iniciar sesión',
+  'logout': 'Cerrar sesión',
+  'logoutSuccess': 'Sesión cerrada correctamente',
+  'feedbackNoCard': 'Entra en los detalles de la tarjeta antes de enviar comentarios',
+  'personalLogin': 'Inicio de sesión de usuario particular',
+  'agreementPrefix': 'He leído y acepto',
+  'agreementName': '«Acuerdo de usuario»',
+  'privacyName': '«Política de privacidad»',
+  'skipLogin': 'Omitir inicio de sesión',
+  'loginTitleDefault': 'Inicio de sesión de Zhongdao Cloud Card',
+  'agreeFirst': 'Lee y acepta primero el acuerdo de usuario',
+  // 首页查询
+  'quickRecharge': 'Recarga rápida',
+  'subtitleQuery': 'Introduce el número de tarjeta y consulta el importe a pagar',
+  'descOne': 'Compatible con enlaces SMS, códigos QR y redirección desde la APP a la página H5, sin iniciar sesión',
+  'descTwo': 'También puedes recargar directamente.',
+  'searchTips': 'Introduce el número de tarjeta o pulsa el icono de escaneo a la derecha para leerlo',
+  'searchPlaceholder': 'Introduce el número de tarjeta o escanea el icono para leerlo',
+  'selectCountry': 'Selecciona país/región',
+  'usageGuide': 'Instrucciones de uso',
+  'guideOne': '1. La página H5 permite recargar rápidamente sin iniciar sesión.',
+  'guideTwo': '2. Cuando abres la recarga desde la APP, puedes ir directamente a la página principal de recarga sin pasar por esta pantalla.',
+  'searchCountry': 'Buscar país/región',
+  'querying': 'Consultando...',
+  'scanQrTip': 'Coloca el código QR dentro del marco para escanearlo automáticamente',
+  'fromAlbum': 'Elegir de la galería',
+  'startingCamera': 'Iniciando la cámara...',
+  'scanFailedCanceled': 'Escaneo fallido o cancelado',
+  'cameraNotSupported': 'Este navegador no admite el acceso a la cámara',
+  'containerMissing': 'El contenedor no existe',
+  'cameraUnavailable': 'No se puede iniciar la cámara',
+  'cameraPermission': 'Permite el acceso a la cámara e inténtalo de nuevo',
+  'noCamera': 'No se detectó ninguna cámara',
+  'cameraBusy': 'La cámara está siendo usada por otra aplicación',
+  'chooseImage': 'Selecciona un archivo de imagen',
+  'imageTooLarge': 'La imagen no puede superar los 10 MB',
+  'recognizing': 'Reconociendo...',
+  'noQrcode': 'No se detectó ningún código QR',
+  // 反馈
+  'feedbackDetail': 'Detalles del comentario',
+  'cardNoColon': 'Número de tarjeta:',
+  'msisdnColon': 'Número de acceso:',
+  'orderNoColon': 'Número de pedido:',
+  'pkgNameColon': 'Plan:',
+  'submitTimeColon': 'Fecha de envío:',
+  'phoneColon': 'Teléfono de contacto:',
+  'chatRecords': 'Conversación',
+  'platformReply': 'Respuesta de la plataforma',
+  'continueFeedback': 'Enviar otro comentario',
+  'solved': 'Resuelto',
+  'feedbackContent': 'Contenido del comentario',
+  'inputFeedback': 'Introduce tu comentario',
+  'uploadImage': 'Subir imagen',
+  'addImage': 'Añadir imagen',
+  'filterPlaceholder': 'Filtrar por número de tarjeta (déjalo vacío para ver tus comentarios)',
+  'filterCardNo': 'Número de tarjeta filtrado:',
+  'latestReply': 'Última respuesta',
+  'accessNoColon': 'Número de acceso:',
+  'orderNumberColon': 'Número de pedido:',
+  'noFeedbackForCard': 'No se encontraron comentarios para esta tarjeta; comprueba que el número sea correcto',
+  'noFeedback': 'No hay comentarios registrados',
+  'feedbackNoCardView': 'Entra en los detalles de la tarjeta antes de ver los comentarios',
+  'statusPendingHandle': 'Pendiente de tramitación',
+  'statusProcessing': 'En tramitación',
+  'statusReplied': 'Respondido',
+  'imageUploadFailed': 'Error al subir la imagen',
+  'submitSuccess': 'Enviado correctamente',
+  'submitFailed': 'Error al enviar',
+  'closeFeedbackConfirm': '¿Seguro que quieres cerrar este comentario? Después no podrás seguir respondiendo.',
+  'operationFailed': 'Error en la operación',
+  'missingFeedbackId': 'Falta el ID del comentario; no se pueden ver los detalles',
+  'missingRechargeNo': 'Falta el número de recarga; no se pueden ver los detalles',
+  'problemFeedback': 'Enviar incidencia',
+  'problemDesc': 'Descripción del problema',
+  'problemDescPlaceholder': 'Describe tu problema con el mayor detalle posible',
+  'problemImages': 'Capturas del problema (máx. 3)',
+  'contact': 'Datos de contacto',
+  'phonePlaceholder': 'Introduce tu número de móvil',
+  'maxImages': 'Puedes subir hasta 3 imágenes',
+  'maxImagesIgnored': 'Puedes subir hasta 3 imágenes; se han ignorado las demás',
+  'selectImageFailed': 'Error al seleccionar la imagen',
+  'selectImagePermission': 'Error al seleccionar la imagen; comprueba los permisos de la galería',
+  'inputProblemDesc': 'Introduce la descripción del problema',
+  'inputPhoneValid': 'Introduce un número de móvil válido',
+  'imageUploadFailedRetry': 'Error al subir la imagen, inténtalo de nuevo',
+  // 客服
+  'contactService': 'Contactar con atención al cliente',
+  'qrcodeLabel': 'Código QR de atención al cliente',
+  'serviceTimeLabel': 'Horario de atención:',
+  'longPressTip': 'Mantén pulsado el código QR para añadir a atención al cliente',
+  // 更新
+  'downloading': 'Descargando la nueva versión',
+  'updateTitle': 'Actualización disponible',
+  'updateContent': 'La nueva versión está lista. ¿Quieres reiniciar la aplicación?',
+  'restartNow': 'Reiniciar ahora',
+  'updateFailed': 'Error en la actualización',
+  'updateFailedContent': 'No se pudo descargar la nueva versión; comprueba la configuración de red o inténtalo de nuevo más tarde',
+  'wechatTooOld': 'Tu versión de WeChat es demasiado antigua para usar la actualización automática. Actualízala e inténtalo de nuevo.',
+  'exitTip': 'Pulsa de nuevo para salir de la aplicación',
+  // 法律文本（译文需人工复核）
+  'userAgreementText': `
+
+¡Bienvenido a la plataforma de renovación de tarjetas IoT!\n
+
+一、Aceptación y confirmación de las condiciones del servicio\n
+El presente acuerdo se celebra entre usted (como usuario de la tarjeta IoT) y la plataforma de renovación de tarjetas IoT (en lo sucesivo, «la plataforma») en relación con el uso de los servicios de renovación y gestión conexos que ofrece la plataforma. Al utilizar los servicios de la plataforma por cualquier medio, usted manifiesta que ha leído detenidamente, comprendido plenamente y aceptado cumplir todas las condiciones de este acuerdo. Si no está de acuerdo con alguna de ellas, deje de utilizar los servicios de la plataforma de inmediato.\n
+
+二、Contenido del servicio\n
+1. La plataforma ofrece a los usuarios de tarjetas IoT servicios integrales de renovación y recarga en línea, cambio de plan, consulta de consumo, avisos de saldo, gestión del estado de la tarjeta y análisis de datos.\n
+2. La plataforma admite distintos periodos de renovación, como meses naturales, trimestres o años. Los planes y tarifas disponibles se mostrarán en tiempo real en la plataforma.\n
+3. La plataforma se reserva el derecho a ajustar, optimizar o suspender en cualquier momento parte de las funciones del servicio por necesidades operativas o requisitos normativos. Cuando el ajuste afecte al precio de la renovación o a servicios esenciales, la plataforma avisará a los usuarios con antelación mediante mensajes internos, SMS o correo electrónico.\n
+
+三、Cuenta del usuario y responsabilidad de renovación\n
+1. El usuario asume toda la responsabilidad legal por todas las acciones realizadas bajo su cuenta registrada, incluidas, entre otras, el pago de renovaciones, el cambio de plan y la vinculación del número de tarjeta.\n
+2. El usuario no podrá transferir, prestar ni autorizar a terceros el uso de su cuenta, contraseña o tarjeta IoT vinculada. Cualquier pérdida o consecuencia legal derivada de ello será asumida por el usuario.\n
+3. El usuario es responsable de completar la renovación antes de que caduque la tarjeta. La plataforma no se hace responsable de la suspensión, cancelación o pérdida de vigor del plan derivada de una renovación tardía; la reactivación del servicio puede requerir el pago de una tarifa adicional o la contratación de un plan nuevo.\n
+
+四、Protección de la privacidad del usuario\n
+Proteger la seguridad de los datos personales y de uso de la tarjeta IoT del usuario es una política básica de la plataforma. La plataforma recopilará, utilizará, almacenará y protegerá la información del usuario de estricta conformidad con la «Política de privacidad» y la normativa aplicable, y no divulgará ni revelará a terceros los datos personales ni los datos de la tarjeta, salvo disposición legal en contrario o consentimiento previo del usuario.\n
+
+五、Liquidación de gastos y reembolsos\n
+1. Al renovar, el usuario debe abonar el importe íntegro a través de los canales de pago admitidos por la plataforma (como WeChat Pay, Alipay o transferencia bancaria). Una vez realizado el pago, el sistema ampliará automáticamente la validez de la tarjeta.\n
+2. Si tras la renovación el servicio no puede utilizarse con normalidad por causas ajenas a la plataforma, como fallos de la red del operador o cambios normativos, la plataforma ayudará activamente al usuario a resolver la incidencia, pero no asumirá responsabilidad civil solidaria.\n
+3. Una vez completada la renovación, en principio no se admiten reembolsos ni cambios de plan. No obstante, si por causa de la plataforma se produce un cobro duplicado o no se activa el plan, la plataforma, tras verificarlo, devolverá la diferencia o ejecutará de nuevo la operación en un plazo de 3 días hábiles.\n
+
+六、Exención de responsabilidad\n
+1. La plataforma procurará garantizar la continuidad y estabilidad del servicio, pero no garantiza que el servicio esté libre de interferencias o errores.\n
+2. La plataforma no será responsable por incumplimiento ante interrupciones del servicio, pérdida de datos o retrasos en la renovación causados por fuerza mayor, como desastres naturales, guerras, atentados terroristas, cortes de suministro eléctrico, fallos de la red de los operadores de telecomunicaciones o restricciones gubernamentales; en todo caso, avisará al usuario y procurará reducir el impacto.\n
+3. El usuario debe realizar copias de seguridad de sus datos de tarjeta y registros de consumo. La plataforma no se hace responsable de las pérdidas de datos derivadas de errores del usuario o problemas del dispositivo.\n
+
+七、Terminación del servicio y caducidad de la renovación\n
+1. Si la tarjeta IoT del usuario es suspendida de forma obligatoria por incumplir las normas del operador (por ejemplo, por uso en escenarios no autorizados o generación de tráfico malicioso), la plataforma podrá dejar de prestar el servicio de renovación y no reembolsará las cantidades ya abonadas.\n
+2. Transcurrido el periodo de validez de la renovación sin una nueva renovación, la tarjeta entrará en un periodo de retención (normalmente de 30 días, sujeto a la política del operador). Si transcurre ese periodo sin renovación, la tarjeta se cancelará definitivamente y no podrá recuperarse.\n
+
+八、Legislación aplicable y resolución de controversias\n
+La celebración, ejecución, interpretación y resolución de controversias de este acuerdo se rigen por el derecho de la parte continental de la República Popular China. Cualquier controversia derivada de este acuerdo o relacionada con él será resuelta primeramente por las partes de buena fe mediante negociación. Si no se llega a un acuerdo, cualquiera de las partes podrá someter la controversia al tribunal competente del lugar de la sede del operador de la plataforma.\n
+
+Si tienes alguna pregunta, contacta con el servicio de atención en línea o llama a nuestra línea de atención; estaremos encantados de ayudarte.`,
+  'privacyPolicyText': `
+
+La plataforma de renovación de tarjetas IoT concede gran importancia a la protección de tu privacidad. La presente política se aplica a los servicios de renovación, consulta y gestión de tarjetas IoT que te ofrecemos a través de la plataforma (incluidos el sitio web, el miniprograma, la APP, etc.). Léela atentamente y asegúrate de comprenderla antes de usar el servicio.\n
+
+一、Recopilación de información\n
+1. La información que podemos recopilar incluye, entre otros:\n
+   （1）Datos de cuenta: número de móvil, contraseña de acceso, nombre de contacto, correo electrónico y demás datos de registro y autenticación;\n
+   （2）Datos de la tarjeta IoT: ICCID, IMSI, MSISDN (número de tarjeta), tipo de plan, fecha de activación, fecha de caducidad, consumo de datos y estado de uso;\n
+   （3）Datos del dispositivo y la red: dirección IP, modelo del dispositivo, versión del sistema operativo, versión de la APP, tipo de red, etc.;\n
+   （4）Datos de ubicación (solo cuando tú lo autorizas): se usan para determinar la región de la tarjeta y optimizar los servicios del operador local; no los recopilamos de forma continuada en segundo plano;\n
+   （5）Datos de pago: canal de pago (WeChat/Alipay/banco, etc.), importe, fecha y hora de la transacción y número de pedido. Los datos completos de la cuenta de pago son tratados por instituciones de pago terceras y no los almacenamos.\n
+2. Recopilamos los datos personales necesarios de forma lícita cuando registras una cuenta, vinculas una tarjeta, envías un pedido de renovación, consultas tu consumo, participas en actividades o contactas con atención al cliente.\n
+3. Tienes derecho a negarte a facilitar datos no esenciales, aunque ello puede impedir el correcto funcionamiento de algunas funciones, como los avisos de renovación automática o las recomendaciones de planes.\n
+
+二、Uso de la información\n
+1. Utilizamos la información recopilada para los siguientes fines:\n
+   （1）Prestarte los servicios esenciales de renovación y recarga de la tarjeta IoT, cambio de plan y consulta de saldo;\n
+   （2）Enviarte avisos importantes sobre la caducidad de la tarjeta, saldo insuficiente o cambios en el estado del servicio (mediante SMS, mensajes internos o correo electrónico);\n
+   （3）Optimizar las funciones de la plataforma y mejorar tu experiencia, por ejemplo analizando tendencias de consumo para recomendarte planes más adecuados;\n
+   （4）Atender tus quejas, sugerencias y solicitudes de posventa para garantizar un servicio fluido;\n
+   （5）Cumplir obligaciones legales y normativas, como la prevención de blanqueo de capitales y las revisiones de ciberseguridad.\n
+2. No vendemos, alquilamos ni compartimos tus datos personales con terceros, salvo en los siguientes casos:\n
+   （1）Cuando obtenemos previamente tu consentimiento expreso e individual;\n
+   （2）Cuando es necesario transmitir la información de pedido pertinente al operador colaborador o a la entidad de pago para completar la renovación;\n
+   （3）Cuando lo exige la ley o cuando autoridades judiciales o administrativas actúan en el ejercicio de sus funciones.\n
+3. No utilizamos tus datos personales para envíos comerciales salvo que tú te suscribas voluntariamente a dichas notificaciones, que podrás cancelar en cualquier momento.\n
+
+三、Protección de la información\n
+1. Aplicamos medidas de seguridad físicas, electrónicas y de gestión conformes a los estándares del sector (como transmisión cifrada SSL, control de accesos y anonimización de datos) para proteger tu información frente a accesos no autorizados, divulgación, alteración o destrucción.\n
+2. Evaluamos y optimizamos periódicamente nuestra estrategia de seguridad y realizamos auditorías internas para garantizar la eficacia de las medidas técnicas.\n
+3. Aunque hacemos todo lo posible por proteger tu información, debes saber que internet no es un entorno absolutamente seguro. Si se produce un incidente de seguridad, activaremos de inmediato nuestro plan de contingencia y te lo notificaremos sin demora, conforme a la ley.\n
+
+四、Almacenamiento y transferencia transfronteriza\n
+1. Tus datos personales se almacenan en servidores situados en la parte continental de la República Popular China y no transferimos tus datos al extranjero.\n
+2. Conservamos tu información de forma razonable mientras usas el servicio y durante el plazo legalmente establecido tras su terminación, según nuestras necesidades operativas y los requisitos legales. Transcurrido ese plazo, la anonimizamos o la eliminamos.\n
+
+五、Tus derechos\n
+1. Puedes consultar, corregir o completar en cualquier momento los datos de tu cuenta y de la tarjeta IoT vinculada;\n
+2. Puedes solicitarnos que eliminemos tus datos personales, salvo que la ley exija conservarlos;\n
+3. Puedes retirar tu autorización para que recopilemos determinada información, como los datos de ubicación. La retirada no afecta a los tratamientos ya realizados sobre la base de dicha autorización;\n
+4. En determinados supuestos, puedes pedir que tus datos se transfieran a otros proveedores de servicios (derecho a la portabilidad de datos), y colaboraremos dentro de lo técnicamente posible;\n
+5. Para ejercer estos derechos, puedes presentar una solicitud a través de los canales de atención al cliente; responderemos en un plazo de 15 días hábiles.\n
+
+六、Protección de menores\n
+Nuestro servicio está dirigido a empresas y a personas con plena capacidad de obrar. Si eres menor de 14 años, debes usar el servicio acompañado y bajo la guía de tu tutor legal, quien además debe aceptar esta política. No recopilamos datos personales de menores de forma activa; si descubrimos que se han recopilado sin el consentimiento del tutor, los eliminaremos lo antes posible.\n
+
+七、Cookie y tecnologías similares\n
+Solo utilizamos Cookie cuando es necesario para mantener tu sesión y tus preferencias, y no empleamos Cookie de seguimiento de terceros. Puedes rechazar las Cookie desde la configuración de tu navegador, aunque es posible que algunas funciones dejen de funcionar correctamente.\n
+
+八、Actualización de la política\n
+Podemos revisar esta política para adaptarla a cambios operativos, requisitos legales o estándares del sector. La política actualizada se publicará en un lugar destacado de la plataforma e indicará la «fecha de última actualización». Si los cambios afectan de forma importante a tus derechos (por ejemplo, un cambio en la finalidad del uso de la información), te lo notificaremos por separado mediante una ventana emergente o SMS y te pediremos tu consentimiento de nuevo.\n
+
+九、Contacto\n
+Si tienes preguntas, comentarios o reclamaciones sobre esta política, o deseas ejercer tus derechos de privacidad, contacta con nosotros a través de los siguientes medios:\n
+- Atención en línea: acceso dentro de la plataforma\n
+Responderemos en un plazo de 15 días hábiles desde la recepción de tu solicitud.`
 }
 
 export default esES

@@ -2,7 +2,7 @@
 	<!-- #ifndef MP-WEIXIN -->
 	<topNavBar :title="$t('paymentStatus')" :show-back="false" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
 	<!-- #endif -->
-	<view class="container" v-if="orderDetail != null">
+	<scroll-view class="container" v-if="orderDetail != null" scroll-y :enhanced="true">
 		<view class="icon" :class="isSuccess ? 'icon-success' : 'icon-failed'">{{ isSuccess ? '✓' : '✕' }}</view>
 		<text class="status-text">{{ statusText }}</text>
 		<view class="amount" v-if="orderDetail?.payCurrencyAmount">
@@ -27,12 +27,12 @@
 			</view>
 		</view>
 		<rice-button type="primary" width="100%" height="96rpx" class="btn" @click="backPath">{{ $t('orderDetail') }}</rice-button>
-	</view>
-	<view class="container" v-else>
+	</scroll-view>
+	<scroll-view class="container" v-else scroll-y :enhanced="true">
 		<view class="icon icon-failed">✕</view>
 		<text class="status-text">{{ $t('payFailed') }}</text>
 		<text class="msg" v-if="msg">{{ msg }}</text>
-	</view>
+	</scroll-view>
 </template>
 
 <script setup lang="uts">
@@ -144,6 +144,7 @@
 		align-items: center;
 		background-color: #f4f7fb;
 		flex: 1;
+		min-height: 0;
 		padding: 80rpx 48rpx;
 	}
 	.icon {

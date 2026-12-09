@@ -1,29 +1,30 @@
 // English (United States)
 export const enUS = {
-  'recharge': 'Recharge',
+  'recharge': 'Top Up',
   'pay': 'Pay',
   'paymentMethod': 'Payment Method',
   'orderInfo': 'Order Info',
   'orderNo': 'Order No.',
   'pkgName': 'Plan Name',
-  'validityPeriod': 'Validity',
+  'validityPeriod': 'Validity Period',
   'availableRegions': 'Available Regions',
   'amount': 'Amount',
   'confirmPay': 'Confirm Payment',
+  'confirmPayInfo': 'Confirm Payment Information',
   'pleaseSelectPayment': 'Please select a payment method',
   'paying': 'Paying...',
   'paySuccess': 'Payment Successful',
   'payFailed': 'Payment Failed',
-  'payLinkFailed': 'Failed to get payment link',
+  'payLinkFailed': 'Failed to get the payment link',
   'selectCurrency': 'Select Currency',
-  'emailPlaceholder': 'Email address',
+  'emailPlaceholder': 'Enter your email address',
   'emailRequired': 'Please enter your email address',
   'or': 'or',
   'payNow': 'Pay Now',
   'paymentStatus': 'Payment Status',
   'loading': 'Loading...',
   'loadingPayment': 'Loading payment methods',
-  'payFailedDesc': 'Payment failed, please try again',
+  'payFailedDesc': 'Payment failed. Please try again.',
   'orderDetail': 'Order Details',
   'createTime': 'Order Time',
   'payTime': 'Payment Time',
@@ -34,60 +35,409 @@ export const enUS = {
   'back': 'Back',
   'home': 'Home',
   'my': 'Me',
-  'queryCard': 'Query Card',
-  'pleaseInputCardNo': 'Please enter card number',
+  'queryCard': 'Check Card',
+  'pleaseInputCardNo': 'Please enter the card number',
   'country': 'Country/Region',
-  'pleaseSelectCountry': 'Please select country/region',
-  'query': 'Query & Recharge',
+  'pleaseSelectCountry': 'Please select a country/region',
+  'query': 'Check & Pay',
   'cardNumber': 'Card Number',
   'traffic': 'Data',
   'currentPlan': 'Current Plan',
   'expiration': 'Expiration',
   'currentStatus': 'Current Status',
   'myPackages': 'My Plans',
-  'orderRecord': 'Recharge Records',
-  'noPackages': 'No available plans',
-  'discount': 'Off',
-  'originalPrice': 'Original',
-  'preferentialPrice': 'Sale Price',
+  'orderRecord': 'Top-Up Records',
+  'noPackages': 'No plans available',
+  'discount': 'Discount',
+  'originalPrice': 'Original Price',
+  'preferentialPrice': 'Discounted Price',
   'dataLoadFailed': 'Failed to load data',
-  'missingParams': 'Missing parameters',
-  'goPay': 'Pay',
+  'missingParams': 'Missing required parameters',
+  'goPay': 'Pay Now',
   'pleaseSelectPlan': 'Please select a plan',
   // recharge 页文案
-  'rechargeHome': 'Recharge',
+  'rechargeHome': 'Top-Up Home',
   'opening': 'Opening…',
   'cardInfo': 'Card Info',
   'unknown': 'Unknown',
   'used': 'Used',
   'remaining': 'Remaining',
-  'totalFlow': 'Total',
-  'cardPlans': 'My Plans',
+  'totalFlow': 'Total Data',
+  'cardPlans': 'Card Plans',
   'pkgTab': 'Plans',
-  'refillTab': 'Add-ons',
+  'refillTab': 'Data Add-Ons',
   'noPkgAvailable': 'No plans available',
   'noRefillAvailable': 'No add-ons available',
   'currentAmount': 'Current plan amount',
-  'wechatLabel': 'WeChat: ',
-  'addWechatTip': 'Please add us on WeChat for service',
-  'servicePhone': 'Hotline: ',
-  'makeCall': 'Call',
-  'noPkgSelectable': 'No plans to select',
-  'noRefillSelectable': 'No add-ons to select',
+  'wechatLabel': 'WeChat:',
+  'addWechatTip': 'Add our customer service on WeChat for assistance',
+  'servicePhone': 'Customer Service Hotline:',
+  'makeCall': 'Call Now',
+  'noPkgSelectable': 'No plans available to select',
+  'noRefillSelectable': 'No add-ons available to select',
   'selectPkgFirst': 'Please select a plan first',
   'orderFailed': 'Order failed',
-  'orderFailedRetry': 'Order failed, please try again later',
-  'cardInfoNotLoaded': 'Card info not loaded, please try again later',
-  'selectPayFirst': 'Please select a payment method',
-  'payCanceled': 'Payment cancelled',
-  'payConfirming': 'Payment confirming, please check the order list later',
+  'orderFailedRetry': 'Order failed. Please try again later.',
+  'cardInfoNotLoaded': 'Card info is not loaded yet. Please try again later.',
+  'selectPayFirst': 'Please select a payment method first',
+  'payCanceled': 'Payment Canceled',
+  'payConfirming': 'Payment result is being confirmed. Please check your order list later.',
   'cardInfoFailed': 'Failed to get card info',
-  'cardNoMissing': 'Missing card number. Please re-enter from the APP.',
-  'loginFailed': 'Login failed, please retry',
-  'cardNotExist': 'Card number not found',
-  'callFailed': 'Call failed, please retry',
-  'payCanceledRetry': 'Payment cancelled, please pay again',
-  'payFailedRetry': 'Payment failed, please pay again'
+  'cardNoMissing': 'Card number is missing. Please re-enter from the APP.',
+  'loginFailed': 'Login failed. Please try again.',
+  'cardNotExist': 'Card number does not exist',
+  'callFailed': 'Call failed. Please try again.',
+  'payCanceledRetry': 'Payment was canceled. Please pay again.',
+  'payFailedRetry': 'Payment failed. Please pay again.',
+  // 通用
+  'all': 'All',
+  'queryButton': 'Check',
+  'none': 'None',
+  'cancel': 'Cancel',
+  'submit': 'Submit',
+  'close': 'Close',
+  'tip': 'Tip',
+  'gotIt': 'Got It',
+  'later': 'Later',
+  'and': 'and',
+  'plusSuffix': 'Sign In',
+  'icp': 'ICP Filing',
+  'progress': 'Progress',
+  'noData': 'No data',
+  'searchKeyword': 'Enter a keyword to search',
+  'verifyFailed': 'Verification failed',
+  'queryFailed': 'Lookup failed',
+  'queryFailedRetry': 'Lookup failed. Please try again later.',
+  'networkRetry': 'Network error. Please try again later.',
+  'networkRetryShort': 'Network error. Please try again.',
+  'networkCheck': 'Network error. Please check your connection.',
+  'networkError': 'Network error',
+  'requestFailed': 'Request failed',
+  'badResponse': 'Unexpected response format',
+  'loginExpired': 'Your session has expired. Please sign in again.',
+  'loadingDots': 'Loading...',
+  'scanSuccess': 'QR code scanned successfully',
+  'loginFirst': 'Please sign in first',
+  'loginRequiredFirst': 'Login failed. Please sign in first.',
+  // 卡片
+  'card': 'Card',
+  'cardQuery': 'Card Lookup',
+  'inUse': 'Active',
+  'stopped': 'Suspended',
+  'activatable': 'Can Be Activated',
+  'invalidCard': 'Invalid card number',
+  'noCardData': 'No card data',
+  'currentCycle': 'Current cycle:',
+  'flowUsage': 'Data Usage',
+  'expirationTime': 'Expiration Time',
+  'expirationTimeColon': 'Expiration time:',
+  'effectiveTime': 'Effective Time',
+  'effectiveTimeColon': 'Effective time:',
+  'rechargeNow': 'Top Up Now',
+  'unknownPkg': 'Unknown Plan',
+  'usedThisPeriod': 'Used this period',
+  'remainingThisPeriod': 'Remaining this period',
+  'usedFlow': 'Data used',
+  'remainingFlow': 'Data remaining',
+  'cycle': 'Cycle',
+  'status': 'Status',
+  'noPkgRecord': 'No plan records',
+  'noOrderRecord': 'No order records',
+  'noCardDetail': 'No card details',
+  'noPkg': 'No plan',
+  'currentCardNo': 'Current Card Number',
+  'bindCard': 'Bind Card',
+  'unbindCard': 'Unbind Card',
+  'bound': 'Bound',
+  'bindNow': 'Bind Now',
+  'bindSuccess': 'Card bound successfully',
+  'bindFailed': 'Failed to bind card',
+  'confirmUnbind': 'Confirm Unbind',
+  'confirmUnbindContent': 'Unbind this card?',
+  'unbindSuccess': 'Card unbound successfully',
+  'unbindFailed': 'Failed to unbind card',
+  'abnormalCards': 'Abnormal Cards',
+  'activeCards': 'Active Cards',
+  'myCards': 'My Cards',
+  // 套餐
+  'pkgDetail': 'Plan Details',
+  'pkgType': 'Plan Type',
+  'pkgFlow': 'Plan Data',
+  'statusPendingEffect': 'Pending Activation',
+  'statusEffective': 'Active',
+  'statusExpired': 'Expired',
+  'statusInUsePkg': 'Active Plan',
+  'statusTestPkg': 'Test Plan',
+  'statusManagePkg': 'Managed Plan',
+  'statusOfficialPkg': 'Official Plan',
+  'statusAddonPkg': 'Add-On Plan',
+  'expireTime': 'Expiration Time',
+  'relatedOrderInfo': 'Related Order Info',
+  'relatedOrderNo': 'Related Order No.',
+  'queryPkgDetailFailed': 'Failed to get plan details',
+  // 订单与支付
+  'myOrders': 'My Orders',
+  'noOrders': 'No orders',
+  'orderNoLabel': 'Order No.',
+  'orderStatus': 'Order Status',
+  'payAmount': 'Payment Amount',
+  'payFailReason': 'Payment Failure Reason',
+  'failReason': 'Failure Reason',
+  'cancelTime': 'Canceled Time',
+  'refundTime': 'Refund Time',
+  'refundAmount': 'Refund Amount',
+  'pendingAmount': 'Amount Due',
+  'payRemainingTime': 'Time Remaining to Pay',
+  'payResult': 'Payment Result',
+  'payConfirmingStatus': 'Confirming payment...',
+  'payPendingConfirm': 'Payment result pending confirmation',
+  'retryQueryPay': 'Check Payment Status Again',
+  'viewOrder': 'View Order',
+  'backCardDetail': 'Back to Card Details',
+  'retryPay': 'Pay Again',
+  'statusPending': 'Awaiting Payment',
+  'statusDone': 'Completed',
+  'statusRefunded': 'Refunded',
+  'statusCanceled': 'Canceled',
+  'statusPayFailed': 'Payment Failed',
+  'statusPartialRefund': 'Partial Refund',
+  'statusFullRefund': 'Full Refund',
+  'statusUnknown': 'Unknown Status',
+  'feedbackButton': 'Report a Problem',
+  'inputCardOrOrder': 'Enter a card number or order number to search',
+  'inputOrderOrCard': 'Enter order no./card no.',
+  'noMatchOrder': 'No matching order found',
+  'orderNoMissing': 'Order number is missing. Please check your order list.',
+  'cardNoMissingView': 'Card number is missing. Please check your order list.',
+  'orderParamMissing': 'Order details are missing. Please check your order list.',
+  'orderNoEmpty': 'Order number cannot be empty',
+  'orderNotFound': 'Order number not found. Please go back to your order list and try again.',
+  'queryOrderFailed': 'Failed to get order details',
+  'getOrderListFailed': 'Failed to get the order list',
+  'payExpired': 'Payment has expired. Please place a new order.',
+  'payParamMissing': 'Payment details are missing. Please try again later.',
+  'openMiniProgramFailed': 'Failed to open the payment mini program. Please try again.',
+  'unsupportedPayMethod': 'This payment method is not supported. Please choose another one.',
+  'payConfirmingWait': 'Payment result is being confirmed. Please check the order status later.',
+  'openInWechat': 'Please open this page in the WeChat mobile app to pay.',
+  'payInvokeFailed': 'Failed to start payment. Please try again.',
+  'oauthExpired': 'Official Account payment authorization has expired. Please reopen this page.',
+  'payFailedLater': 'Payment failed. Please try again later.',
+  'wechatPayFailed': 'WeChat Pay payment failed. Please pay again.',
+  'tonglianPayFailed': 'Tonglian payment failed. Please pay again.',
+  'payOrder': 'Pay for Order',
+  'cardNoEmptyConfirm': 'The card number is empty. Please check.',
+  'payConfirmFailedRetry': 'Failed to confirm payment. Please try again later.',
+  'noPayMethodContact': 'No payment method is configured. Please contact customer service.',
+  'noOrderInfo': 'No order information to display. Please check your order list.',
+  'orderNotPaid': 'This order has not been paid. Please try again.',
+  'currencyMissing': 'The currency information for this order is missing, so payment cannot be initiated at this time. Please contact customer service and try again.',
+  'currencyMissingShort': 'The currency information for this order is missing. Please contact customer service.',
+  'payComponentFailed': 'Failed to load the payment component. Please contact customer service.',
+  'paySessionFailed': 'Failed to load the payment session. Please go back and try again.',
+  'payableAmount': 'Amount Payable',
+  'selectPaymentMethod': 'Select a Payment Method',
+  'wechatNotEnabled': 'WeChat Pay is not enabled for this merchant. Payments cannot be made in WeChat at this time. Please contact customer service.',
+  'wechatPay': 'WeChat Pay',
+  'aliPay': 'Alipay',
+  'noPayMethodAvailable': 'No payment method is available. Please contact customer service.',
+  // 我的 / 登录
+  'myFeedback': 'My Feedback',
+  'faq': 'FAQ',
+  'login': 'Sign In',
+  'logout': 'Sign Out',
+  'logoutSuccess': 'Signed out successfully',
+  'feedbackNoCard': 'Open card details before submitting feedback.',
+  'personalLogin': 'Personal Account Sign In',
+  'agreementPrefix': 'I have read and agree to the',
+  'agreementName': 'User Agreement',
+  'privacyName': 'Privacy Policy',
+  'skipLogin': 'Skip for Now',
+  'loginTitleDefault': 'ZD IoT Card Sign In',
+  'agreeFirst': 'Please read and agree to the User Agreement first.',
+  // 首页查询
+  'quickRecharge': 'Quick Top-Up',
+  'subtitleQuery': 'Enter your card number to check and pay quickly',
+  'descOne': 'Supports SMS links, QR codes, and APP redirects to the H5 page without signing in',
+  'descTwo': 'You can also top up directly.',
+  'searchTips': 'Enter the card number, or tap the scan icon to the right of the field to detect it',
+  'searchPlaceholder': 'Enter the card number or tap the scan icon to detect it',
+  'selectCountry': 'Select a Country/Region',
+  'usageGuide': 'How to Use',
+  'guideOne': '1. H5 supports quick top-ups without signing in.',
+  'guideTwo': '2. When you open the page from the APP, you can go directly to the top-up home page without this entry page.',
+  'searchCountry': 'Search by country/region name',
+  'querying': 'Checking...',
+  'scanQrTip': 'Place the QR code inside the frame to scan automatically',
+  'fromAlbum': 'Choose from Album',
+  'startingCamera': 'Starting camera...',
+  'scanFailedCanceled': 'Scan failed or was canceled',
+  'cameraNotSupported': 'This browser does not support camera access',
+  'containerMissing': 'Container not found',
+  'cameraUnavailable': 'Cannot start the camera',
+  'cameraPermission': 'Please allow camera access and try again',
+  'noCamera': 'No camera detected',
+  'cameraBusy': 'The camera is in use by another app',
+  'chooseImage': 'Please choose an image file',
+  'imageTooLarge': 'The image cannot exceed 10 MB',
+  'recognizing': 'Detecting...',
+  'noQrcode': 'No QR code detected',
+  // 反馈
+  'feedbackDetail': 'Feedback Details',
+  'cardNoColon': 'Card No.:',
+  'msisdnColon': 'Access No.:',
+  'orderNoColon': 'Order No.:',
+  'pkgNameColon': 'Plan:',
+  'submitTimeColon': 'Submitted:',
+  'phoneColon': 'Contact No.:',
+  'chatRecords': 'Conversation History',
+  'platformReply': 'Platform Reply',
+  'continueFeedback': 'Continue Feedback',
+  'solved': 'Resolved',
+  'feedbackContent': 'Feedback',
+  'inputFeedback': 'Please enter your feedback',
+  'uploadImage': 'Upload Image',
+  'addImage': 'Add Image',
+  'filterPlaceholder': 'Filter by card number (leave blank to see your feedback)',
+  'filterCardNo': 'Current card number filter:',
+  'latestReply': 'Latest Reply',
+  'accessNoColon': 'Access No.:',
+  'orderNumberColon': 'Order No.:',
+  'noFeedbackForCard': 'No feedback found for this card number. Please check the card number.',
+  'noFeedback': 'No feedback records',
+  'feedbackNoCardView': 'Open card details before viewing feedback.',
+  'statusPendingHandle': 'Pending',
+  'statusProcessing': 'Processing',
+  'statusReplied': 'Replied',
+  'imageUploadFailed': 'Image upload failed',
+  'submitSuccess': 'Submitted successfully',
+  'submitFailed': 'Submission failed',
+  'closeFeedbackConfirm': 'Close this feedback? You will not be able to reply after it is closed.',
+  'operationFailed': 'Operation failed',
+  'missingFeedbackId': 'Feedback ID is missing. Cannot view details.',
+  'missingRechargeNo': 'Recharge number is missing. Cannot view details.',
+  'problemFeedback': 'Report a Problem',
+  'problemDesc': 'Problem Description',
+  'problemDescPlaceholder': 'Please describe your issue in detail',
+  'problemImages': 'Issue screenshots (up to 3)',
+  'contact': 'Contact Information',
+  'phonePlaceholder': 'Enter your mobile number',
+  'maxImages': 'You can upload up to 3 images',
+  'maxImagesIgnored': 'You can upload up to 3 images. Extra images were ignored.',
+  'selectImageFailed': 'Failed to select image',
+  'selectImagePermission': 'Failed to select image. Please check your album permission.',
+  'inputProblemDesc': 'Please describe the issue',
+  'inputPhoneValid': 'Please enter a valid mobile number',
+  'imageUploadFailedRetry': 'Image upload failed. Please try again.',
+  // 客服
+  'contactService': 'Contact Customer Service',
+  'qrcodeLabel': 'Customer Service QR Code',
+  'serviceTimeLabel': 'Service Hours:',
+  'longPressTip': 'Press and hold the QR code to add customer service',
+  // 更新
+  'downloading': 'Downloading the new version',
+  'updateTitle': 'Update Available',
+  'updateContent': 'The new version is ready. Restart the app now?',
+  'restartNow': 'Restart Now',
+  'updateFailed': 'Update Failed',
+  'updateFailedContent': 'Failed to download the new version. Check your network settings or try again later.',
+  'wechatTooOld': 'Your WeChat version is too old to use automatic updates. Upgrade to the latest WeChat version and try again.',
+  'exitTip': 'Press again to exit the app',
+  // 法律文本（译文需人工复核）
+  'userAgreementText': `
+
+Welcome to the IoT Card Renewal Service Platform!\n
+
+I. Acceptance of These Terms\n
+This agreement is between you (as the IoT card user) and the IoT Card Renewal Service Platform (hereinafter referred to as the "Platform") regarding your use of IoT card renewal and related management services provided by the Platform. By using the Platform services in any manner, you indicate that you have carefully read, fully understood, and agreed to comply with all terms of this Agreement. If you do not agree to any part of this Agreement, please stop using the Platform services immediately.\n
+
+II. Services\n
+1. The Platform provides IoT card users with integrated services such as online renewal and top-up, plan changes, usage inquiries, balance alerts, card status management, and data analysis.\n
+2. The Platform supports multiple renewal cycles, including calendar months, quarters, and years. The available plans and pricing standards are subject to the information displayed on the Platform in real time.\n
+3. The Platform reserves the right to adjust, optimize, or suspend certain service functions at any time based on operational needs or policy requirements. When adjustments affect renewal prices or core services, the Platform will notify users in advance by in-app message, SMS, or email.\n
+
+III. User Accounts and Renewal Responsibilities\n
+1. You are fully legally responsible for all actions taken under your registered account, including but not limited to renewal payments, plan changes, and card number binding.\n
+2. You may not transfer, lend, or authorize any third party to use your account, password, or bound IoT card. All losses and legal consequences arising from such actions are your responsibility.\n
+3. You are responsible for completing renewal before the card expires. The Platform is not liable for any suspension, number cancellation, or plan invalidation caused by late renewal. Service restoration may require an additional reactivation fee or be subject to the new plan pricing.\n
+
+IV. User Privacy Protection\n
+Protecting the security of user personal information and IoT card usage data is a fundamental Platform policy. The Platform will collect, use, store, and protect user information in strict accordance with the Privacy Policy and applicable laws and regulations. The Platform will not disclose or share your personal information or card data with third parties, except as otherwise required by law or with your prior consent.\n
+
+V. Fees and Refunds\n
+1. When renewing, you must pay the full amount through a payment channel supported by the Platform, such as WeChat Pay, Alipay, or corporate transfer. After a successful payment, the system will automatically extend the card validity period.\n
+2. If the card cannot be used normally after renewal due to carrier network failures, policy changes, or other reasons not attributable to the Platform, the Platform will actively assist you in resolving the issue but will not bear joint liability or compensation.\n
+3. After a successful renewal, refunds or plan changes are generally not supported. However, if duplicate charges or plan activation failures are caused by the Platform itself, the Platform will, after verification, refund the difference or reprocess the operation within 3 business days.\n
+
+VI. Disclaimer\n
+1. The Platform will make every effort to ensure service continuity and stability but does not guarantee that services will be completely uninterrupted or error-free.\n
+2. The Platform is not liable for breach of contract for service interruptions, data loss, or renewal delays caused by force majeure events such as natural disasters, war, terrorist attacks, power outages, basic telecom carrier network failures, or government controls. The Platform will notify affected users promptly and make reasonable efforts to reduce the impact.\n
+3. You should back up important card data and usage records yourself. The Platform is not responsible for data loss caused by user error or device problems.\n
+
+VII. Service Termination and Renewal Expiration\n
+1. If your IoT card is forcibly suspended for violating carrier rules, such as use in unapproved scenarios or generation of malicious traffic, the Platform may terminate renewal services and will not refund fees already collected.\n
+2. After the renewal validity period ends, if you do not renew again, the card will enter a retention period (usually 30 days, subject to the carrier policy). If the card is not renewed after the retention period, it will be permanently canceled and cannot be restored.\n
+
+VIII. Governing Law and Dispute Resolution\n
+The formation, performance, interpretation, and dispute resolution of this Agreement are governed by the laws of mainland China. Any dispute arising out of or in connection with this Agreement should first be resolved through friendly negotiation. If negotiation fails, either party may submit the dispute to a people\'s court with jurisdiction at the location of the Platform operator for litigation.\n
+
+If you have any questions, please contact online customer service or call the customer service hotline. We are always ready to help.`,
+  'privacyPolicyText': `
+
+The IoT Card Renewal Service Platform takes your privacy seriously! This policy applies to IoT card renewal, inquiry, and management services we provide through the Platform (including websites, mini programs, APP, and other channels). Please read and fully understand this policy before using the services.\n
+
+I. Information We Collect\n
+1. The information we may collect includes but is not limited to:\n
+   (1) Account information: mobile number, login password, contact name, email address, and other registration and authentication information;\n
+   (2) IoT card information: ICCID, IMSI, MSISDN (card number), plan type, activation time, expiration time, data usage, and usage status;\n
+   (3) Device and network information: IP address, device model, operating system version, APP version, network type, etc.;\n
+   (4) Location information (only when you authorize it): used to determine the card region and optimize local carrier services. We do not collect location data continuously in the background;\n
+   (5) Payment information: payment channel (WeChat/Alipay/bank, etc.), payment amount, transaction time, and order number. Complete payment account information is handled by third-party payment institutions and is not stored by us.\n
+2. We collect necessary personal information in accordance with laws and regulations when you register an account, bind a card number, submit a renewal order, check usage, participate in activities, or contact customer service.\n
+3. You may refuse to provide non-essential personal information, but some features, such as automatic renewal reminders and plan recommendations, may not work properly.\n
+
+II. How We Use Information\n
+1. We use the information collected for the following purposes:\n
+   (1) To provide core services such as IoT card renewal and top-up, plan changes, and balance inquiries;\n
+   (2) To send you important notices such as expiration reminders, low-balance alerts, and service status changes by SMS, in-app message, or email;\n
+   (3) To optimize Platform functions and improve user experience, such as analyzing usage trends to recommend more suitable plans;\n
+   (4) To handle your complaints, suggestions, and after-sales needs and ensure smooth service;\n
+   (5) To comply with legal and regulatory obligations, such as anti-money laundering and cybersecurity reviews.\n
+2. We will not sell, rent, or share your personal information with any third party, except in the following circumstances:\n
+   (1) We have obtained your explicit, separate consent in advance;\n
+   (2) It is necessary to share required order information with partner carriers or payment institutions to complete a renewal transaction;\n
+   (3) It is required by law or by judicial or administrative authorities in the performance of official duties.\n
+3. We will not use your personal information for marketing messages unless you subscribe to such notifications yourself, and you may unsubscribe at any time.\n
+
+III. Information Protection\n
+1. We use industry-standard physical, electronic, and administrative safeguards, such as SSL encrypted transmission, access control, and data masking, to protect your information against unauthorized access, disclosure, alteration, or destruction.\n
+2. We regularly review and improve our security protection strategies and conduct internal security audits to ensure the effectiveness of technical measures.\n
+3. Although we make every effort to protect your information, please understand that the internet is not an absolutely secure environment. We will activate emergency procedures as soon as a security incident occurs and notify you in a timely manner in accordance with the law.\n
+
+IV. Information Storage and Cross-Border Transfers\n
+1. Your personal information will be stored on servers within mainland China, and we will not transfer your data overseas.\n
+2. We will retain your information for a reasonable period while you use the services and for the statutory period after the services end, based on business needs and legal requirements. After the retention period ends, we will anonymize or delete the information.\n
+
+V. Your Rights\n
+1. You may query, correct, or supplement your account information and bound IoT card information at any time;\n
+2. You may request that we delete your personal information, except where retention is required by law;\n
+3. You may withdraw your consent for us to collect certain information, such as location data. Withdrawal does not affect processing already carried out based on your consent;\n
+4. In specific scenarios, you may request that your data be transferred to another service provider (data portability), and we will cooperate within technically feasible limits;\n
+5. To exercise these rights, you may submit a request through customer service. We will respond within 15 business days.\n
+
+VI. Protection of Minors\n
+Our services are intended for business users and individuals with full civil capacity. If you are a minor under 14 years old, please use the services accompanied and guided by a legal guardian, and obtain your guardian\'s consent to this policy. We do not actively collect personal information from minors. If we discover that information has been collected without guardian consent, we will delete it as soon as possible.\n
+
+VII. Cookie and Similar Technologies\n
+We use Cookie only when necessary to maintain your login status and preferences. We do not use third-party tracking Cookie. You can reject Cookie through your browser settings, but some features may not work properly.\n
+
+VIII. Policy Updates\n
+We may revise this policy due to business changes, legal or regulatory requirements, or industry standards. The updated policy will be posted in a prominent location on the Platform and marked with the "Last Updated" date. If a change materially affects your rights and interests, such as a change in the purpose of information use, we will notify you separately by pop-up window or SMS and obtain your consent again.\n
+
+IX. Contact Us\n
+If you have any questions, comments, or complaints about this policy, or wish to exercise your privacy rights, please contact us through the following channel:\n
+- Online customer service: in-app entry on the Platform\n
+We will respond within 15 business days after receiving your feedback.`
 }
 
 export default enUS

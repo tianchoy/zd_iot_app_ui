@@ -1,6 +1,6 @@
 <template>
 <!-- #ifndef MP-WEIXIN -->
-<topNavBar title="我的订单" :show-back="true" @back="handleBack" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="!isFromApp" :isIcon="false" rightTextFontSize="26rpx" rightText="我的反馈" @capsuleClick="handleMyFeedback"></topNavBar>
+<topNavBar :title="$t('myOrders')" :show-back="true" @back="handleBack" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="!isFromApp" :isIcon="false" rightTextFontSize="26rpx" :rightText="$t('myFeedback')" @capsuleClick="handleMyFeedback"></topNavBar>
 
  <!-- <topNavBar title="我的订单" :show-back="true" @back="handleBack" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="true" :isIcon="false" @capsuleClick="handleMyFeedback"></topNavBar> -->
 <!-- #endif -->
@@ -22,7 +22,7 @@
   <!-- 订单列表 -->
   <scroll-view class="order-list" scroll-y :enhanced="true" :show-scrollbar="false">
    <view v-if="orderList.length === 0" class="empty-state">
-    <text class="empty-text">暂无订单</text>
+    <text class="empty-text">{{ $t('noOrders') }}</text>
    </view>
    <view v-else class="orders-container">
     <view
@@ -40,11 +40,11 @@
      <!-- 订单详情 -->
      <view class="order-details">
       <view class="detail-row" v-if="order.orderNo">
-       <text class="detail-label">订单号</text>
+       <text class="detail-label">{{ $t('orderNo') }}</text>
        <text class="detail-value">{{ order.orderNo }}</text>
       </view>
       <view class="detail-row" v-if="order.cardNo">
-       <text class="detail-label">卡号</text>
+       <text class="detail-label">{{ $t('cardNumber') }}</text>
        <text class="detail-value">{{ order.cardNo }}</text>
       </view>
       <view class="detail-row" v-if="order.iccid">
@@ -56,12 +56,12 @@
        <view class="order-footer">
         <text class="price" v-if="order.payCurrencyAmount">{{ formatPrice(order) }}</text>
         <view class="footer-actions">
-         <text v-if="order.status === '0'" class="pay-btn" @click.stop="handlePay(order)">去支付</text>
+         <text v-if="order.status === '0'" class="pay-btn" @click.stop="handlePay(order)">{{ $t('goPay') }}</text>
         </view>
        </view>
       </view>
       <view v-if="order.status === '1'" class="feedback-row">
-       <text class="feedback-btn" @click.stop="handleFeedback(order)">问题反馈</text>
+       <text class="feedback-btn" @click.stop="handleFeedback(order)">{{ $t('feedbackButton') }}</text>
       </view>
      </view>
 
@@ -74,9 +74,11 @@
 <script setup lang="uts">
 	import {queryOrderList} from '@/api/http'
 	import type {OrderListXcxItem} from '@/api/types'
-	import { ref } from 'vue'
+	import { ref, computed } from 'vue'
 	import { isWechat,isH5,isWechatWebView,getStorageSync,isINT } from '@/common/config.uts'
 	import {AmountUtil} from '@/utils/amount.uts'
+	import i18n from '@/i18n'
+	const t = (key: string): string => i18n.global.t(key) as string
 
 	// H5 下页面参数（query）会被当作组件 attrs 透传，而本页根节点是
 	// 「条件编译的 topNavBar + 容器」这种多根结构，Vue 无法自动继承 → 控制台刷警告。
@@ -90,7 +92,7 @@
 		const card = rechargeNo.value.length > 0 ? rechargeNo.value
 			: ((getStorageSync('lastRechargeNo') as string | null) ?? '')
 		if (card.length == 0) {
-			uni.showToast({ title: '请先进入卡详情再反馈', icon: 'none' })
+			uni.showToast({ title: t('feedbackNoCard'), icon: 'none' })
 			return
 		}
 		uni.navigateTo({
@@ -123,19 +125,19 @@
 const isFromApp = ref<boolean>(false)
 
 	// 订单状态映射
-	type OrderStatus = '全部' | '待支付' | '已完成' | '已退款' | '已取消'
+	type OrderStatus = string
 
 	// Tab 列表
 	type OrderStatusTab = {
 		name: OrderStatus,
 		value: string
 	}
-	const tabs = ref<OrderStatusTab[]>([
-		{name: '全部',value: ''},
-		{name: '待支付',value: '0'},
-		{name: '已完成',value: '1'},
-		{name: '已退款',value: '5'},
-		{name: '已取消',value: '2'}
+	const tabs = computed<OrderStatusTab[]>(() => [
+		{name: t('all'),value: ''},
+		{name: t('statusPending'),value: '0'},
+		{name: t('statusDone'),value: '1'},
+		{name: t('statusRefunded'),value: '5'},
+		{name: t('statusCanceled'),value: '2'}
 	])
 	const current = ref<number>(0)
 	const card_number = ref<string>('')
@@ -147,19 +149,19 @@ const isFromApp = ref<boolean>(false)
 	const getStatusText = (status: string): string => {
 		switch (status) {
 			case '0':
-				return '待支付'
+				return t('statusPending')
 			case '1':
-				return '已完成'
+				return t('statusDone')
 			case '2':
-				return '已取消'
+				return t('statusCanceled')
 			case '3':
-				return '支付失败'
+				return t('statusPayFailed')
 			case '4':
-				return '部分退款'
+				return t('statusPartialRefund')
 			case '5':
-				return '全部退款'
+				return t('statusFullRefund')
 			default:
-				return '未知状态'
+				return t('statusUnknown')
 		}
 	}
 
@@ -188,7 +190,7 @@ const isFromApp = ref<boolean>(false)
 			} else {
 				orderList.value = []
 				uni.showToast({
-					title: resp.msg || '获取订单列表失败',
+					title: resp.msg || t('getOrderListFailed'),
 					icon: 'none'
 				})
 			}
@@ -196,7 +198,7 @@ const isFromApp = ref<boolean>(false)
 			console.error('获取订单列表失败:', error)
 			orderList.value = []
 			uni.showToast({
-				title: '网络错误，请稍后重试',
+				title: t('networkRetry'),
 				icon: 'none'
 			})
 		}
@@ -272,7 +274,7 @@ const isFromApp = ref<boolean>(false)
 	 }
 	 if(isWechat()){
 	  uni.showToast({
-	   title: `支付订单 ${o['id']}`,
+	   title: t('payOrder') + ' ' + o['id'],
 	   icon: 'none'
 	  })
 	  uni.navigateTo({
@@ -294,7 +296,7 @@ const isFromApp = ref<boolean>(false)
 		rechargeNo.value = options['rechargeNo'] as string
 		if(!rechargeNo.value){
 			uni.showToast({
-			 title: `卡号为空！请确认`,
+			 title: t('cardNoEmptyConfirm'),
 			 icon: 'none'
 			})
 			return;

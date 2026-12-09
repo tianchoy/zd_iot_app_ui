@@ -2,7 +2,7 @@
 	<!-- #ifndef MP-WEIXIN -->
 	<topNavBar :title="$t('pay')" :show-back="true" @back="backPath" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
 	<!-- #endif -->
-	<view class="container">
+	<scroll-view class="container" scroll-y :enhanced="true">
 		<view class="pkg-name" v-if="pkgName">{{ pkgName }}</view>
 		<view class="tip">{{ $t('selectCurrency') }}</view>
 		<view id="currency-selector-element" class="stripe-el"></view>
@@ -18,7 +18,7 @@
 		<input v-if="!contactMounted" class="email-input" v-model="emailInput" :placeholder="$t('emailPlaceholder')" type="email" />
 		<view id="payment-element" class="stripe-el"></view>
 		<rice-button type="primary" width="100%" height="96rpx" class="pay-btn" @click="handleSubmit">{{ $t('payNow') }}</rice-button>
-	</view>
+	</scroll-view>
 </template>
 
 <script setup lang="uts">
@@ -200,7 +200,7 @@
 			}
 			if (paymentEl == null) {
 				console.error('[payStripe-debug] 核心 Payment Element 挂载失败，无法支付')
-				uni.showToast({ title: '支付组件加载失败，请联系客服', icon: 'none' })
+				uni.showToast({ title: t('payComponentFailed'), icon: 'none' })
 				return
 			}
 			console.log('[payStripe-debug] 全部 Element 挂载完成')
@@ -210,11 +210,11 @@
 				console.log('[payStripe-debug] loadActions 结果:', JSON.stringify(actionsResult?.type),
 					'| error:', JSON.stringify(actionsResult?.error ?? null))
 				if (actionsResult?.type !== 'success') {
-					uni.showToast({ title: '支付会话加载失败，请返回重试', icon: 'none' })
+					uni.showToast({ title: t('paySessionFailed'), icon: 'none' })
 				}
 			} catch (e) {
 				console.error('[payStripe-debug] loadActions 抛错:', e)
-				uni.showToast({ title: '支付会话加载失败，请返回重试', icon: 'none' })
+				uni.showToast({ title: t('paySessionFailed'), icon: 'none' })
 			}
 		} catch (err: any) {
 			console.error('Stripe 初始化失败:', err)
@@ -305,6 +305,7 @@
 		flex-direction: column;
 		background-color: #f4f7fb;
 		flex: 1;
+		min-height: 0;
 		padding: 24rpx;
 	}
 	.pkg-name {

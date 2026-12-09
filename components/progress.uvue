@@ -44,7 +44,7 @@
 		color: '#007aff',
 		trackColor: '#e5e5ea',
 		showPercent: true,
-		label: '进度',
+		label: '',
 		animated: true,
 		borderRadius: 4
 	});

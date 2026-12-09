@@ -1,28 +1,28 @@
 <template>
 	<!-- #ifndef MP-WEIXIN -->
-	<topNavBar title="我的" :show-back="false" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
+	<topNavBar :title="$t('my')" :show-back="false" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
 	<!-- #endif -->
 	<view class="container">
 		
 		<view class="card-info mb-24">
 			<view class="persion-card">
 				<view class="persion-card-item">
-					<text class="persion-card-item-title">我的卡片</text>
+					<text class="persion-card-item-title">{{ $t('myCards') }}</text>
 					<text class="persion-card-item-content"> {{ cardListSum.all != null ? cardListSum.all : 0 }}</text>
 				</view>
 				<view class="persion-card-item">
-					<text class="persion-card-item-title">在用卡片</text>
+					<text class="persion-card-item-title">{{ $t('activeCards') }}</text>
 					<text class="persion-card-item-content"> {{ cardListSum.inUse != null ? cardListSum.inUse : 0 }}</text>
 				</view>
 				<view class="persion-card-item">
-					<text class="persion-card-item-title">异常卡片</text>
+					<text class="persion-card-item-title">{{ $t('abnormalCards') }}</text>
 					<text class="persion-card-item-content"> {{ cardListSum.inNotUse != null ? cardListSum.inNotUse : 0 }}</text>
 				</view>
 			</view>
 		</view>
 		<view class="card-box">
 			<view class="item"  @click="toOrder">
-				<text class="order-label">我的订单</text>
+				<text class="order-label">{{ $t('myOrders') }}</text>
 				<rice-icon name="arrow-right" size="20rpx"></rice-icon>
 			</view>
 			<!-- 国际版：语言切换入口 -->
@@ -33,31 +33,31 @@
 			<!-- #ifdef MP-WEIXIN -->
 			<!-- 微信端使用原生标题栏，导航栏放不下自定义右侧入口，反馈入口移到页面内 -->
 			<view class="item" @click="toMyFeedback">
-				<text class="order-label">我的反馈</text>
+				<text class="order-label">{{ $t('myFeedback') }}</text>
 				<rice-icon name="arrow-right" size="20rpx"></rice-icon>
 			</view>
 			<!-- #endif -->
 			<view class="item" v-if="false">
-				<text class="order-label">绑定卡片</text>
+				<text class="order-label">{{ $t('bindCard') }}</text>
 				<rice-icon name="arrow-right" size="20rpx"></rice-icon>
 			</view>
 			<view class="item" v-if="false">
-				<text class="order-label">常见问题</text>
+				<text class="order-label">{{ $t('faq') }}</text>
 				<rice-icon name="arrow-right" size="20rpx"></rice-icon>
 			</view>
 		</view>
 		<view class="btn-box" v-if="isWechatEnv">
 			<!-- 仅在需要手机号授权（wxGetPhoneLogin==0）且未登录时展示登录按钮 -->
-			<rice-button v-if="!checkToken() && isNeedPhoneLogin" type="primary" width="100%" shape="round" @click="handleLogin">登录</rice-button>
+			<rice-button v-if="!checkToken() && isNeedPhoneLogin" type="primary" width="100%" shape="round" @click="handleLogin">{{ $t('login') }}</rice-button>
 			<!-- 仅手机号登录模式（wxGetPhoneLogin==0）且已登录时展示退出登录按钮；静默登录（==1）不展示 -->
-			<rice-button v-if="checkToken() && isNeedPhoneLogin" type="error" width="100%" shape="round"  @click="handleLogout">退出登录</rice-button>
+			<rice-button v-if="checkToken() && isNeedPhoneLogin" type="error" width="100%" shape="round"  @click="handleLogout">{{ $t('logout') }}</rice-button>
 		</view>
 		<!-- 页脚备案号：合规展示项，匿名接口未登录也可查看。
 		     logo 与小程序名称改由登录页 / 导航栏展示，本页不再重复；
 		     网安备案小程序与公众号不需要，故不展示。
 		     备案号为空时整块隐藏（有则展示、没有就不占位）。 -->
 		<view class="icp-footer" v-if="platformInfo?.icpNo">
-			<text class="icp-label">ICP备案</text>
+			<text class="icp-label">{{ $t('icp') }}</text>
 			<text class="icp-value">{{ platformInfo.icpNo }}</text>
 		</view>
 	</view>
@@ -68,10 +68,11 @@
 	import { login,getTenantInfo,queryCardListSum,getPlatformInfo} from '@/api/http.uts'
 	import type { CardListSumData, PlatformInfoData } from '@/api/types.uts'
 	import { getTenantId,getToken ,clearToken,removeStorageSync,isWechat,config,setToken,setStorageSync,getStorageSync,isINT} from '@/common/config.uts'
-	import i18n, { localeList } from '@/i18n'
+	import i18n, { applyLocaleToNative, localeList } from '@/i18n'
+	const t = (key: string): string => i18n.global.t(key) as string
 
 
-	const title = ref('用户');
+	const title = ref(t('my'));
 	// 初始值取自缓存，避免首屏（配置未拉取前）无法判断登录模式
 	const wxGetPhoneLogin = ref<string>((getStorageSync('wxGetPhoneLogin') as string) || '')
 	const isWechatEnv = computed<boolean>(() => isWechat())
@@ -89,6 +90,7 @@
 				if (chosen != null) {
 					i18n.global.locale.value = chosen.code
 					setStorageSync('uVueI18nLocale', chosen.code)
+					applyLocaleToNative()
 					uni.showToast({ title: chosen.name, icon: 'none' })
 				}
 			}
@@ -109,7 +111,7 @@
 	const isLogin = (): boolean => {
 		if (!checkToken()) {
 			uni.showToast({
-				title: '请先登录',
+				title: t('loginFirst'),
 				icon: 'none'
 			})
 			return false
@@ -148,7 +150,7 @@
 			})
 			return
 		}
-		uni.showToast({ title: '请先进入卡详情再反馈', icon: 'none' })
+		uni.showToast({ title: t('feedbackNoCard'), icon: 'none' })
 	}
 
 	//登录
@@ -226,7 +228,7 @@
 		clearToken()
 		removeStorageSync('usePhoneNumber')
 		uni.showToast({
-			title: '退出登录成功',
+			title: t('logoutSuccess'),
 			icon: 'none'
 		})
 		uni.reLaunch({
@@ -288,6 +290,9 @@
 	// 状态栏 + 导航栏（默认 20 + 44px），两者相加必然比可视区高出一个导航栏，
 	// 于是无论内容多少都会出现纵向滚动条。
 	flex: 1;
+	min-height: 0;
+	// 小屏防御：内容超过剩余高度时允许滚动；不动 DOM，避免 fixed 备案号的包含块变化
+	overflow-y: auto;
 	background-color: #f4f7fb;
 	// 给固定在底部的备案号留出位置，长内容滚动时不会被它盖住
 	padding-bottom: 60rpx;

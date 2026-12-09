@@ -24,32 +24,32 @@
 			<view class="container">
 				<view class="card-box content-card">
 					<view class="card-content">
-						<view class="section-title">{{activeName}}</view>
-						<view class="section-content" v-if="activeName == '基本信息'">
+						<view class="section-title">{{ $t(activeName) }}</view>
+						<view class="section-content" v-if="activeName == 'cardInfo'">
 							<view class="base-info-box">
 								<view class="base-info">
-									<view class="info-item" v-if="cardDetail?.rechargeNo"><text class="info-label">卡号</text><text class="info-value">{{cardDetail?.rechargeNo}}</text></view>
-									<view class="info-item" v-if="cardDetail?.statusStr"><text class="info-label">状态</text><rice-tag type="success" plain-fill :text="cardDetail?.statusStr" size="small"/></view>
+									<view class="info-item" v-if="cardDetail?.rechargeNo"><text class="info-label">{{ $t('cardNumber') }}</text><text class="info-value">{{cardDetail?.rechargeNo}}</text></view>
+									<view class="info-item" v-if="cardDetail?.statusStr"><text class="info-label">{{ $t('status') }}</text><rice-tag type="success" plain-fill :text="cardDetail?.statusStr" size="small"/></view>
 									<view class="info-item">
-										<text class="info-label">当前套餐</text>
+										<text class="info-label">{{ $t('currentPlan') }}</text>
 										<text class="info-value" v-if="cardDetail?.pkgName">{{cardDetail?.pkgName}}</text>
-										<text class="info-value" v-else>暂无套餐</text>
+										<text class="info-value" v-else>{{ $t('noPkg') }}</text>
 									</view>
-									<view class="info-item" v-if="cardDetail?.effectiveTime"><text class="info-label">生效时间</text><text class="info-value">{{cardDetail?.effectiveTime}}</text></view>
-									<view class="info-item" v-if="cardDetail?.expirationTime"><text class="info-label">到期时间</text><text class="info-value">{{cardDetail?.expirationTime}}</text></view>
-									<view class="info-item" v-if="cardDetail?.usedPeriod && cardDetail?.totalPeriod"><text class="info-label">周期</text><text class="info-value">{{cardDetail?.usedPeriod}} / {{cardDetail?.totalPeriod}}</text></view>
+									<view class="info-item" v-if="cardDetail?.effectiveTime"><text class="info-label">{{ $t('effectiveTime') }}</text><text class="info-value">{{cardDetail?.effectiveTime}}</text></view>
+									<view class="info-item" v-if="cardDetail?.expirationTime"><text class="info-label">{{ $t('expirationTime') }}</text><text class="info-value">{{cardDetail?.expirationTime}}</text></view>
+									<view class="info-item" v-if="cardDetail?.usedPeriod && cardDetail?.totalPeriod"><text class="info-label">{{ $t('cycle') }}</text><text class="info-value">{{cardDetail?.usedPeriod}} / {{cardDetail?.totalPeriod}}</text></view>
 								</view>
 								<rice-divider v-if="cardDetail?.pkgFlow" dashed />
 							</view>
-							<view class="section-title" v-if="cardDetail?.pkgFlow">流量使用</view>
+							<view class="section-title" v-if="cardDetail?.pkgFlow">{{ $t('flowUsage') }}</view>
 							<view class="data-total" v-if="cardDetail?.pkgFlow">
-								<view class="total-item"><text class="total-label">本期已用</text><text class="total-value">{{ DataFormat.formatTraffic(cardDetail?.usedFlow) }}</text></view>
-								<view class="total-item"><text class="total-label">本期剩余</text><text class="total-value">{{ DataFormat.formatTraffic(cardDetail?.unUsedFlow) }}</text></view>
-								<view class="total-item"><text class="total-label">总流量</text><text class="total-value">{{ DataFormat.formatTraffic(cardDetail?.pkgFlow) }}</text></view>
+								<view class="total-item"><text class="total-label">{{ $t('usedThisPeriod') }}</text><text class="total-value">{{ DataFormat.formatTraffic(cardDetail?.usedFlow) }}</text></view>
+								<view class="total-item"><text class="total-label">{{ $t('remainingThisPeriod') }}</text><text class="total-value">{{ DataFormat.formatTraffic(cardDetail?.unUsedFlow) }}</text></view>
+								<view class="total-item"><text class="total-label">{{ $t('totalFlow') }}</text><text class="total-value">{{ DataFormat.formatTraffic(cardDetail?.pkgFlow) }}</text></view>
 							</view>
 						</view>
 
-						<view class="section-content" v-if="activeName == '卡片套餐'">
+						<view class="section-content" v-if="activeName == 'cardPlans'">
 							<rice-tabs
 								v-model="current"
 								line-color="#ffffff"
@@ -63,26 +63,26 @@
 							</rice-tabs>
 							<view class="card-pkg-box">
 								<view v-if="pkgInfoList.length == 0" class="empty-order">
-									<view class="empty-text">暂无套餐记录</view>
+									<view class="empty-text">{{ $t('noPkgRecord') }}</view>
 								</view>
 								<view class="item" v-for="(item, index) in pkgInfoList" :key="index" @click="handlePkgDetail(item.id)">
 									<view class="item-head" :style="{justifyContent: item.pkgName?'justify-between':'flex-end'}">
 										<text class="item-label" v-if="item.pkgName">{{ item.pkgName }}</text>
 										<rice-tag v-if="item.status" :text="getPackageStatusText(item.status)" :round="true" plain-fill size="small" :type="getPackageStatusType(item.status)"></rice-tag>
 									</view>
-									<view class="item-sub-title" v-if="item.effectiveTime">生效时间：{{ item.effectiveTime}}</view>
-									<view class="item-sub-title" v-if="item.expirationTime">到期时间：{{ item.expirationTime}}</view>
+									<view class="item-sub-title" v-if="item.effectiveTime">{{ $t('effectiveTimeColon') }}{{ item.effectiveTime}}</view>
+									<view class="item-sub-title" v-if="item.expirationTime">{{ $t('expirationTimeColon') }}{{ item.expirationTime}}</view>
 									<view class="item-data">
 										<view class="item-data-item" v-if="item.pkgFlow">
-											<text class="item-data-label">套餐流量</text>
+											<text class="item-data-label">{{ $t('pkgFlow') }}</text>
 											<text class="item-data-value">{{ DataFormat.formatTraffic(item.pkgFlow) }}</text>
 										</view>
 										<view class="item-data-item" v-if="item.usedFlow">
-											<text class="item-data-label">已用流量</text>
+											<text class="item-data-label">{{ $t('usedFlow') }}</text>
 											<text class="item-data-value">{{ DataFormat.formatTraffic(item.usedFlow) }}</text>
 										</view>
 										<view class="item-data-item" v-if="item.unUsedFlow">
-											<text class="item-data-label">剩余流量</text>
+											<text class="item-data-label">{{ $t('remainingFlow') }}</text>
 											<text class="item-data-value">{{ DataFormat.formatTraffic(item.unUsedFlow) }}</text>
 										</view>
 									</view>
@@ -90,13 +90,13 @@
 							</view>
 						</view>
 
-						<view class="section-content card-order" v-if="activeName == '卡片订单'">
+						<view class="section-content card-order" v-if="activeName == 'orderInfo'">
 							<view v-if="orderList.length == 0" class="empty-order">
-								<view class="empty-text">暂无订单记录</view>
+								<view class="empty-text">{{ $t('noOrderRecord') }}</view>
 							</view>
 							<view class="item" v-for="(order, index) in orderList" :key="index"  @click="handleOrderDetail(order.orderNo.toString())">
 								<view class="item-head">
-									<text class="item-label">{{ order.pkgName || '未知套餐' }}</text>
+									<text class="item-label">{{ order.pkgName || $t('unknownPkg') }}</text>
 									<rice-tag
 										:type="getOrderStatusType(order.status)"
 										:text="getOrderStatusText(order.status)"
@@ -105,7 +105,7 @@
 										size="small"
 									></rice-tag>
 								</view>
-								<view class="item-sub-title">订单号: {{ order.orderNo || '未知' }}</view>
+								<view class="item-sub-title">{{ $t('orderNo') }}: {{ order.orderNo || $t('unknown') }}</view>
 								<view class="item-data">
 									<text class="date-label">{{ order.createTime}}</text>
 									<text class="total-value">{{ AmountUtil.format(order.payCurrencyAmount) }}</text>
@@ -114,18 +114,18 @@
 						</view>
 					</view>
 				</view>
-				<rice-button v-if="cardDetail?.isBind || isBinded" class="ml-24 mr-24 mt-24 mb-24" type="error" plain-fill text="解绑卡片" :customStyle="{backgroundColor:'#ffffff'}" @click="handleUnbind"></rice-button>
+				<rice-button v-if="cardDetail?.isBind || isBinded" class="ml-24 mr-24 mt-24 mb-24" type="error" plain-fill :text="$t('unbindCard')" :customStyle="{backgroundColor:'#ffffff'}" @click="handleUnbind"></rice-button>
 			</view>
 
 			<view class="fixed-bottom-buttons">
 				<!-- <rice-button class="btn" :bold="true" :customStyle="{border:'none'}">诊断</rice-button> -->
-				<rice-button v-if="cardDetail?.isBind || isBinded" height="100rpx" class="btn" :bold="true" :disabled="true" :customStyle="{border:'none'}">已绑定</rice-button>
-				<rice-button v-else height="100rpx" class="btn" :bold="true" :customStyle="{border:'none'}" @click="handleBindCard">去绑定</rice-button>
-				<rice-button height="100rpx" class="btn" type="primary" color="#1989fa" textColor="#ffffff" :bold="true" :shadow="true" :customStyle="{border:'none'}" @click="handleRecharge">去充值</rice-button>
+				<rice-button v-if="cardDetail?.isBind || isBinded" height="100rpx" class="btn" :bold="true" :disabled="true" :customStyle="{border:'none'}">{{ $t('bound') }}</rice-button>
+				<rice-button v-else height="100rpx" class="btn" :bold="true" :customStyle="{border:'none'}" @click="handleBindCard">{{ $t('bindNow') }}</rice-button>
+				<rice-button height="100rpx" class="btn" type="primary" color="#1989fa" textColor="#ffffff" :bold="true" :shadow="true" :customStyle="{border:'none'}" @click="handleRecharge">{{ $t('rechargeNow') }}</rice-button>
 			</view>
 		</view>
 		<view class="empty-state" v-else>
-			<view class="empty-text">暂无卡片详情</view>
+			<view class="empty-text">{{ $t('noCardDetail') }}</view>
 		</view>
 		<!--
 			客服入口：客服配置按卡下发（后端在卡片详情 objectMap 里给），
@@ -151,6 +151,8 @@
 	import type { CustomerServiceConfig } from '@/common/customerService.uts'
 	import {AmountUtil} from '@/utils/amount.uts';
 	import {DataFormat} from '@/utils/dataFormat.uts'
+	import i18n from '@/i18n'
+	const t = (key: string): string => i18n.global.t(key) as string
 
 	// H5 下页面参数（query）会被当作组件 attrs 透传，而本页根节点是
 	// 「条件编译的 topNavBar + 容器」这种多根结构，Vue 无法自动继承 → 控制台刷警告。
@@ -171,7 +173,8 @@
 
 	const card_number = ref('')
 	const active = ref(0)
-	const activeName = ref('基本信息')
+	// 存稳定的 i18n key，切换语言后选中态与标题都跟随当前语言
+	const activeName = ref<string>('cardInfo')
 	const statusBarHeight = ref(20)
 	const navBarHeight = ref(44)
 	const fixedTabsHeight = 109
@@ -211,13 +214,18 @@
 		return css
 	})
 
-	const tabs = ref([
-		{ name: '基本信息'},
-		{ name: '卡片套餐' },
-		{ name: '卡片订单' }
+	const tabs = computed(() => [
+		{ name: t('cardInfo') },
+		{ name: t('cardPlans') },
+		{ name: t('orderInfo') }
 	])
 
-	const pkgTabs = ref([{ name: '全部', value: '' }, { name: '在用套餐', value: '1' }, { name: '待生效', value: '0' }, { name: '已失效', value: '2' }])
+	const pkgTabs = computed(() => [
+		{ name: t('all'), value: '' },
+		{ name: t('statusInUsePkg'), value: '1' },
+		{ name: t('statusPendingEffect'), value: '0' },
+		{ name: t('statusExpired'), value: '2' }
+	])
 
 	const current = ref(0)
 
@@ -299,10 +307,10 @@
 	// 获取套餐状态对应的文本
 	const getPackageStatusText = (status: string): string => {
 		const statusMap = new Map<string, string>()
-		statusMap.set('0', '待生效')
-		statusMap.set('1', '生效中')
-		statusMap.set('2', '已失效')
-		return statusMap.get(status) ?? status ?? '未知'
+		statusMap.set('0', t('statusPendingEffect'))
+		statusMap.set('1', t('statusEffective'))
+		statusMap.set('2', t('statusExpired'))
+		return statusMap.get(status) ?? status ?? t('unknown')
 	}
 
 	// 获取套餐状态对应的标签类型
@@ -317,13 +325,13 @@
 	// 获取订单状态对应的文本
 	const getOrderStatusText = (status: string): string => {
 		const statusMap = new Map<string, string>()
-		statusMap.set('0', '待支付')
-		statusMap.set('1', '已完成')
-		statusMap.set('2', '已取消')
-		statusMap.set('3', '支付失败')
-		statusMap.set('4', '部分退款')
-		statusMap.set('5', '全部退款')
-		return statusMap.get(status) ?? status ?? '未知'
+		statusMap.set('0', t('statusPending'))
+		statusMap.set('1', t('statusDone'))
+		statusMap.set('2', t('statusCanceled'))
+		statusMap.set('3', t('statusPayFailed'))
+		statusMap.set('4', t('statusPartialRefund'))
+		statusMap.set('5', t('statusFullRefund'))
+		return statusMap.get(status) ?? status ?? t('unknown')
 	}
 
 	// 获取订单状态对应的标签类型
@@ -350,7 +358,7 @@
 	// 切换tab 基本信息-卡片套餐-卡片订单
 	const changeTab = (e: CardDetailTabEvent) => {
 		active.value = e.index
-		activeName.value = e.name
+		activeName.value = ['cardInfo', 'cardPlans', 'orderInfo'][e.index] ?? 'cardInfo'
 
 		if (e.index == 0) {
 			getCardDetail()
@@ -415,14 +423,14 @@
 		console.log(res)
 		if(res.code == 200){
 			uni.showToast({
-				title: '绑定成功',
+				title: t('bindSuccess'),
 				icon: 'success'
 			})
 			uni.$emit('loadSimList')
 			isBinded.value = true
 		}else{
 			uni.showToast({
-				title: res.msg ?? '绑定失败',
+				title: res.msg ?? t('bindFailed'),
 				icon: 'none'
 			})
 		}
@@ -431,15 +439,15 @@
 	// 解绑卡片
 	const handleUnbind = async () => {
 		uni.showModal({
-			title: '确认解绑',
-			content: '确定解绑该卡片吗？',
+			title: t('confirmUnbind'),
+			content: t('confirmUnbindContent'),
 			success: (res) => {
 				if (res.confirm) {
 					userUnBindCard(card_number.value).then((result) => {
 						console.log(result)
 						if (result.code == 200) {
 							uni.showToast({
-								title: '解绑成功',
+								title: t('unbindSuccess'),
 								icon: 'success'
 							})
 							isBinded.value = false
@@ -448,14 +456,14 @@
 							})
 						} else {
 							uni.showToast({
-								title: result.msg ?? '解绑失败',
+								title: result.msg ?? t('unbindFailed'),
 								icon: 'none'
 							})
 						}
 					}).catch((error) => {
 						console.error('解绑请求失败:', error)
 						uni.showToast({
-							title: '网络异常，请重试',
+							title: t('networkRetryShort'),
 							icon: 'none'
 						})
 					})

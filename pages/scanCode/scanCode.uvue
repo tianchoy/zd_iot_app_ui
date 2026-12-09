@@ -3,12 +3,12 @@
     <!-- #ifdef H5 -->
     <view class="h5-scan-container">
       <view id="qr-reader" class="qr-reader"></view>
-      <text class="tip-text">将二维码放入框内，即可自动扫描</text>
+      <text class="tip-text">{{ $t('scanQrTip') }}</text>
       <view class="album-btn" @click="chooseFromAlbumH5">
-        <text class="album-btn-text">从相册选择</text>
+        <text class="album-btn-text">{{ $t('fromAlbum') }}</text>
       </view>
       <view class="back-btn" @click="handleBack">
-        <text class="back-btn-text">返回</text>
+        <text class="back-btn-text">{{ $t('back') }}</text>
       </view>
     </view>
     <!-- #endif -->
@@ -17,7 +17,7 @@
     <view class="other-scan-container">
       <view class="scan-tip">
         <text class="tip-icon">📷</text>
-        <text class="tip-text">正在启动相机...</text>
+        <text class="tip-text">{{ $t('startingCamera') }}</text>
       </view>
     </view>
     <!-- #endif -->
@@ -26,6 +26,9 @@
 
 <script setup lang="uts">
 import { onMounted, onUnmounted } from 'vue'
+import i18n from '@/i18n'
+
+const t = (key: string): string => i18n.global.t(key) as string
 
 // #ifdef H5
 import { Html5Qrcode, Html5QrcodeScanType } from 'html5-qrcode'
@@ -76,7 +79,7 @@ onMounted(() => {
       fail: (err) => {
         console.log('小程序扫码失败或取消:', err)
         uni.showToast({
-          title: '扫码失败或已取消',
+          title: t('scanFailedCanceled'),
           icon: 'none',
           duration: 1500,
           complete: () => {
@@ -105,7 +108,7 @@ onMounted(() => {
       fail: (err) => {
         console.log('App扫码失败或取消:', err)
         uni.showToast({
-          title: '扫码失败或已取消',
+          title: t('scanFailedCanceled'),
           icon: 'none',
           duration: 1500,
           complete: () => {
@@ -126,12 +129,12 @@ const startScanH5 = async () => {
   try {
     // 检查浏览器是否支持摄像头
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      throw new Error('当前浏览器不支持摄像头访问')
+      throw new Error(t('cameraNotSupported'))
     }
     
     const container = document.getElementById('qr-reader')
     if (!container) {
-      throw new Error('容器不存在')
+      throw new Error(t('containerMissing'))
     }
     
     // 清空容器内容，避免重复渲染
@@ -178,21 +181,21 @@ const startScanH5 = async () => {
   } catch (err) {
     console.error('启动扫码失败:', err)
     
-    let errorMsg = '无法启动摄像头'
+    let errorMsg = t('cameraUnavailable')
     if (err instanceof Error) {
       if (err.message.includes('NotAllowedError')) {
-        errorMsg = '请允许摄像头权限后重试'
+        errorMsg = t('cameraPermission')
       } else if (err.message.includes('NotFoundError')) {
-        errorMsg = '未检测到摄像头设备'
+        errorMsg = t('noCamera')
       } else if (err.message.includes('NotReadableError')) {
-        errorMsg = '摄像头被其他应用占用'
+        errorMsg = t('cameraBusy')
       } else {
         errorMsg = err.message
       }
     }
     
     uni.showModal({
-      title: '提示',
+      title: t('tip'),
       content: errorMsg,
       showCancel: false,
       success: () => {
@@ -219,7 +222,7 @@ const chooseFromAlbumH5 = () => {
     // 检查文件类型
     if (!file.type.startsWith('image/')) {
       uni.showToast({
-        title: '请选择图片文件',
+        title: t('chooseImage'),
         icon: 'none'
       })
       document.body.removeChild(input)
@@ -229,14 +232,14 @@ const chooseFromAlbumH5 = () => {
     // 检查文件大小（限制10MB）
     if (file.size > 10 * 1024 * 1024) {
       uni.showToast({
-        title: '图片不能超过10MB',
+        title: t('imageTooLarge'),
         icon: 'none'
       })
       document.body.removeChild(input)
       return
     }
     
-    uni.showLoading({ title: '识别中...', mask: true })
+    uni.showLoading({ title: t('recognizing'), mask: true })
     
     try {
       // 创建临时扫描器实例
@@ -250,13 +253,13 @@ const chooseFromAlbumH5 = () => {
         console.log('相册识别成功:', result)
         goBackWithResult(result)
       } else {
-        throw new Error('未识别到二维码')
+        throw new Error(t('noQrcode'))
       }
     } catch (err) {
       uni.hideLoading()
       console.error('相册识别失败:', err)
       uni.showToast({
-        title: '未识别到二维码',
+        title: t('noQrcode'),
         icon: 'none',
         duration: 2000
       })

@@ -6,6 +6,9 @@ import { getHostProjectConfig, isTrustedApiUrl } from './ProjectConfig.uts'
 import { storage } from './Storage.uts'
 import { uploadFileRequest, type UploadApiResponse, type UploadFileOptions } from './Upload.uts'
 import { config, getToken, setToken, clearToken, setStorageSync, isWechat, isPhoneLoginRequired } from '@/common/config'
+import i18n from '@/i18n'
+
+const t = (key: string): string => i18n.global.t(key) as string
 
 // ========== 类型定义 ==========
 
@@ -130,7 +133,7 @@ function hideLoadingModal(): void {
  * 显示错误提示
  */
 function showErrorToast(msg: string): void {
-	uni.showToast({ title: msg || '请求失败', icon: 'none' })
+	uni.showToast({ title: msg || t('requestFailed'), icon: 'none' })
 }
 
 let isRedirectingToLogin = false
@@ -145,7 +148,7 @@ function navigateToLogin(loginPage: string): void {
 	isRedirectingToLogin = true
 	clearToken()
 	storage.clearAuth()
-	uni.showToast({ title: '登录已过期，请重新登录', icon: 'none' })
+	uni.showToast({ title: t('loginExpired'), icon: 'none' })
 	setTimeout(() => {
 		uni.reLaunch({ url: loginPage })
 		isRedirectingToLogin = false
@@ -230,7 +233,7 @@ export function request<T = any>(options: RequestOptions): Promise<ApiResponse<T
 
 	// 显示加载提示
 	if (showLoading) {
-		showLoadingModal(loadingText ?? '加载中...')
+		showLoadingModal(loadingText ?? t('loadingDots'))
 	}
 
 	// 构建请求地址
@@ -300,7 +303,7 @@ export function request<T = any>(options: RequestOptions): Promise<ApiResponse<T
 				if (typeof statusCode === 'number' && (statusCode < 200 || statusCode >= 300)) {
 					const httpResult = {
 						code: statusCode,
-						msg: '请求失败（HTTP ' + statusCode + '）',
+						msg: t('requestFailed') + '（HTTP ' + statusCode + '）',
 						data: null
 					} as ApiResponse<T>
 					if (showError) {
@@ -314,7 +317,7 @@ export function request<T = any>(options: RequestOptions): Promise<ApiResponse<T
 				if (raw == null) {
 					const emptyResult = {
 						code: -1,
-						msg: '响应数据格式异常',
+						msg: t('badResponse'),
 						data: null
 					} as ApiResponse<T>
 					if (showError) {
@@ -376,7 +379,7 @@ export function request<T = any>(options: RequestOptions): Promise<ApiResponse<T
 						// 内部会再次清理登录态并提示，随后 reLaunch 到登录页
 						navigateToLogin(finalLoginPage)
 					} else if (showError) {
-						showErrorToast(msg != '' ? msg : '登录已过期，请重新登录')
+						showErrorToast(msg != '' ? msg : t('loginExpired'))
 					}
 					reject(result)
 					return
@@ -402,12 +405,12 @@ export function request<T = any>(options: RequestOptions): Promise<ApiResponse<T
 
 				// 显示网络错误提示
 				if (showError) {
-					showErrorToast('网络异常，请检查网络连接')
+					showErrorToast(t('networkCheck'))
 				}
 
 				reject({
 					code: -1,
-					msg: '网络异常',
+					msg: t('networkError'),
 					data: null
 				} as ApiResponse<T>)
 			}
@@ -471,7 +474,7 @@ export function silentRequest<T = any>(options: RequestOptions): Promise<ApiResp
 export function loadingRequest<T = any>(options: RequestOptions, loadingText?: string): Promise<ApiResponse<T>> {
 	const requestOptions = copyRequestOptions(options)
 	requestOptions.showLoading = true
-	requestOptions.loadingText = loadingText || '加载中...'
+	requestOptions.loadingText = loadingText || t('loadingDots')
 	return request<T>(requestOptions)
 }
 

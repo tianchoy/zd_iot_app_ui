@@ -1,6 +1,6 @@
 <template>
 	<!-- #ifndef MP-WEIXIN -->
-	<topNavBar title="我的订单" :show-back="true" @back="handleBack" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="feedbackEnabled" :isIcon="false" rightText="我的反馈" rightActionBackgroundColor="#f0fdf4" @capsuleClick="handleMyFeedback"></topNavBar>
+	<topNavBar :title="$t('myOrders')" :show-back="true" @back="handleBack" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="feedbackEnabled" :isIcon="false" :rightText="$t('myFeedback')" rightActionBackgroundColor="#f0fdf4" @capsuleClick="handleMyFeedback"></topNavBar>
 	<!-- #endif -->
 	<view class="container">
 		<view class="card-box">
@@ -8,11 +8,11 @@
 			<view class="search-value">
 				<input
 					v-model="card_number"
-					placeholder="请输入订单号/卡号"
+					:placeholder="$t('inputOrderOrCard')"
 					class="search-input"
 				/>
 				<rice-button class="scan-btn" height="100%" @click="scanCode" icon="scan"></rice-button>
-				<rice-button type="primary" color="#1989fa" textColor="#ffffff" height="100%" @click="handleQuery">查询</rice-button>
+				<rice-button type="primary" color="#1989fa" textColor="#ffffff" height="100%" @click="handleQuery">{{ $t('queryButton') }}</rice-button>
 			</view>
 			<rice-tabs
 				v-model="current"
@@ -30,7 +30,7 @@
 		<!-- 订单列表 -->
 		<scroll-view class="order-list" scroll-y :enhanced="true" :show-scrollbar="false">
 			<view v-if="orderList.length === 0" class="empty-state">
-				<text class="empty-text">{{ emptyHint }}</text>
+				<text class="empty-text">{{ $t(emptyHint) }}</text>
 			</view>
 			<view v-else class="orders-container">
 				<view
@@ -41,18 +41,18 @@
 				>
 					<!-- 订单头部：套餐名称和状态 -->
 					<view class="order-header">
-						<text class="package-name" v-if="order.pkgName">{{ order.pkgName || '套餐名称' }}</text>
+						<text class="package-name" v-if="order.pkgName">{{ order.pkgName || $t('pkgName') }}</text>
 						<rice-tag v-if="order.status" :text="getStatusText(order.status) " :round="true" plain-fill size="small" :type="getStatusClass(order.status)"></rice-tag>
 					</view>
 
 					<!-- 订单详情 -->
 					<view class="order-details">
 						<view class="detail-row" v-if="order.orderNo">
-							<text class="detail-label">订单号</text>
+							<text class="detail-label">{{ $t('orderNo') }}</text>
 							<text class="detail-value">{{ order.orderNo || '-' }}</text>
 						</view>
 						<view class="detail-row" v-if="order.rechargeNo">
-							<text class="detail-label">卡号</text>
+							<text class="detail-label">{{ $t('cardNumber') }}</text>
 							<text class="detail-value">{{ order.rechargeNo || '-' }}</text>
 						</view>
 						<!-- <view class="detail-row" v-if="order.id">
@@ -64,12 +64,12 @@
 							<view class="order-footer">
 								<text class="price">{{ formatPrice(order) }}</text>
 								<view class="footer-actions">
-									<text v-if="order.status === '0'" class="pay-btn" @click.stop="handlePay(order)">去支付</text>
+									<text v-if="order.status === '0'" class="pay-btn" @click.stop="handlePay(order)">{{ $t('goPay') }}</text>
 								</view>
 							</view>
 						</view>
 						<view v-if="order.status === '1'" class="feedback-row">
-							<text class="feedback-btn" @click.stop="handleFeedback(order)">问题反馈</text>
+							<text class="feedback-btn" @click.stop="handleFeedback(order)">{{ $t('feedbackButton') }}</text>
 						</view>
 					</view>
 
@@ -85,6 +85,8 @@
 	import { ref, computed, onMounted } from 'vue'
 	import {isWechat,isH5,isWechatWebView,getStorageSync,isINT} from '@/common/config.uts'
 	import {AmountUtil} from '@/utils/amount.uts'
+	import i18n from '@/i18n'
+	const t = (key: string): string => i18n.global.t(key) as string
 
 	// 问题反馈开关
 	const feedbackEnabled = ref<boolean>(true)
@@ -94,7 +96,7 @@
 		// 无登录态时必须带卡号，否则后端返回「请提供rechargeNo」
 		const lastCard = (getStorageSync(LAST_CARD_KEY) as string | null) ?? ''
 		if (lastCard.length == 0) {
-			uni.showToast({ title: '请先进入卡详情再反馈', icon: 'none' })
+			uni.showToast({ title: t('feedbackNoCard'), icon: 'none' })
 			return
 		}
 		uni.navigateTo({
@@ -103,24 +105,24 @@
 	}
 
 	// 订单状态映射
-	type OrderStatus = '全部' | '待支付' | '已完成' | '已退款' | '已取消'
+	type OrderStatus = string
 
 	// Tab 列表
 	type OrderStatusTab = {
 		name: OrderStatus,
 		value: string
 	}
-	const tabs = ref<OrderStatusTab[]>([
-		{name: '全部',value: ''},
-		{name: '待支付',value: '0'},
-		{name: '已完成',value: '1'},
-		{name: '已退款',value: '5'},
-		{name: '已取消',value: '2'}
+	const tabs = computed<OrderStatusTab[]>(() => [
+		{name: t('all'),value: ''},
+		{name: t('statusPending'),value: '0'},
+		{name: t('statusDone'),value: '1'},
+		{name: t('statusRefunded'),value: '5'},
+		{name: t('statusCanceled'),value: '2'}
 	])
 	const current = ref<number>(0)
 	const card_number = ref<string>('')
-	// 空态文案：默认「暂无订单」，未关联卡号时提示先查询，避免误解为没有订单
-	const emptyHint = ref<string>('暂无订单')
+	// 空态存 i18n key，模板用 $t 渲染，切换语言后即时刷新
+	const emptyHint = ref<string>('noOrders')
 	// 最近一次查看的卡号（卡详情页写入），作为「我的订单」的默认查询条件
 	const LAST_CARD_KEY = 'lastRechargeNo'
 
@@ -134,19 +136,19 @@
 	const getStatusText = (status: string): string => {
 		switch (status) {
 			case '0':
-				return '待支付'
+				return t('statusPending')
 			case '1':
-				return '已完成'
+				return t('statusDone')
 			case '2':
-				return '已取消'
+				return t('statusCanceled')
 			case '3':
-				return '支付失败'
+				return t('statusPayFailed')
 			case '4':
-				return '部分退款'
+				return t('statusPartialRefund')
 			case '5':
-				return '全部退款'
+				return t('statusFullRefund')
 			default:
-				return '未知状态'
+				return t('statusUnknown')
 		}
 	}
 
@@ -182,11 +184,11 @@
 				const lastCard = (getStorageSync(LAST_CARD_KEY) as string | null) ?? ''
 				if (lastCard.length == 0) {
 					orderList.value = []
-					emptyHint.value = '请输入卡号或订单号查询'
+					emptyHint.value = 'inputCardOrOrder'
 					return
 				}
 				params['rechargeNo'] = lastCard
-				emptyHint.value = '暂无订单'
+				emptyHint.value = 'noOrders'
 			}
 			const resp = await queryOrderList(params)
 			if (resp.code == 200) {
@@ -203,7 +205,7 @@
 					if (data.length === 0) {
 						orderList.value = []
 						uni.showToast({
-							title: '未找到匹配的订单',
+							title: t('noMatchOrder'),
 							icon: 'none'
 						})
 						return
@@ -243,7 +245,7 @@
 			} else {
 				orderList.value = []
 				uni.showToast({
-					title: resp.msg || '获取订单列表失败',
+					title: resp.msg || t('getOrderListFailed'),
 					icon: 'none'
 				})
 			}
@@ -251,7 +253,7 @@
 			console.error('获取订单列表失败:', error)
 			orderList.value = []
 			uni.showToast({
-				title: '网络错误，请稍后重试',
+				title: t('networkRetry'),
 				icon: 'none'
 			})
 		}
@@ -333,7 +335,7 @@
 		const keyword = card_number.value.trim()
 		if (!keyword) {
 			uni.showToast({
-				title: '请输入订单号/卡号',
+				title: t('inputOrderOrCard'),
 				icon: 'none'
 			})
 			return
@@ -350,7 +352,7 @@
 		if (result.length > 0) {
 			card_number.value = result
 			uni.showToast({
-				title: '扫码成功',
+				title: t('scanSuccess'),
 				icon: 'success'
 			})
 			// 自动查询

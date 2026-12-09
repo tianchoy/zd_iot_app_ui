@@ -393,8 +393,8 @@
 
 	const getOrderStatusType = (status: string): string => {
 		const typeMap = new Map<string, string>()
-		typeMap.set('在用', 'success')
-		typeMap.set('停机', 'error')
+		typeMap.set(t('inUse'), 'success')
+		typeMap.set(t('stopped'), 'error')
 		return typeMap.get(status) ?? 'warning'
 	}
 
@@ -526,7 +526,7 @@
 	}
 	const toPay = (data:any) => {
 		if(!data){
-			handlePayFailed('支付参数缺失，请稍后重试')
+			handlePayFailed(t('payParamMissing'))
 			return
 		}
 		const res = data as any
@@ -554,7 +554,7 @@
 				},
 				fail: (payErr) => {
 					console.error('微信支付失败:', payErr)
-					handlePayFailed('微信支付失败，请您重新支付')
+					handlePayFailed(t('wechatPayFailed'))
 					setTimeout(() => {
 						uni.reLaunch({
 							url: '/pages/orderDetail/orderDetail?orderNo=' + orderNo.value
@@ -582,7 +582,7 @@
 					},
 					fail: (payErr) => {
 						console.error('通联支付失败:', payErr)
-						handlePayFailed('通联支付失败，请您重新支付')
+						handlePayFailed(t('tonglianPayFailed'))
 						setTimeout(() => {
 							uni.reLaunch({
 								url: '/pages/orderDetail/orderDetail?orderNo=' + orderNo.value
@@ -620,14 +620,14 @@
 				},
 				fail: (payErr) => {
 					console.error('打开收银台小程序失败:', payErr)
-					handlePayFailed('打开支付小程序失败，请重试')
+					handlePayFailed(t('openMiniProgramFailed'))
 				},
 			})
 			return
 		}
 
 		// 未知支付方式：避免 loading 与支付标记残留
-		handlePayFailed('暂不支持该支付方式，请重新选择')
+		handlePayFailed(t('unsupportedPayMethod'))
 	}
 	const formContainer = ref<HTMLDivElement | null>(null);
 	const handleAlipayForm = (formHtml: string) => {
@@ -784,9 +784,9 @@
 								})
 							}, 2000)
 						} else if (payResult == PAY_STATUS_NOT_WECHAT) {
-							handlePayFailed('请在手机微信中打开后支付')
+							handlePayFailed(t('openInWechat'))
 						} else {
-							handlePayFailed('支付调起失败，请重试')
+							handlePayFailed(t('payInvokeFailed'))
 						}
 						return
 					}
@@ -805,13 +805,13 @@
 					return
 				}
 				uni.showToast({
-					title: res.msg || '公众号支付授权已失效，请重新进入页面',
+					title: res.msg || t('oauthExpired'),
 					icon: 'none'
 				})
 			} else {
 				hidePayLoading()
 				uni.showToast({
-					title: res.msg || '支付失败',
+					title: res.msg || t('payFailed'),
 					icon: 'none'
 				})
 			}
@@ -819,7 +819,7 @@
 			console.error('创建订单失败:', error)
 			hidePayLoading()
 			uni.showToast({
-				title: error.msg || '支付失败，请稍后重试',
+				title: error.msg || t('payFailedLater'),
 				icon: 'none'
 			})
 		} finally {

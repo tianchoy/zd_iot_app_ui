@@ -1,21 +1,21 @@
 <template>
 	<!-- #ifndef MP-WEIXIN -->
-	<topNavBar title="卡片" :show-back="false" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
+	<topNavBar :title="$t('card')" :show-back="false" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
 	<!-- #endif -->
 	<view class="container">
 		<view class="card-box mb-24">
-			<view class="card-label">卡片查询</view>
+			<view class="card-label">{{ $t('cardQuery') }}</view>
 			<view class="search-value mt-24">
 				<rice-input
 					v-model="card_number"
-					placeholder="请输入卡号"
+					:placeholder="$t('pleaseInputCardNo')"
 					class="search-input"
 					@input="handleInput"
 					@focus="handleInputFocus"
 				>
 				</rice-input>
 				<rice-button class="scan-btn" height="100%" icon="scan" @click="scanCode"></rice-button>
-				<rice-button type="primary" color="#1989fa" textColor="#ffffff" height="100%" @click="handleQuery">查询</rice-button>
+				<rice-button type="primary" color="#1989fa" textColor="#ffffff" height="100%" @click="handleQuery">{{ $t('queryButton') }}</rice-button>
 				<!-- 历史卡号候选：点选只填入，不自动查询。
 				     刻意不用 scroll-view + 动态 rpx 高度：H5 端 :style 里的 rpx 不参与编译转换会失效，
 				     整块高度变 0 就看不见了；这里直接按行铺开，最多展示前 5 条 -->
@@ -55,33 +55,33 @@
 						<view class="item-head-label">
 							<text class="card-item-title" v-if="card.rechargeNo">{{ card.rechargeNo || '-' }}</text>
 							<view class="card-item-content">
-								<text v-if="card.pkgName">当前套餐：{{ card.pkgName || '-' }}</text>
-								<text v-else>当前套餐：无</text>
+								<text v-if="card.pkgName">{{ $t('currentPlan') }}：{{ card.pkgName || '-' }}</text>
+								<text v-else>{{ $t('currentPlan') }}：{{ $t('none') }}</text>
 							</view>
 						</view>
-						<text class="status-tag" :class="getStatusClass(card.statusStr)" v-if="card.statusStr">{{ card.statusStr || '未知' }}</text>
+						<text class="status-tag" :class="getStatusClass(card.statusStr)" v-if="card.statusStr">{{ card.statusStr || $t('unknown') }}</text>
 					</view>
 					<view class="item-package" v-if="card.usedFlow || card.pkgFlow">
-						<text class="package-label">流量：</text>
+						<text class="package-label">{{ $t('traffic') }}：</text>
 						<text class="package-value">{{ getFlowText(card) }}</text>
 					</view>
 					<rice-divider dashed :customStyle="{margin: '0'}"/>
 					<view class="card-metrics">
 						<view class="metric-box">
-							<view class="metric-label">到期时间</view>
+							<view class="metric-label">{{ $t('expirationTime') }}</view>
 							<view class="metric-value">{{ card.expirationTime || '-' }}</view>
 						</view>
 						<view class="metric-box mr-24">
-							<view class="metric-label">流量使用</view>
+							<view class="metric-label">{{ $t('flowUsage') }}</view>
 							<view class="metric-value">{{ card.usedPeriod || '-' }}</view>
 						</view>
 					</view>
 					<view class="card-bottom" :style="{justifyContent: card.usedPeriod && card.totalPeriod ? 'space-between' : 'flex-end'}">
 						<view class="card-cycle-text" v-if="card.usedPeriod && card.totalPeriod">
-							<text class="cycle-label">当前周期：</text>
+							<text class="cycle-label">{{ $t('currentCycle') }}</text>
 							<text class="cycle-value">{{ card.usedPeriod }} / {{ card.totalPeriod }}</text>
 						</view>
-						<rice-button type="primary" size="mini" :customStyle="{fontSize:'24rpx'}" @click="handleRecharge(card.rechargeNo)" >去充值</rice-button>
+						<rice-button type="primary" size="mini" :customStyle="{fontSize:'24rpx'}" @click="handleRecharge(card.rechargeNo)" >{{ $t('rechargeNow') }}</rice-button>
 					</view>
 				</view>
 			</view>
@@ -89,7 +89,7 @@
 
 		<!-- 空状态 -->
 		<view v-if="cardList.length === 0" class="empty-state">
-			<text class="empty-text">暂无卡片数据</text>
+			<text class="empty-text">{{ $t('noCardData') }}</text>
 		</view>
 		<tousu v-if="false" @connect_tousu="handleConnectTousu"></tousu>
 		<!--
@@ -106,6 +106,8 @@ import { queryCardList, login, getTenantInfo, queryVerify } from '@/api/http.uts
 import { getToken, getTenantId, isWechat, setToken, setStorageSync, setWxGetPhoneLogin, isPhoneLoginRequired } from '@/common/config.uts'
 import { CardNoHistory } from '@/utils/cardNoHistory.uts'
 import type { RechargeData } from '@/api/types.uts'
+import i18n from '@/i18n'
+const t = (key: string): string => i18n.global.t(key) as string
 
 const card_number = ref('')
 
@@ -135,9 +137,9 @@ const toMyTest = () => {
 	})
 }
 const tabs = computed<TabItem[]>(() => ([
-	{name: `全部 ${cardCounts.value[0]}`},
-	{name: `在用 ${cardCounts.value[1]}`},
-	{name: `异常 ${cardCounts.value[2]}`}
+	{name: `${t('all')} ${cardCounts.value[0]}`},
+	{name: `${t('inUse')} ${cardCounts.value[1]}`},
+	{name: `${t('abnormalCards')} ${cardCounts.value[2]}`}
 ]))
 
 const handleDetail = (card: RechargeData) => {
@@ -229,21 +231,21 @@ const CardVerify = async (id: string): Promise<boolean> => {
 				return true
 			} else {
 				uni.showToast({
-					title: '卡号无效',
+					title: t('invalidCard'),
 					icon: 'none'
 				})
 				return false
 			}
 		} else {
 			uni.showToast({
-				title: res.msg || '验证失败',
+				title: res.msg || t('verifyFailed'),
 				icon: 'none'
 			})
 			return false
 		}
 	} catch (error) {
 		uni.showToast({
-			title: error.msg || '卡号无效',
+			title: error.msg || t('invalidCard'),
 			icon: 'none'
 		})
 		return false
@@ -254,7 +256,7 @@ const handleQuery = async () => {
 	const keyword = card_number.value.trim()
 	if (!keyword) {
 		uni.showToast({
-			title: '请输入卡号',
+			title: t('pleaseInputCardNo'),
 			icon: 'none'
 		})
 		return
@@ -278,7 +280,7 @@ const onScanResult = async (data: UTSJSONObject) => {
 		card_number.value = result
 		showHistory.value = false
 		uni.showToast({
-			title: '扫码成功',
+			title: t('scanSuccess'),
 			icon: 'success'
 		})
 		await handleQuery()
@@ -300,7 +302,7 @@ const getCardList = async (state: string): Promise<RechargeData[]> => {
 		return [] as RechargeData[]
 	} catch (error) {
 		uni.showToast({
-			title: '查询失败，请稍后重试',
+			title: t('queryFailedRetry'),
 			icon: 'none'
 		})
 		return [] as RechargeData[]
@@ -426,7 +428,7 @@ const platform = async () => {
 			if (!loginSuccess) {
 				console.log('登录失败，跳过数据加载')
 				uni.showToast({
-					title: '登录失败，请先登录',
+					title: t('loginRequiredFirst'),
 					icon: 'none'
 				})
 				return

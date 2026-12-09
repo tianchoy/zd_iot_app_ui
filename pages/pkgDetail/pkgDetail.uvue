@@ -1,6 +1,6 @@
 <template>
 	<!-- #ifndef MP-WEIXIN -->
-	<topNavBar title="套餐详情" :show-back="true" @back="handleBack" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
+	<topNavBar :title="$t('pkgDetail')" :show-back="true" @back="handleBack" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
 	<!-- #endif -->
 		<rice-overlay v-model:show="showLoading" mode="snow" bg-color="rgba(255, 255, 255, 0.4)">
 			<rice-loading :customStyle="{height:'100rpx',width:'100rpx',position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)'}" />
@@ -15,7 +15,7 @@
 
 			<!-- 卡号 -->
 			<view class="card-number" v-if="d('rechargeNo')">
-				<text class="number-label">卡号</text>
+				<text class="number-label">{{ $t('cardNumber') }}</text>
 				<text class="number-value">{{ d('rechargeNo') }}</text>
 			</view>
 
@@ -23,12 +23,12 @@
 			<view class="traffic-section" v-if="d('usedFlow') != null && d('unUsedFlow') != null">
 				<view class="traffic-text">
 					<view class="traffic-header">
-						<text class="traffic-title">流量使用</text>
+						<text class="traffic-title">{{ $t('flowUsage') }}</text>
 					</view>
 					<view class="traffic-progress">
-						<text class="used-text">已用{{DataFormat.formatTraffic(d('usedFlow')) }} </text>
+						<text class="used-text">{{ $t('used') }}{{DataFormat.formatTraffic(d('usedFlow')) }} </text>
 						<text class="divider">/</text>
-						<text class="total-text">剩余{{ DataFormat.formatTraffic(d('unUsedFlow')) }} </text>
+						<text class="total-text">{{ $t('remaining') }}{{ DataFormat.formatTraffic(d('unUsedFlow')) }} </text>
 					</view>
 				</view>
 
@@ -40,19 +40,19 @@
 			<!-- 套餐信息 -->
 			<view class="info-grid">
 				<view class="info-item" v-if="d('pkgFlow')">
-					<text class="info-label">套餐流量</text>
+					<text class="info-label">{{ $t('pkgFlow') }}</text>
 					<text class="info-value">{{ DataFormat.formatTraffic(d('pkgFlow')) }} </text>
 				</view>
 				<view class="info-item" v-if="d('startDate')">
-					<text class="info-label">生效时间</text>
+					<text class="info-label">{{ $t('effectiveTime') }}</text>
 					<text class="info-value">{{ d('startDate') }}</text>
 				</view>
 				<view class="info-item" v-if="d('validityPeriod')">
-					<text class="info-label">有效期</text>
-					<text class="info-value">{{ d('validityPeriod') }}{{ d('pkgType') == '1' ? '天' : '个月' }}</text>
+					<text class="info-label">{{ $t('validityPeriod') }}</text>
+					<text class="info-value">{{ d('validityPeriod') }}{{ d('pkgType') == '1' ? $t('day') : $t('month') }}</text>
 				</view>
 				<view class="info-item" v-if="d('endDate')">
-					<text class="info-label">到期时间</text>
+					<text class="info-label">{{ $t('expirationTime') }}</text>
 					<text class="info-value">{{ d('endDate') }}</text>
 				</view>
 			</view>
@@ -61,23 +61,23 @@
 		<!-- 关联订单信息 -->
 		<view class="card-box order-card">
 			<view class="order-title">
-				<text class="order-title-text">关联订单信息</text>
+				<text class="order-title-text">{{ $t('relatedOrderInfo') }}</text>
 			</view>
 			<view class="order-detail">
 				<view class="order-row" v-if="d('orderNo')">
-					<text class="order-label">关联订单号</text>
+					<text class="order-label">{{ $t('relatedOrderNo') }}</text>
 					<text class="order-value">{{ d('orderNo') }}</text>
 				</view>
 				<view class="order-row" v-if="d('orderStatus')">
-					<text class="order-label">订单状态</text>
+					<text class="order-label">{{ $t('orderStatus') }}</text>
 					<text class="order-value status-completed">{{ d('orderStatus') }}</text>
 				</view>
 				<view class="order-row" v-if="d('payAmount')">
-					<text class="order-label">支付金额</text>
+					<text class="order-label">{{ $t('payAmount') }}</text>
 					<text class="order-value price">{{ AmountUtil.format(d('payAmount')) }}</text>
 				</view>
 				<view class="order-row" v-if="d('orderCreateTime')">
-					<text class="order-label">下单时间</text>
+					<text class="order-label">{{ $t('createTime') }}</text>
 					<text class="order-value">{{ d('orderCreateTime') }}</text>
 				</view>
 			</view>
@@ -90,6 +90,8 @@
 	import {ref, computed} from 'vue';
 	import {DataFormat} from '@/utils/dataFormat.uts';
   import {AmountUtil} from '@/utils/amount.uts';
+	import i18n from '@/i18n';
+	const t = (key: string): string => i18n.global.t(key) as string
 
 	// H5 下页面参数（query）会被当作组件 attrs 透传，而本页根节点是
 	// 「条件编译的 topNavBar + 容器」这种多根结构，Vue 无法自动继承 → 控制台刷警告。
@@ -134,14 +136,14 @@
 			} else {
 				showLoading.value = false
 				uni.showToast({
-					title: res.msg || '查询套餐信息详情失败',
+					title: res.msg || t('queryPkgDetailFailed'),
 					icon: 'none'
 				})
 			}
 		} catch (error) {
 			showLoading.value = false
 			uni.showToast({
-				title: '查询套餐信息详情失败',
+				title: t('queryPkgDetailFailed'),
 				icon: 'none'
 			})
 		}
@@ -155,10 +157,10 @@
 	// 获取套餐状态对应的文本
 	const getPackageStatusText = (status: string): string => {
 		const statusMap = new Map<string, string>()
-		statusMap.set('0', '待生效')
-		statusMap.set('1', '生效中')
-		statusMap.set('2', '已失效')
-		return statusMap.get(status) ?? status ?? '未知'
+		statusMap.set('0', t('statusPendingEffect'))
+		statusMap.set('1', t('statusEffective'))
+		statusMap.set('2', t('statusExpired'))
+		return statusMap.get(status) ?? status ?? t('unknown')
 	}
 
 	// 获取套餐状态对应的标签类型

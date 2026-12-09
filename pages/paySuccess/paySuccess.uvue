@@ -1,6 +1,6 @@
 <template>
 	<!-- #ifndef MP-WEIXIN -->
-	<topNavBar title="支付结果" :show-back="false" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
+	<topNavBar :title="$t('payResult')" :show-back="false" backgroundColor="#f4f7fb" textColor="#333" :showCapsule="false"></topNavBar>
 	<!-- #endif -->
 	<view class="container">
 		<!-- 状态区域：以订单查询结果为准，避免接口失败时误报成功 -->
@@ -15,7 +15,7 @@
 		<view class="card-container">
 			<!-- 卡号 -->
 			<view class="info-row" v-if="d('rechargeNo')">
-				<text class="label">卡号</text>
+				<text class="label">{{ $t('cardNumber') }}</text>
 				<text class="value">{{ d('rechargeNo') }}</text>
 			</view>
 
@@ -27,45 +27,45 @@
 
 			<!-- 订单编号 -->
 			<view class="info-row" v-if="d('orderNo')">
-				<text class="label">订单编号</text>
+				<text class="label">{{ $t('orderNoLabel') }}</text>
 				<text class="value">{{ d('orderNo') }}</text>
 			</view>
 
 			<!-- 套餐名称 -->
 			<view class="info-row" v-if="d('pkgName')">
-				<text class="label">套餐名称</text>
+				<text class="label">{{ $t('pkgName') }}</text>
 				<text class="value">{{ d('pkgName') }}</text>
 			</view>
 
 			<!-- 套餐类型 -->
 			<view class="info-row" v-if="d('pkgCategory')">
-				<text class="label">套餐分类</text>
+				<text class="label">{{ $t('pkgType') }}</text>
 				<text class="value">{{ d('pkgCategory') }}</text>
 			</view>
 
 			<!-- 支付方式 -->
 			<view class="info-row" v-if="ds('payType') != ''">
-				<text class="label">支付方式</text>
+				<text class="label">{{ $t('paymentMethod') }}</text>
 				<text class="value">{{ d('payType') }}</text>
 			</view>
 
 			<!-- 支付金额 (突出显示) -->
 			<view class="info-row" v-if="d('payAmount')">
-				<text class="label">支付金额</text>
+				<text class="label">{{ $t('payAmount') }}</text>
 				<text class="value amount">￥{{ d('payAmount') }}</text>
 			</view>
 
 			<view class="info-row" v-if="d('payTime')">
-				<text class="label">支付时间</text>
+				<text class="label">{{ $t('payTime') }}</text>
 				<text class="value">{{ d('payTime') }}</text>
 			</view>
 		</view>
 
 		<!-- 按钮区域 -->
 		<view class="button-section">
-			<button v-if="!isConfirmed" class="action-btn primary-btn mb-24" @click="retryQuery">重新查询支付结果</button>
-			<button class="action-btn primary-btn mb-24" @click="handleViewOrder">查看订单</button>
-			<button class="action-btn secondary-btn" @click="handleBackCard">返回卡片详情</button>
+			<button v-if="!isConfirmed" class="action-btn primary-btn mb-24" @click="retryQuery">{{ $t('retryQueryPay') }}</button>
+			<button class="action-btn primary-btn mb-24" @click="handleViewOrder">{{ $t('viewOrder') }}</button>
+			<button class="action-btn secondary-btn" @click="handleBackCard">{{ $t('backCardDetail') }}</button>
 		</view>
 	</view>
 </template>
@@ -73,6 +73,8 @@
 <script setup lang="uts">
 	import {queryOrderSuccess} from '@/api/http'
 	import { isWechat,isH5 } from '@/common/config.uts'
+	import i18n from '@/i18n'
+	const t = (key: string): string => i18n.global.t(key) as string
 
 	// H5 下页面参数（query）会被当作组件 attrs 透传，而本页根节点是
 	// 「条件编译的 topNavBar + 容器」这种多根结构，Vue 无法自动继承 → 控制台刷警告。
@@ -89,12 +91,12 @@
 	const isConfirmed = computed<boolean>(() => status.value === 'success')
 	const statusText = computed<string>(() => {
 		if (status.value === 'success') {
-			return '支付成功'
+			return t('paySuccess')
 		}
 		if (status.value === 'confirming') {
-			return '支付结果确认中...'
+			return t('payConfirmingStatus')
 		}
-		return '支付结果待确认'
+		return t('payPendingConfirm')
 	})
 
 	/** 模板中安全访问 orderDetail 属性 */
@@ -113,7 +115,7 @@
 	const handleViewOrder = () => {
 		if (!orderId.value) {
 			uni.showToast({
-				title: '订单号缺失，请到订单列表查看',
+				title: t('orderNoMissing'),
 				icon: 'none'
 			})
 			return
@@ -129,7 +131,7 @@
 		const rechargeNo = ds('rechargeNo')
 		if (rechargeNo === '') {
 			uni.showToast({
-				title: '卡号信息缺失，请到订单列表查看',
+				title: t('cardNoMissingView'),
 				icon: 'none'
 			})
 			return
@@ -172,7 +174,7 @@
 	// 未确认时按间隔重试；超过上限才落到"待确认"
 	const scheduleRetry = () => {
 		if (confirmRetry >= MAX_CONFIRM_RETRY) {
-			showFailed('支付结果确认失败，请稍后重试')
+			showFailed(t('payConfirmFailedRetry'))
 			return
 		}
 		confirmRetry++
@@ -187,7 +189,7 @@
 		if (!orderId.value || !payChannelId.value) {
 			status.value = 'failed'
 			uni.showToast({
-				title: '订单参数缺失，请到订单列表查看',
+				title: t('orderParamMissing'),
 				icon: 'none'
 			})
 			return
