@@ -56,14 +56,17 @@ const i18n = createI18n({
  * 在 App.uvue 恢复语言后、以及用户切换语言后调用。
  */
 export function applyLocaleToNative(): void {
-  const homeText = i18n.global.t('home') as string
-  const myText = i18n.global.t('my') as string
+  // #ifdef MP-WEIXIN
+  // tabBar 只在微信小程序配置，其它端调用 setTabBarItem 会报未初始化
   try {
+    const homeText = i18n.global.t('home') as string
+    const myText = i18n.global.t('my') as string
     uni.setTabBarItem({ index: 0, text: homeText })
     uni.setTabBarItem({ index: 1, text: myText })
   } catch (e) {
     // 部分端（如未初始化 tabBar 的页面）不支持设置，忽略即可
   }
+  // #endif
   // #ifdef H5
   document.documentElement.setAttribute('lang', i18n.global.locale.value as string)
   // #endif

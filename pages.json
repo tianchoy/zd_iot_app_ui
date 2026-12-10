@@ -264,6 +264,8 @@
 		// #endif
 		// #endif
 	],
+	// #ifdef MP-WEIXIN
+	// tabBar 只在微信小程序中渲染；H5（含国际版 h5Search）不需要底部栏
 	"tabBar": {
 		"color": "#64748b",
 		"selectedColor": "#2563eb",
@@ -294,6 +296,7 @@
 			}
 		]
 	},
+	// #endif
 	"globalStyle": {
 		"navigationStyle": "custom",
 		"navigationBarTextStyle": "black",

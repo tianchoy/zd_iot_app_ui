@@ -375,8 +375,8 @@
 		bottom: 20rpx;
 		// #endif
 		// #ifdef H5
-		// H5 的 tabBar 由 uni-app 渲染在窗口底部（默认高度 50px），需额外让开它的高度
-		bottom: calc(50px + 20rpx);
+		// H5 不配置 tabBar，页脚直接贴底
+		bottom: 20rpx;
 		// #endif
 		display: flex;
 		flex-direction: row;
